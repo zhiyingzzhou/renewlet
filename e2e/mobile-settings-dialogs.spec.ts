@@ -30,6 +30,45 @@ test("mobile passkey fields keep DOM order without horizontal overflow", async (
   await expectNoHorizontalOverflow(page, "mobile passkey manager");
 });
 
+test("mobile single sign-on keeps its field layout and actions through loading and keyboard resize", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/api/app/admin/auth-security/oidc", async (route) => {
+    await gate;
+    if (!page.isClosed()) await route.continue();
+  });
+  try {
+    await gotoSettingsAfterHydration(page);
+    const trigger = page.getByRole("button", { name: "配置单点登录" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "配置单点登录" });
+    const regions = {
+      header: "[data-settings-manager-header]",
+      scrollRegion: ".h5-mobile-sheet-scroll",
+      footer: "[data-settings-manager-footer]",
+    };
+    await expect(dialog.getByRole("status")).toHaveText("加载中...");
+    await waitForDialogLayout(dialog);
+    const loading = await captureDialogMetrics(dialog, regions);
+    release();
+    await expect(dialog.getByLabel("回调地址")).toBeVisible();
+    await waitForDialogLayout(dialog);
+    const ready = await captureDialogMetrics(dialog, regions);
+    expect(Math.abs(ready.panelHeight - loading.panelHeight)).toBeLessThanOrEqual(1);
+    await expectNoHorizontalOverflow(page, "mobile single sign-on configuration");
+
+    await dialog.getByLabel("客户端 ID（Client ID）").focus();
+    await setVisualViewportVars(page, 360, 180);
+    await expectDialogChromeFixedWhileBodyScrolls(dialog, regions, "single sign-on field editing");
+    const compact = await captureDialogMetrics(dialog, regions);
+    expect(compact.footerBottom).toBeLessThanOrEqual(compact.visualViewportBottom + 1);
+    await dialog.getByRole("button", { name: "关闭" }).click();
+    await expect(trigger).toBeFocused();
+  } finally {
+    release();
+  }
+});
+
 test("mobile settings navigation completes the left-side exit lifecycle", async ({ page }) => {
   await gotoSettingsSectionAfterHydration(page, "settings-display");
 

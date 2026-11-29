@@ -41,38 +41,40 @@ export function ManagerDataBoundary<T>({
         state={state}
         stale={false}
         errorActions={errorActions}
-        className={cn(MANAGER_READ_ERROR_CLASS_NAME, className)}
+        className={className}
       />
     );
   }
 
   return (
     <div className={cn("grid gap-3", className)}>
-      {state.error ? <ManagerReadError state={state} stale errorActions={errorActions} className={MANAGER_READ_ERROR_CLASS_NAME} /> : null}
+      {state.error ? <ManagerReadError state={state} stale errorActions={errorActions} /> : null}
       {state.hasData ? children : null}
     </div>
   );
 }
 
-function ManagerReadError<T>({
+export function ManagerReadError({
   state,
-  stale,
+  stale = false,
+  message,
   errorActions,
   className,
 }: {
-  state: SettingsReadState<T>;
-  stale: boolean;
+  state: { retry: () => void; isRefreshing: boolean };
+  stale?: boolean;
+  message?: string | undefined;
   errorActions?: ReactNode;
-  className: string;
+  className?: string | undefined;
 }) {
   const { t } = useI18n();
   return (
     <div
       role="alert"
-      className={className}
+      className={cn(MANAGER_READ_ERROR_CLASS_NAME, className)}
     >
       <span className="min-w-0 text-sm text-destructive">
-        {stale ? t("settings.managerRefreshFailed") : t("settings.managerLoadFailed")}
+        {message ?? (stale ? t("settings.managerRefreshFailed") : t("settings.managerLoadFailed"))}
       </span>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
         {errorActions}

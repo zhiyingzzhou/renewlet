@@ -14,9 +14,9 @@ const auth = "/api/app/auth/oidc";
 const post = (body: unknown = {}) => ({ method: "POST", body: JSON.stringify(body) });
 export const oidcKeys = { site: ["oidc", "site"], link: (userId: string) => ["oidc", "link", userId] };
 export const oidcService = {
-  settings: () => apiFetch(admin, oidcSettingsSchema, { cache: "no-store" }),
-  link: () => apiFetch(auth + "/link", oidcLinkSchema, { cache: "no-store" }),
-  review: () => apiFetch(auth + "/review", oidcReviewSchema, { cache: "no-store" }),
+  settings: (signal: AbortSignal) => apiFetch(admin, oidcSettingsSchema, { cache: "no-store", signal }),
+  link: (signal: AbortSignal) => apiFetch(auth + "/link", oidcLinkSchema, { cache: "no-store", signal }),
+  review: (signal: AbortSignal) => apiFetch(auth + "/review", oidcReviewSchema, { cache: "no-store", signal }),
   disable: (revision: string) =>
     apiFetch(admin + "/disable", apiEmptySuccessResponseSchema, post({ revision })),
   enable: () => apiFetch(admin + "/enable", apiEmptySuccessResponseSchema, post()),

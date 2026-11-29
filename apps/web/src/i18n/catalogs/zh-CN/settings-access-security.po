@@ -74,12 +74,12 @@ msgid "settings.turnstileSaving"
 msgstr "保存中..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:55
+#: src/i18n/descriptors/settings-access-security.ts:56
 msgid "settings.oidcEnable"
 msgstr "保存并启用"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:60
+#: src/i18n/descriptors/settings-access-security.ts:61
 msgid "settings.oidcDisable"
 msgstr "停用单点登录"
 
@@ -89,7 +89,7 @@ msgid "settings.turnstileSiteKeyHelp"
 msgstr "公开给登录页渲染 Turnstile widget。"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:59
+#: src/i18n/descriptors/settings-access-security.ts:60
 msgid "settings.oidcBind"
 msgstr "前往提供方绑定"
 
@@ -159,6 +159,11 @@ msgid "settings.oidcAccountHelp"
 msgstr "将外部身份绑定到当前账号，在其他设备上使用单点登录。"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:54
+msgid "settings.oidcNotLinked"
+msgstr "尚未绑定提供方"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-access-security.ts:15
 msgid "settings.turnstileSecretConfiguredPlaceholder"
 msgstr "已保存，留空则保持不变"
@@ -169,7 +174,7 @@ msgid "settings.oidcCopied"
 msgstr "已复制"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:54
+#: src/i18n/descriptors/settings-access-security.ts:55
 msgid "settings.oidcLinked"
 msgstr "已绑定提供方"
 
@@ -214,7 +219,7 @@ msgid "settings.turnstileTesting"
 msgstr "测试中..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:57
+#: src/i18n/descriptors/settings-access-security.ts:58
 msgid "settings.oidcTest"
 msgstr "测试登录"
 
@@ -239,7 +244,7 @@ msgid "settings.turnstileSecretKeepHelp"
 msgstr "留空保持当前密钥；填写新值会替换旧密钥。"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:56
+#: src/i18n/descriptors/settings-access-security.ts:57
 msgid "settings.oidcConfirm"
 msgstr "确认绑定"
 
@@ -259,7 +264,7 @@ msgid "settings.turnstileEnable"
 msgstr "要求邮箱密码登录通过人机验证"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:58
+#: src/i18n/descriptors/settings-access-security.ts:59
 msgid "settings.oidcUnlink"
 msgstr "解除绑定"
 

@@ -51,6 +51,7 @@ export const messages = [
   msg({ id: "settings.oidcCopied", message: "已复制" }),
   msg({ id: "settings.oidcCopy", message: "复制" }),
   msg({ id: "settings.oidcCopyFailed", message: "请选中地址并手动复制。" }),
+  msg({ id: "settings.oidcNotLinked", message: "尚未绑定提供方" }),
   msg({ id: "settings.oidcLinked", message: "已绑定提供方" }),
   msg({ id: "settings.oidcEnable", message: "保存并启用" }),
   msg({ id: "settings.oidcConfirm", message: "确认绑定" }),

@@ -1,212 +1,167 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { FormField } from "@/components/ui/form-field";
+import type { FormFieldRenderProps } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
-import { useI18n } from "@/i18n/I18nProvider";
 import { toast } from "@/components/ui/sonner";
 import { appStatusQueryKey } from "@/hooks/use-app-status";
+import { useI18n } from "@/i18n/I18nProvider";
 import { oidcService, oidcErrorKey, oidcKeys } from "@/services/oidc-service";
 import { getProductCurrentUserId } from "@/services/product-session";
+import { toSettingsReadState } from "../application/settings-read-state";
+import { ManagerReadError } from "./manager-data-boundary";
+import { OidcFormLayout, type OidcFieldName } from "./oidc-form-layout";
 
 export default function OidcForm({
-  site,
-  review,
-  done,
+  site, review, enabled, disabled, setBusy, done,
 }: {
   site: boolean;
   review: boolean;
+  enabled: boolean | undefined;
+  disabled: boolean;
+  setBusy: (busy: boolean) => void;
   done: () => void;
 }) {
   const { t } = useI18n();
   const queryClient = useQueryClient();
   const user = getProductCurrentUserId() ?? "";
-  const key = site ? [...oidcKeys.site, user] : oidcKeys.link(user);
   const config = useQuery({
     queryKey: [...oidcKeys.site, user],
-    queryFn: oidcService.settings,
+    queryFn: ({ signal }) => oidcService.settings(signal),
     enabled: site && !review,
     staleTime: 0,
   });
   const link = useQuery({
     queryKey: oidcKeys.link(user),
-    queryFn: oidcService.link,
+    queryFn: ({ signal }) => oidcService.link(signal),
     enabled: !site && !review,
     staleTime: 0,
   });
   const pending = useQuery({
     queryKey: ["oidc", "review", user, site],
-    queryFn: oidcService.review,
+    queryFn: ({ signal }) => oidcService.review(signal),
     enabled: review,
     staleTime: 0,
     gcTime: 0,
     retry: false,
   });
   const action = useMutation({
-    mutationFn: async (operation: () => Promise<unknown>) => {
-      await operation();
-    },
+    mutationFn: ({ run }: { run: () => Promise<unknown>; secondary?: boolean }) => run(),
+    onMutate: () => setBusy(true),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: key }),
+        queryClient.invalidateQueries({ queryKey: site ? [...oidcKeys.site, user] : oidcKeys.link(user) }),
         queryClient.invalidateQueries({ queryKey: appStatusQueryKey }),
       ]);
       done();
     },
+    onSettled: () => setBusy(false),
   });
   const [copied, setCopied] = useState(false);
+  // 首次编辑时将默认值与 revision 一起冻结，后台刷新不能为旧草稿换上新版本号。
+  const [draftBase, setDraftBase] = useState<typeof config.data>();
+  const settings = draftBase ?? config.data;
   const query = review ? pending : site ? config : link;
-  if (query.isError)
+  const state = toSettingsReadState<unknown>(query);
+  // 回调标记只决定打开哪种弹窗。确认动作必须与本次读取到的服务端事务用途一致。
+  const wrongPurpose = review && pending.data !== undefined && pending.data.purpose !== (site ? "test" : "link");
+  if ((state.error && (!state.hasData || review)) || wrongPurpose) {
     return (
-      <div role="alert">
-        <p>{t(oidcErrorKey(query.error))}</p>
-        <Button variant="outline" onClick={() => void query.refetch()}>
-          {t("system.retry")}
-        </Button>
+      <div className="h5-mobile-sheet-scroll p-4 sm:px-6">
+        <ManagerReadError state={state} message={t(wrongPurpose ? "auth.oidcExpired" : oidcErrorKey(state.error))} />
       </div>
     );
-  if (query.isPending) return <p role="status">{t("common.loading")}</p>;
-  const field = (
-    id: string,
-    label: string,
-    opts: { value?: string; secret?: boolean; required?: boolean; placeholder?: string; url?: boolean } = {},
-  ) => (
-    <FormField id={"oidc-" + id} label={label}>
-      {({ id: fieldId, describedBy }) => (
-        <Input
-          id={fieldId}
-          aria-describedby={describedBy}
-          name={id}
-          type={opts.secret ? "password" : opts.url ? "url" : "text"}
-          autoComplete={id === "password" ? "current-password" : opts.secret ? "new-password" : "off"}
-          defaultValue={opts.value ?? ""}
-          required={opts.required}
-          placeholder={opts.placeholder}
-          maxLength={id === "issuer" ? 2048 : id === "clientId" ? 512 : 4096}
-        />
-      )}
-    </FormField>
-  );
+  }
+  if (!state.hasData) return <OidcFormLayout site={site} review={review} enabled={enabled} />;
+
+  const locked = disabled || action.isPending || !!state.error;
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (action.isPending) return;
+    if (locked) return;
     const form = new FormData(event.currentTarget);
     const value = (name: string) => String(form.get(name) ?? "");
     if (review) {
-      if (pending.data?.purpose !== (site ? "test" : "link")) return;
-      action.mutate(site ? oidcService.enable : oidcService.confirm);
-    } else if (site && config.data) {
-      const revision = config.data.revision;
-      action.mutate(() =>
-        oidcService.test({
+      action.mutate({ run: site ? oidcService.enable : oidcService.confirm });
+    } else if (site && settings) {
+      action.mutate({
+        run: () => oidcService.test({
           issuer: value("issuer"),
           clientId: value("clientId"),
           secret: value("secret"),
-          revision,
+          revision: settings.revision,
         }),
-      );
-    } else {
-      action.mutate(() =>
-        link.data?.issuer ? oidcService.unlink(value("password")) : oidcService.bind(value("password")),
-      );
+      });
+    } else if (!site && link.data) {
+      const operation = link.data.issuer ? oidcService.unlink : oidcService.bind;
+      action.mutate({ run: () => operation(value("password")) });
     }
   };
-  return (
-    <form onSubmit={submit} className="grid gap-4">
-      {review && pending.data ? (
-        <div className="grid gap-2 rounded-md border border-border bg-secondary/30 p-3 text-sm">
-          <p>{site ? t("settings.oidcTestPassed") : t("settings.oidcConfirmHelp")}</p>
-          <p className="break-all">{pending.data.issuer}</p>
-          <p className="break-all">{site ? pending.data.clientId : pending.data.subject}</p>
-        </div>
-      ) : site && config.data ? (
-        <>
-          <FormField
-            id="oidc-callback"
-            label={t("settings.oidcCallback")}
-            description={t("settings.oidcCallbackHelp")}
-          >
-            {({ id, describedBy }) => (
-              <div className="flex gap-2">
-                <Input
-                  id={id}
-                  aria-describedby={describedBy}
-                  readOnly
-                  value={config.data.callback}
-                  onFocus={(e) => e.target.select()}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    if (!navigator.clipboard) {
-                      toast.error(t("settings.oidcCopyFailed"));
-                      return;
-                    }
-                    void navigator.clipboard
-                      .writeText(config.data.callback)
-                      .then(() => setCopied(true))
-                      .catch(() => toast.error(t("settings.oidcCopyFailed")));
-                  }}
-                >
-                  {copied ? t("settings.oidcCopied") : t("settings.oidcCopy")}
-                </Button>
-              </div>
-            )}
-          </FormField>
-          {field("issuer", t("settings.oidcIssuer"), {
-            value: config.data.issuer,
-            required: true,
-            url: true,
-          })}
-          {field("clientId", t("settings.oidcClient"), { value: config.data.clientId, required: true })}
-          {field("secret", t("settings.oidcSecret"), {
-            secret: true,
-            required: !config.data.secretConfigured,
-            placeholder: config.data.secretConfigured ? t("settings.oidcSavedSecret") : "",
-          })}
-        </>
-      ) : (
-        <>
-          {link.data?.issuer && (
-            <p className="break-all text-sm">
-              {t("settings.oidcLinked")} {link.data.issuer}
-            </p>
-          )}
-          {field("password", t("auth.password"), { secret: true, required: true })}
-        </>
-      )}
-      {action.isError && (
-        <p role="alert" className="text-sm text-destructive">
-          {t(oidcErrorKey(action.error))}
-        </p>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="submit"
-          disabled={action.isPending || (review && pending.data?.purpose !== (site ? "test" : "link"))}
-        >
-          {review
-            ? site
-              ? t("settings.oidcEnable")
-              : t("settings.oidcConfirm")
-            : site
-              ? t("settings.oidcTest")
-              : link.data?.issuer
-                ? t("settings.oidcUnlink")
-                : t("settings.oidcBind")}
+  const copyCallback = async (callback: string) => {
+    try {
+      await navigator.clipboard.writeText(callback);
+      setCopied(true);
+    } catch {
+      toast.error(t("settings.oidcCopyFailed"));
+    }
+  };
+  const renderControl = (name: OidcFieldName, { id, describedBy }: FormFieldRenderProps) => {
+    if (name === "callback" && settings) return (
+      <div className="flex min-w-0 gap-2">
+        <Input
+          id={id}
+          className="min-w-0"
+          aria-describedby={describedBy}
+          readOnly
+          value={settings.callback}
+          onFocus={(event) => event.target.select()}
+        />
+        <Button type="button" variant="outline" onClick={() => void copyCallback(settings.callback)}>
+          {copied ? t("settings.oidcCopied") : t("settings.oidcCopy")}
         </Button>
-        {site && !review && config.data?.enabled && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={action.isPending}
-            onClick={() => action.mutate(() => oidcService.disable(config.data.revision))}
-          >
-            {t("settings.oidcDisable")}
-          </Button>
-        )}
       </div>
-    </form>
+    );
+    const secret = name === "secret";
+    const password = name === "password";
+    return (
+      <Input
+        key={password ? link.data?.issuer : name}
+        id={id}
+        aria-describedby={describedBy}
+        name={name}
+        type={secret || password ? "password" : name === "issuer" ? "url" : "text"}
+        autoComplete={password ? "current-password" : secret ? "new-password" : "off"}
+        defaultValue={name === "issuer" || name === "clientId" ? settings?.[name] : undefined}
+        required={!secret || !settings?.secretConfigured}
+        placeholder={secret && settings?.secretConfigured ? t("settings.oidcSavedSecret") : undefined}
+        maxLength={name === "issuer" ? 2048 : name === "clientId" ? 512 : 4096}
+      />
+    );
+  };
+  const disabling = action.isPending && action.variables.secondary === true;
+  return (
+    <OidcFormLayout
+      site={site}
+      review={review}
+      enabled={settings?.enabled}
+      renderControl={renderControl}
+      linkedIssuer={link.data?.issuer}
+      summary={pending.data && {
+        issuer: pending.data.issuer, identifier: site ? pending.data.clientId : pending.data.subject,
+      }}
+      disabled={disabled || action.isPending}
+      onSubmit={submit}
+      onChange={site && !review ? () => setDraftBase(settings) : undefined}
+      notice={state.error ? <ManagerReadError state={state} stale className="mb-4" /> : action.isError ? (
+        <p role="alert" className="mb-4 text-sm text-destructive">{t(oidcErrorKey(action.error))}</p>
+      ) : null}
+      actionsDisabled={locked}
+      submitting={action.isPending && !disabling}
+      disabling={disabling}
+      onDisable={() => {
+        if (settings?.enabled && !locked) {
+          action.mutate({ secondary: true, run: () => oidcService.disable(settings.revision) });
+        }
+      }}
+    />
   );
 }
