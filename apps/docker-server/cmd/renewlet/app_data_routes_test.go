@@ -35,6 +35,48 @@ func TestSettingsReadCreatesAutoDefaultsWithoutHeader(t *testing.T) {
 	}
 }
 
+func TestSettingsEmailCopyAcrossClientVersions(t *testing.T) {
+	app := newSchemaTestApp(t)
+	if err := ensureSchema(app); err != nil {
+		t.Fatal(err)
+	}
+	registerRecordHooks(app)
+	_, token := createRouteTestUser(t, app, "email-copy-upgrade")
+	const settingsPath = "/api/app/settings"
+	const withEmailCopy = settingsPath + "?include=emailCopy"
+	request := func(method, path, payload string) string {
+		t.Helper()
+		result := serveTestRequest(t, app, method, path, payload, token)
+		if result.Code != http.StatusOK {
+			t.Fatalf("%s %s: %d %s", method, path, result.Code, result.Body.String())
+		}
+		return result.Body.String()
+	}
+
+	assertContainsAll(t, request(http.MethodGet, withEmailCopy, ""), `"emailSubject":""`, `"emailIntro":""`)
+	assertContainsAll(t, request(http.MethodPut, withEmailCopy, `{"emailSubject":"Team","emailIntro":"Billing"}`), `"emailSubject":"Team"`, `"emailIntro":"Billing"`)
+	assertNotContainsAny(t, request(http.MethodGet, settingsPath, ""), `"emailSubject"`, `"emailIntro"`)
+	assertNotContainsAny(t, request(http.MethodPut, settingsPath, `{"monthlyBudget":"75"}`), `"emailSubject"`, `"emailIntro"`)
+	assertContainsAll(t, request(http.MethodGet, withEmailCopy, ""), `"emailSubject":"Team"`, `"emailIntro":"Billing"`, `"monthlyBudget":"75"`)
+	assertContainsAll(t, request(http.MethodPut, withEmailCopy, `{"emailIntro":""}`), `"emailSubject":"Team"`, `"emailIntro":""`)
+
+	start := make(chan struct{})
+	statuses := make(chan int, 2)
+	for _, patch := range []string{`{"emailSubject":"New subject"}`, `{"monthlyBudget":"85"}`} {
+		go func() {
+			<-start
+			statuses <- serveTestRequest(t, app, http.MethodPut, settingsPath, patch, token).Code
+		}()
+	}
+	close(start)
+	for range 2 {
+		if status := <-statuses; status != http.StatusOK {
+			t.Errorf("concurrent settings write returned %d", status)
+		}
+	}
+	assertContainsAll(t, request(http.MethodGet, withEmailCopy, ""), `"emailSubject":"New subject"`, `"monthlyBudget":"85"`)
+}
+
 func TestSettingsReadDoesNotPersistRequestLocale(t *testing.T) {
 	app := newSchemaTestApp(t)
 	if err := ensureSchema(app); err != nil {

@@ -3,7 +3,8 @@ import { createDefaultAppSettings } from "@renewlet/shared/settings-defaults";
 import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readSuccessData } from "./api-test-helpers";
-import { ensureSettings, normalizeSettingsJson } from "./db";
+import { ensureSettings, getSettings, getStoredSettingsJson, normalizeSettingsJson, writeSettingsBatch } from "./db";
+import { createCronFixture } from "./cron-test-support";
 import { readSettings, updateSettings } from "./settings";
 import type { Env } from "./types";
 
@@ -116,7 +117,7 @@ class SettingsTestStatement {
   }
 }
 
-function settingsRequest(method: string, locale: string, body?: unknown): Request {
+function settingsRequest(method: string, locale: string, body?: unknown, search = ""): Request {
   const unsafe = !["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase());
   const init: RequestInit = {
     method,
@@ -130,7 +131,7 @@ function settingsRequest(method: string, locale: string, body?: unknown): Reques
   if (body !== undefined) {
     init.body = JSON.stringify(body);
   }
-  return new Request("https://renewlet.example/api/app/settings", init);
+  return new Request(`https://renewlet.example/api/app/settings${search}`, init);
 }
 
 describe("Cloudflare settings initialization", () => {
@@ -280,6 +281,44 @@ describe("Cloudflare settings initialization", () => {
       secretStatus: { telegramBotToken: { configured: false }, "aiRecognition.apiKey": { configured: false } },
     });
     expect(JSON.parse(state.rows.get(USER_ID) ?? "{}")).toMatchObject({ localePreference: "auto" });
+  });
+
+  it("keeps the default read and write response usable by older clients after email copy is configured", async () => {
+    const { env, state } = createEnv();
+    state.rows.set(USER_ID, JSON.stringify({ localePreference: "ru-RU", monthlyBudget: "200" }));
+    const projection = "?include=emailCopy";
+    const read = (search = "") => readSettings(settingsRequest("GET", "ru-RU", undefined, search), env).then(readSuccessData);
+    const write = (patch: object, search = "") => updateSettings(settingsRequest("PUT", "ru-RU", patch, search), env).then(readSuccessData);
+    await expect(read(projection)).resolves.toMatchObject({ settings: { emailSubject: "", emailIntro: "", monthlyBudget: "200" } });
+    const copy = { emailSubject: "Team", emailIntro: "Billing" };
+    await expect(write(copy, projection)).resolves.toMatchObject({ settings: copy });
+    for (const response of [await read(), await write({ monthlyBudget: "75" })]) {
+      expect(response).not.toHaveProperty("settings.emailSubject");
+      expect(response).not.toHaveProperty("settings.emailIntro");
+    }
+    await expect(read(projection)).resolves.toMatchObject({ settings: { ...copy, monthlyBudget: "75" } });
+    await expect(write({ emailIntro: "" }, projection)).resolves.toMatchObject({ settings: { ...copy, emailIntro: "" } });
+  });
+
+  it("merges concurrent settings requests and rolls back related writes on a stale import snapshot", async () => {
+    const { env, db, ids } = createCronFixture(1);
+    const userId = ids[0]!;
+    authMocks.requireAuth.mockResolvedValue({ user: { id: userId } });
+    try {
+      const original = await getStoredSettingsJson(env, userId);
+      const settings = await getSettings(env, userId);
+      const responses = await Promise.all([
+        updateSettings(settingsRequest("PUT", "en-US", { emailSubject: "Saved" }, "?include=emailCopy"), env),
+        updateSettings(settingsRequest("PUT", "en-US", { monthlyBudget: "75" }), env),
+      ]);
+      expect(responses.map((response) => response.status)).toEqual([200, 200]);
+      const related = env.DB.prepare("UPDATE users SET name = 'Stale import' WHERE id = ?").bind(userId);
+      expect(await writeSettingsBatch(env, userId, original, settings, [related])).toBe(false);
+      expect(db.prepare("SELECT name FROM users WHERE id = ?").get(userId)).toMatchObject({ name: "Cron" });
+      expect(await getSettings(env, userId)).toMatchObject({ emailSubject: "Saved", monthlyBudget: "75" });
+    } finally {
+      db.close();
+    }
   });
 
   it("never returns stored secrets and only updates them through discriminated mutations", async () => {

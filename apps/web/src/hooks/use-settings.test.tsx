@@ -118,6 +118,20 @@ describe("useSettings query contract", () => {
     expect(resetQueries).toHaveBeenNthCalledWith(2, { queryKey: ["subscriptions", "collections", "index"] });
   });
 
+  it("compares a form draft with its initial settings after a cache refresh", async () => {
+    const queryClient = createQueryClient();
+    const baseline = settingsEnvelope({ monthlyBudget: "2801" }).settings;
+    const draft = { ...baseline, emailSubject: "Billing" };
+    queryClient.setQueryData(SETTINGS_QUERY_KEY, settingsEnvelope({ monthlyBudget: "2811" }));
+    mocks.settingsUpdate.mockResolvedValue(settingsEnvelope({ monthlyBudget: "2811", emailSubject: "Billing" }));
+    const { result } = renderHook(() => useUpdateSettings(), { wrapper: createWrapper(queryClient) });
+
+    await act(() => result.current.mutateAsync({ baseline, patch: draft, secretUpdates: {} }));
+
+    expect(mocks.settingsUpdate).toHaveBeenCalledWith(baseline, draft, {});
+    expect(queryClient.getQueryData<SettingsReadModel>(SETTINGS_QUERY_KEY)?.settings.monthlyBudget).toBe("2811");
+  });
+
   it("refetches settings after explicit invalidation", async () => {
     const queryClient = createQueryClient();
     mocks.settingsGet

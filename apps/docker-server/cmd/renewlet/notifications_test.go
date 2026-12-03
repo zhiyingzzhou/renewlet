@@ -31,7 +31,7 @@ func TestNotificationSenderRegistryMatchesKnownChannels(t *testing.T) {
 	}
 }
 
-func TestNotificationRoutesUseCurrentRequestLocale(t *testing.T) {
+func TestNotificationRoutesSelectLanguageByChannel(t *testing.T) {
 	app := newSchemaTestApp(t)
 	if err := ensureSchema(app); err != nil {
 		t.Fatal(err)
@@ -39,8 +39,10 @@ func TestNotificationRoutesUseCurrentRequestLocale(t *testing.T) {
 	user, token := createRouteTestUser(t, app, "notification-request-locale")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(preferenceEnUS)
-	settings.EnabledChannels = []string{"serverchan"}
+	settings.EnabledChannels = []string{"serverchan", "email"}
+	settings.EmailSubject, settings.EmailIntro = "Saved {team}", "Saved introduction"
 	createNotificationCronRouteTestSettings(t, app, user, settings)
+	emails := captureNotificationEmails(t)
 
 	type capturedNotification struct {
 		locale  appLocale
@@ -59,6 +61,11 @@ func TestNotificationRoutesUseCurrentRequestLocale(t *testing.T) {
 	if testResponse.Code != http.StatusOK {
 		t.Fatalf("expected notification test 200, got %d: %s", testResponse.Code, testResponse.Body.String())
 	}
+	preview := serveTestRequestWithHeaders(t, app, http.MethodPost, "/api/app/notifications/test",
+		`{"channel":"email","settings":{"localePreference":"ru-RU","emailSubject":"Draft {team}","emailIntro":"Draft introduction"}}`, token, headers)
+	if preview.Code != http.StatusOK {
+		t.Fatalf("expected email preview 200, got %d: %s", preview.Code, preview.Body.String())
+	}
 	manualResponse := serveTestRequestWithHeaders(t, app, http.MethodPost, "/api/app/notifications/run", `{"force":true}`, token, headers)
 	if manualResponse.Code != http.StatusOK {
 		t.Fatalf("expected manual notification run 200, got %d: %s", manualResponse.Code, manualResponse.Body.String())
@@ -73,6 +80,18 @@ func TestNotificationRoutesUseCurrentRequestLocale(t *testing.T) {
 	if captured[1].locale != localeZhCN || captured[1].message.Title != "Renewlet 订阅提醒" {
 		t.Fatalf("manual notification should use the current request locale: %#v", captured[1])
 	}
+	if len(*emails) != 2 {
+		t.Fatalf("expected an email preview and a manual reminder, got %d", len(*emails))
+	}
+	draft, saved := (*emails)[0], (*emails)[1]
+	if draft.Subject != "[Тест] Draft {team}" || saved.Subject != settings.EmailSubject {
+		t.Fatalf("unexpected draft / saved subjects: %q, %q", draft.Subject, saved.Subject)
+	}
+	assertContainsAll(t, draft.HTML, `<html lang="ru-RU">`, "Пример подписки", "Draft introduction")
+	assertContainsAll(t, draft.Text, "Это тестовое письмо", "Пример подписки")
+	assertContainsAll(t, saved.HTML, `<html lang="en-US">`, "Saved introduction")
+	assertContainsAll(t, saved.Text, serverText(localeEnUS, "notification.content.empty"))
+	assertNotContainsAny(t, captured[1].message.Content, settings.EmailIntro)
 }
 
 func TestNotificationCronAutoPreferenceUsesEnglishContent(t *testing.T) {
@@ -83,10 +102,12 @@ func TestNotificationCronAutoPreferenceUsesEnglishContent(t *testing.T) {
 	user, _ := createRouteTestUser(t, app, "notification-cron-locale")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(autoLocalePreference)
-	settings.EnabledChannels = []string{"serverchan"}
+	settings.EnabledChannels = []string{"serverchan", "email"}
+	settings.EmailIntro = "Scheduled intro"
 	settings.Timezone = "UTC"
 	settings.NotificationTimeLocal = "08:00"
 	createNotificationCronRouteTestSettings(t, app, user, settings)
+	emails := captureNotificationEmails(t)
 
 	var capturedLocale appLocale
 	var capturedMessage notificationMessage
@@ -108,6 +129,11 @@ func TestNotificationCronAutoPreferenceUsesEnglishContent(t *testing.T) {
 	if result.Sent != 1 || capturedLocale != localeEnUS || capturedMessage.Title != "Renewlet subscription reminder" {
 		t.Fatalf("auto cron content should use the English background fallback: result=%#v locale=%q message=%#v", result, capturedLocale, capturedMessage)
 	}
+	if len(*emails) != 1 {
+		t.Fatalf("expected a scheduled email, got %d", len(*emails))
+	}
+	assertContainsAll(t, (*emails)[0].HTML, `<html lang="en-US">`, settings.EmailIntro)
+	assertContainsAll(t, (*emails)[0].Text, settings.EmailIntro)
 }
 
 func TestBuildDueNotificationForLocalDate(t *testing.T) {

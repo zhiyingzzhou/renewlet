@@ -1,6 +1,6 @@
 import type { MouseEvent as ReactMouseEvent } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate, useNavigationType } from 'react-router';
 import { useRouter } from '@/lib/router';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -209,6 +209,7 @@ export function useSettingsSectionNavigation(
   const firstSectionId = sections[0]?.id ?? SETTINGS_SECTIONS[0].id;
   const [activeSectionId, setActiveSectionId] = useState<SettingsSectionId>(firstSectionId);
   const location = useLocation();
+  const navigationType = useNavigationType();
   const navigate = useNavigate();
   const deferredSectionIds = options.deferredSectionIds;
   const programmaticNavigationRef = useRef<ProgrammaticNavigation | null>(null);
@@ -360,9 +361,15 @@ export function useSettingsSectionNavigation(
       locationHashHandledRef.current = null;
       return;
     }
-    const frame = window.requestAnimationFrame(() => beginProgrammaticNavigation(sectionId, false));
+    // 同一锚点也能被再次打开。先定位再承接链接的键盘焦点；后退和刷新只恢复分区。
+    const frame = window.requestAnimationFrame(() => {
+      beginProgrammaticNavigation(sectionId, false);
+      if (sectionId === "settings-display" && location.state === "locale" && navigationType !== "POP") {
+        document.getElementById("locale")?.focus({ preventScroll: true });
+      }
+    });
     return () => window.cancelAnimationFrame(frame);
-  }, [beginProgrammaticNavigation, location.hash, sections]);
+  }, [beginProgrammaticNavigation, location.hash, location.key, location.state, navigationType, sections]);
 
   useEffect(() => {
     const restoreHashAfterHistoryNavigation = () => {

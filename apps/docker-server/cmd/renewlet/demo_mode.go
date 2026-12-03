@@ -57,6 +57,8 @@ type demoProtectedSettingsSnapshot struct {
 	SMTPReplyTo             string
 	NotifyMultipleAddresses bool
 	RecipientEmail          string
+	EmailSubject            string
+	EmailIntro              string
 	BarkServerURL           string
 	BarkDeviceKey           string
 	BarkSilentPush          bool
@@ -397,6 +399,8 @@ func demoProtectedSettingsSnapshotFrom(settings appSettings) demoProtectedSettin
 		SMTPReplyTo:             strings.TrimSpace(settings.SMTPReplyTo),
 		NotifyMultipleAddresses: settings.NotifyMultipleAddresses,
 		RecipientEmail:          strings.TrimSpace(settings.RecipientEmail),
+		EmailSubject:            settings.EmailSubject,
+		EmailIntro:              settings.EmailIntro,
 		BarkServerURL:           strings.TrimSpace(settings.BarkServerURL),
 		BarkDeviceKey:           strings.TrimSpace(settings.BarkDeviceKey),
 		BarkSilentPush:          settings.BarkSilentPush,

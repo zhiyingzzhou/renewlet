@@ -17,7 +17,8 @@ import {
 } from "./upstream-response";
 import { requireNotificationHttpOk, sendNotificationJson, sendNotificationRequest } from "./notification-http";
 import { requiredSetting } from "./notification-channel-utils";
-import { serverText } from "./server-i18n";
+import { accountContentLocale, serverText } from "./server-i18n";
+import { notificationMessageFromItems } from "./notification-content";
 import type { Env } from "./types";
 import type { AppLocale } from "./http";
 import { CronBudgetExceeded, type CronBudget } from "./cron-budget";
@@ -162,7 +163,11 @@ async function sendEmail(env: Env, settings: ApiAppSettings, message: Notificati
   let to = splitList(settings.recipientEmail);
   if (!settings.notifyMultipleAddresses && to.length > 1) to = to.slice(0, 1);
   if (to.length === 0) throw new Error(serverText(locale, "smtp.recipientEmpty"));
-  const email = buildNotificationEmail(settings, message, { locale, ...(appUrl ? { appUrl } : {}) });
+  const emailLocale = accountContentLocale(settings.localePreference);
+  // 手动多渠道共用一次收集的明细；仅当邮件与其它渠道语言不同时重排正文，SMTP 错误仍使用请求语言。
+  const emailMessage = !message.emailPreview && emailLocale !== locale
+    ? notificationMessageFromItems(message.items, message.timestamp, emailLocale) : message;
+  const email = buildNotificationEmail(settings, emailMessage, { locale: emailLocale, ...(appUrl ? { appUrl } : {}) });
   const smtpConfig = notificationSmtpConfig(settings, locale);
   try {
     // SMTP使用TCP及可选STARTTLS；沿用保守预留，不能记作已测量的HTTP请求。

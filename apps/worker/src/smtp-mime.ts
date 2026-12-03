@@ -45,17 +45,17 @@ export function base64Utf8(value: string): string {
 }
 
 function composeAlternativeBody(email: SmtpEmail): string {
+  // 两个正文都可能含用户输入的长行或 MIME 分隔符。Base64 折行后可经 7-bit SMTP 原样还原。
+  const part = (type: string, content: string) => [
+    `--${MIME_BOUNDARY}`,
+    `Content-Type: text/${type}; charset=UTF-8`,
+    "Content-Transfer-Encoding: base64",
+    "",
+    base64Utf8(normalizeCrlf(content)).match(/.{1,76}/g)?.join("\r\n") ?? "",
+  ].join("\r\n");
   return [
-    `--${MIME_BOUNDARY}`,
-    "Content-Type: text/plain; charset=UTF-8",
-    "Content-Transfer-Encoding: 8bit",
-    "",
-    normalizeCrlf(email.text),
-    `--${MIME_BOUNDARY}`,
-    "Content-Type: text/html; charset=UTF-8",
-    "Content-Transfer-Encoding: 8bit",
-    "",
-    normalizeCrlf(email.html),
+    part("plain", email.text),
+    part("html", email.html),
     `--${MIME_BOUNDARY}--`,
     "",
   ].join("\r\n");
@@ -73,7 +73,24 @@ function normalizeCrlf(value: string): string {
 
 function encodeHeader(value: string): string {
   const safe = sanitizeHeader(value);
-  return /^[\x20-\x7E]*$/.test(safe) ? safe : `=?UTF-8?B?${base64Utf8(safe)}?=`;
+  if (/^[\x20-\x7E]{0,66}$/.test(safe) && !safe.includes("=?")) return safe;
+  // RFC 2047 的 encoded-word 不得跨字符或超过 75 字符；39 个 UTF-8 字节为首行的字段名留出空间。
+  const words: string[] = [];
+  const encoder = new TextEncoder();
+  let chunk = "";
+  let bytes = 0;
+  for (const character of safe) {
+    const size = encoder.encode(character).length;
+    if (bytes + size > 39) {
+      words.push(`=?UTF-8?B?${base64Utf8(chunk)}?=`);
+      chunk = "";
+      bytes = 0;
+    }
+    chunk += character;
+    bytes += size;
+  }
+  words.push(`=?UTF-8?B?${base64Utf8(chunk)}?=`);
+  return words.join("\r\n ");
 }
 
 function sanitizeHeader(value: string): string {

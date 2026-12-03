@@ -4,13 +4,41 @@ import { createDefaultAppSettings } from "../settings-defaults";
 import {
   applySettingsSecretUpdates,
   appSettingsSchema,
+  appSettingsSecretStatus,
   persistedSettingsBackupSchema,
+  settingsResponseSchema,
   settingsUpdateBodySchema,
   toEditableAppSettings,
   toPublicAppSettings,
 } from "./settings";
 
 describe("settings schema", () => {
+  it("keeps email copy optional in stored settings and validates Unicode code points before delivery", () => {
+    const copy = { emailSubject: "🌏".repeat(120), emailIntro: "🌏".repeat(498) + "\n文" };
+    expect(settingsUpdateBodySchema.parse(copy)).toEqual(copy);
+    expect(createDefaultAppSettings()).toMatchObject({ emailSubject: "", emailIntro: "" });
+    expect(persistedSettingsBackupSchema.parse({ localePreference: "auto" })).toEqual({ localePreference: "auto" });
+    for (const subject of [`${copy.emailSubject}字`, "\nSubject", "x\ty", "x\u0085", "x\u2028", "x\u2029", null]) {
+      expect(settingsUpdateBodySchema.safeParse({ emailSubject: subject }).success).toBe(false);
+    }
+    expect(settingsUpdateBodySchema.safeParse({ emailIntro: `${copy.emailIntro}!` }).success).toBe(false);
+    expect(settingsUpdateBodySchema.safeParse({ emailIntro: null }).success).toBe(false);
+  });
+
+  it("accepts both complete settings projections and rejects a partial or malformed email response", () => {
+    const settings = createDefaultAppSettings();
+    const base = toPublicAppSettings(settings, false);
+    const response = (fields: Record<string, unknown>) => settingsResponseSchema.safeParse({
+      ok: true, data: { settings: { ...base, ...fields }, secretStatus: appSettingsSecretStatus(settings) },
+    }).success;
+    expect(response({})).toBe(true);
+    expect(response({ emailSubject: "", emailIntro: "" })).toBe(true);
+    expect(response({ emailSubject: "" })).toBe(false);
+    expect(response({ emailIntro: "" })).toBe(false);
+    expect(response({ emailSubject: null, emailIntro: "" })).toBe(false);
+    expect(response({ unknown: true })).toBe(false);
+  });
+
   it("uses Frankfurter as the default exchange-rate provider", () => {
     const defaults = createDefaultAppSettings();
     expect(defaults.exchangeRateProvider).toBe("frankfurter");

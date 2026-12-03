@@ -1,18 +1,20 @@
 import { z } from "zod";
 import { cronJobResultResponseSchema, notificationChannelSchema } from "@renewlet/shared/schemas/notifications";
+import { appSettingsSchema } from "@renewlet/shared/schemas/settings";
 import type { Channel, createCronJobResult } from "./notification-jobs";
 import { lastErrorFromChannels, normalizeJobChannels } from "./notification-jobs";
-import { notificationMessageStatements, restoreNotificationJobMessage } from "./notification-message-storage";
+import { notificationMessageStatements, restoreNotificationJobResult } from "./notification-message-storage";
 import { normalizeServerLocale } from "./server-i18n";
 import type { Env, NotificationJobRow } from "./types";
 
-export type CronJobResult = ReturnType<typeof createCronJobResult>;
 const pendingSchema = z.array(notificationChannelSchema).min(1).max(notificationChannelSchema.options.length)
   .refine((channels) => new Set(channels).size === channels.length, "Duplicate delivery channel");
-const metadataSchema = cronJobResultResponseSchema.omit({ message: true }).extend({
-  messageChunkCount: z.number().int().positive(),
+const deliveryResultSchema = cronJobResultResponseSchema.extend({
   deliveryPending: pendingSchema.optional(),
+  deliveryEmailCopy: appSettingsSchema.pick({ emailSubject: true, emailIntro: true }).optional(),
 });
+const metadataSchema = deliveryResultSchema.omit({ message: true }).extend({ messageChunkCount: z.number().int().positive() });
+export type CronJobResult = ReturnType<typeof createCronJobResult> & Pick<z.infer<typeof deliveryResultSchema>, "deliveryEmailCopy">;
 
 export function notificationDeliveryPending(row: NotificationJobRow | null): Channel[] | null {
   if (!row) return null;
@@ -35,7 +37,7 @@ export async function readNotificationDelivery(env: Env, claim: NotificationJobR
     return row.content;
   });
   // owner、接管身份和分段来自同一读快照；不能把旧正文拼进新一轮渠道结果。
-  const parsed = cronJobResultResponseSchema.parse(JSON.parse(restoreNotificationJobMessage(first.result_json, parts)));
+  const { deliveryPending: _pending, ...parsed } = deliveryResultSchema.parse(restoreNotificationJobResult(first.result_json, parts));
   const items = parsed.message.items.map(({ repeatReminder, costSharing, ...item }) => ({
     ...item, ...(repeatReminder ? { repeatReminder } : {}), ...(costSharing ? { costSharing } : {}),
   }));
@@ -52,8 +54,10 @@ export async function checkpointNotificationDelivery(
   status: NotificationJobRow["status"],
   parts?: string[],
 ): Promise<boolean> {
-  const { message: _message, ...fields } = parts ? cronJobResultResponseSchema.parse(result) : result;
-  const metadata = metadataSchema.parse({ ...fields, channels: normalizeJobChannels(fields.channels), messageChunkCount: chunkCount, ...(pending.length ? { deliveryPending: pending } : {}) });
+  const { deliveryEmailCopy, ...publicResult } = result;
+  const { message: _message, ...fields } = parts ? cronJobResultResponseSchema.parse(publicResult) : publicResult;
+  const metadata = metadataSchema.parse({ ...fields, channels: normalizeJobChannels(fields.channels), messageChunkCount: chunkCount,
+    ...(pending.length ? { deliveryPending: pending } : {}), ...(pending.includes("email") && deliveryEmailCopy ? { deliveryEmailCopy } : {}) });
   const timestamp = status === "sending" ? claim.updated_at : new Date(Math.max(Date.now(), Date.parse(claim.updated_at) + 1)).toISOString();
   const update = env.DB.prepare(`UPDATE notification_jobs SET status = ?, attempts = ?, last_error = ?, result_json = ?, updated_at = ?
     WHERE user_id = ? AND id = ? AND status = ? AND attempts = ? AND updated_at = ?`)

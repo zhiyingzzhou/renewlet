@@ -438,6 +438,12 @@ func TestDemoModeAllowsNormalSettingsButProtectsExternalIntegrationSettings(t *t
 	if protectedDiscord.Code != http.StatusForbidden {
 		t.Fatalf("expected Discord/PushPlus settings save to be forbidden, got %d: %s", protectedDiscord.Code, protectedDiscord.Body.String())
 	}
+	for _, field := range []string{"emailSubject", "emailIntro"} {
+		response := serveTestRequest(t, app, http.MethodPut, "/api/app/settings", `{"`+field+`":"demo"}`, token)
+		if response.Code != http.StatusForbidden {
+			t.Fatalf("expected demo %s write to be forbidden, got %d", field, response.Code)
+		}
+	}
 	settingsRecord, err = app.FindFirstRecordByFilter("settings", "user = {:user}", dbx.Params{"user": demo.Id})
 	if err != nil {
 		t.Fatal(err)

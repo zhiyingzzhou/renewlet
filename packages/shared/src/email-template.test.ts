@@ -4,6 +4,8 @@ import { EMAIL_MAX_HTML_BYTES, buildNotificationEmail, type NotificationEmailIte
 
 function settings(overrides: Partial<NotificationEmailSettings> = {}): NotificationEmailSettings {
   return {
+    emailSubject: "",
+    emailIntro: "",
     themeVariant: "emerald",
     themeCustomColor: { h: 160, s: 84, l: 39 },
     ...overrides,
@@ -143,24 +145,31 @@ describe("buildNotificationEmail", () => {
   });
 
   it("renders en-US test notifications and settings CTA", () => {
-    const email = buildNotificationEmail(settings(), {
-      title: "Renewlet test notification",
-      content: "If you received this message, the channel is ready.",
+    const email = buildNotificationEmail(settings({ emailSubject: "{title}", emailIntro: "Hello <Team>\n{date}" }), {
+      title: "Renewlet subscription reminder",
+      content: "Upcoming renewals:\nExample subscription · 12 USD",
       timestamp: "2026-05-14 08:00:00 UTC",
       hasPayload: true,
-      items: [],
+      emailPreview: true,
+      items: [item("renewal", "Example subscription", "12", "USD", "2026-05-17", 3)],
     }, { locale: "en-US", appUrl: "https://renewlet.example" });
 
     expect(email.html).toContain('<html lang="en-US">');
-    expect(email.html).toContain("<title>Renewlet test notification</title>");
+    expect(email.subject).toBe("[Test] {title}");
+    expect(email.html).toContain("<title>[Test] {title}</title>");
     expect(email.html).toContain("Channel check");
-    expect(email.html).toContain("If you received this message");
+    expect(email.html).toContain("This is a test email.");
+    expect(email.text).toContain("This is a test email.");
+    expect(email.text.split("Hello <Team>\n{date}")).toHaveLength(2);
+    expect(email.html.split("Hello &lt;Team&gt;<br>{date}")).toHaveLength(2);
+    expect(email.html.indexOf("email-summary-panel")).toBeLessThan(email.html.indexOf("Hello &lt;"));
+    expect(email.html.indexOf("Hello &lt;")).toBeLessThan(email.html.indexOf("email-group-card"));
     expect(email.html).toContain("Generated at");
     expect(email.html).toContain('href="https://renewlet.example/settings"');
     expectEmailBrand(email.html);
     expect(email.html).not.toContain('<h1 class="email-h1"');
     expect(email.html).not.toContain("class=\"email-message-panel\"");
-    expect(email.html).not.toContain("class=\"email-group-card\"");
+    expect(email.html).toContain("class=\"email-group-card\"");
     expect(email.html).not.toContain("padding-bottom:36px");
     expect(email.html).not.toContain("email-card-bottom-safe-area");
     expect(email.html).not.toContain("email-ledger");
@@ -242,7 +251,7 @@ describe("buildNotificationEmail", () => {
   it("falls back to compact content when html would exceed the clipping guard", () => {
     // Worker 和 Go 共用同一体积预算；超长账单列表必须走 compact fallback，避免邮件客户端裁剪关键内容。
     const items = Array.from({ length: 800 }, (_, index) => item("renewal", `Very Long Subscription Name ${index}`, "18", "CNY", "2026-05-17", 3));
-    const email = buildNotificationEmail(settings(), {
+    const email = buildNotificationEmail(settings({ emailIntro: "Compact <intro>" }), {
       title: "Renewlet 订阅提醒",
       content: "即将续费：Renewlet\n".repeat(2_000),
       timestamp: "2026-05-14 08:00:00 UTC",
@@ -251,6 +260,8 @@ describe("buildNotificationEmail", () => {
     }, { locale: "zh-CN" });
 
     expect(new TextEncoder().encode(email.html).length).toBeLessThan(EMAIL_MAX_HTML_BYTES);
+    expect(email.html.split("Compact &lt;intro&gt;")).toHaveLength(2);
+    expect(email.text.split("Compact <intro>")).toHaveLength(2);
     expect(email.html).toContain("内容较长");
     expect(email.html).toContain("提醒项目");
     expect(email.html).toContain(">800</strong>");
@@ -279,11 +290,12 @@ function expectEmailBrand(html: string) {
 
 function testMessage(): NotificationEmailMessage {
   return {
-    title: "Renewlet 测试通知",
-    content: "如果你收到这条消息，说明通知渠道已经配置成功。",
+    title: "Renewlet 订阅提醒",
+    content: "示例订阅 · 12 CNY",
     timestamp: "2026-05-14 08:00:00 UTC",
     hasPayload: true,
-    items: [],
+    emailPreview: true,
+    items: [item("renewal", "示例订阅", "12", "CNY", "2026-05-17", 3)],
   };
 }
 

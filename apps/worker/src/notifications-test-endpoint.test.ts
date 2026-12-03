@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDefaultAppSettings } from "@renewlet/shared/settings-defaults";
 import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
-import { notificationTest } from "./notifications";
+import { notificationRun, notificationTest } from "./notifications";
+import { sendSmtpEmail } from "./smtp";
+import { notificationSenders } from "./notification-channel-send";
+import { createCronFixture, scheduledAt } from "./cron-test-support";
+import { insertSubscriptionStatement, subscriptionRow } from "./subscription-d1-test-support";
+import { serverText } from "./server-i18n";
 import { NOTIFICATION_HTTP_TIMEOUT_MS } from "./notification-http";
 import type { Env } from "./types";
 
@@ -14,10 +19,8 @@ vi.mock("./auth", () => ({
 }));
 
 vi.mock("./smtp", () => ({
-  notificationSmtpConfig: () => {
-    throw new Error("SMTP should not be used by notification test endpoint tests");
-  },
-  sendSmtpEmail: async () => undefined,
+  notificationSmtpConfig: vi.fn(() => ({ username: "", password: "" })),
+  sendSmtpEmail: vi.fn().mockResolvedValue(undefined),
 }));
 
 type FakeD1Query = {
@@ -91,11 +94,66 @@ afterEach(() => {
 
 describe("Cloudflare notification test endpoint upstream details", () => {
   beforeEach(() => {
+    vi.mocked(sendSmtpEmail).mockClear();
     authMocks.requireAuth.mockReset();
     authMocks.requireAuth.mockResolvedValue({
       user: { id: "usr_due", role: "admin" },
       session: { id: "ses" },
     });
+  });
+
+  it.each([
+    ["auto", "en-US"], ["zh-CN", "zh-CN"], ["ru-RU", "ru-RU"], ["en-US", "en-US"],
+  ] as const)("renders the %s email draft for both recipients without reading subscriptions", async (localePreference, locale) => {
+    await notificationTest(notificationTestRequest("email", {
+      localePreference, emailSubject: "{team}", emailIntro: "草稿\n引言", notifyMultipleAddresses: true,
+      recipientEmail: "first@example.test,second@example.test",
+    }), settingsEnv());
+    const [, email, requestLocale] = vi.mocked(sendSmtpEmail).mock.calls[0]!;
+    expect(requestLocale).toBe("zh-CN");
+    expect(email.to).toEqual(["first@example.test", "second@example.test"]);
+    expect(email.subject).toBe(serverText(locale, "email.previewSubject").replace("{subject}", "{team}"));
+    expect(email.text).toContain(serverText(locale, "email.previewNotice"));
+    expect(email.text).toContain(serverText(locale, "email.sampleSubscription"));
+    expect(email.html).toContain(`<html lang="${locale}">`);
+    expect(email.html).toContain("草稿<br>引言");
+  });
+
+  it("returns SMTP configuration errors in the request language", async () => {
+    await expect(notificationTest(notificationTestRequest("email", { localePreference: "ru-RU" }), settingsEnv()))
+      .rejects.toMatchObject({ message: expect.stringContaining(serverText("zh-CN", "smtp.recipientEmpty")) });
+  });
+
+  it("uses one subscription list for manual email and other channels in different languages", async () => {
+    const { db, env, ids } = createCronFixture(1);
+    try {
+      vi.useFakeTimers();
+      vi.setSystemTime(scheduledAt);
+      const userId = ids[0]!;
+      authMocks.requireAuth.mockResolvedValue({ user: { id: userId } });
+      await insertSubscriptionStatement(env, subscriptionRow("s1", { user_id: userId, next_billing_date: "2026-09-11" })).run();
+      const account = settings({ localePreference: "auto", enabledChannels: ["serverchan", "email"],
+        recipientEmail: "first@example.test,second@example.test", emailSubject: "Billing {team}", emailIntro: "Private" });
+      db.prepare("UPDATE settings SET settings_json = ? WHERE user_id = ?").run(JSON.stringify(account), userId);
+      const statements = vi.spyOn(env.DB, "prepare");
+      const other = vi.spyOn(notificationSenders, "serverchan").mockResolvedValue(undefined);
+      const request = new Request("https://renewlet.test/api/app/notifications/run", {
+        method: "POST", headers: { "x-renewlet-locale": "zh-CN", "content-type": "application/json" }, body: "{}",
+      });
+      expect((await notificationRun(request, env)).status).toBe(200);
+      const [, email] = vi.mocked(sendSmtpEmail).mock.calls[0]!;
+      expect(email.to).toEqual(["first@example.test"]);
+      expect(email.subject).toBe("Billing {team}");
+      expect(email.html).toContain("1 subscription reminder is ready.");
+      expect(email.text).toContain(serverText("en-US", "notification.content.renewalBlock"));
+      expect(email.text).toContain("Private");
+      const otherMessage = other.mock.calls[0]?.[0].message;
+      expect(otherMessage?.content).toContain(serverText("zh-CN", "notification.content.renewalBlock"));
+      expect(otherMessage?.content).not.toContain("Private");
+      expect(statements.mock.calls.filter(([sql]) => sql.includes("FROM subscriptions WHERE user_id = ? ORDER BY created_at DESC"))).toHaveLength(1);
+    } finally {
+      db.close();
+    }
   });
 
   it("uses the current request locale instead of the account preference", async () => {

@@ -13,7 +13,7 @@ import {
   DEFAULT_SETTINGS,
   type AppSettings,
 } from "@/types/subscription";
-import { EMPTY_SETTINGS_SECRET_STATUS, normalizeSettings, settingsService } from "@/services/settings-service";
+import { normalizeSettings, settingsService } from "@/services/settings-service";
 import type { SettingsReadModel } from "@/services/settings-service";
 import type { SettingsSecretUpdates } from "@/lib/api/schemas/settings";
 import { SETTINGS_QUERY_KEY } from "@/hooks/settings-query-key";
@@ -41,6 +41,7 @@ export function useSettingsEnvelope() {
 }
 
 type SettingsMutationInput = Partial<AppSettings> | {
+  baseline?: AppSettings;
   patch: Partial<AppSettings>;
   secretUpdates: SettingsSecretUpdates;
 };
@@ -49,12 +50,9 @@ export function useUpdateSettings() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: SettingsMutationInput) => {
-      const current = queryClient.getQueryData<SettingsReadModel>(SETTINGS_QUERY_KEY) ?? {
-        settings: DEFAULT_SETTINGS,
-        secretStatus: EMPTY_SETTINGS_SECRET_STATUS,
-      };
       const command = "patch" in input ? input : { patch: input, secretUpdates: {} };
-      return await settingsService.update(current.settings, command.patch, command.secretUpdates);
+      const baseline = command.baseline ?? queryClient.getQueryData<SettingsReadModel>(SETTINGS_QUERY_KEY)?.settings ?? DEFAULT_SETTINGS;
+      return settingsService.update(baseline, command.patch, command.secretUpdates);
     },
     onSuccess: (settings) => {
       const previousTimeZone = queryClient.getQueryData<SettingsReadModel>(SETTINGS_QUERY_KEY)?.settings.timezone;

@@ -8,7 +8,7 @@ import {
   type ApiAppSettings,
 } from "@renewlet/shared/schemas/settings";
 import { mergeAppSettingsPatch } from "@renewlet/shared/settings-normalization";
-import { ensureSettings, getCustomConfig, getTelegramBotBinding, putCustomConfig, settingsUpsertStatement } from "./db";
+import { ensureSettings, getCustomConfig, getStoredSettingsJson, getTelegramBotBinding, putCustomConfig, settingsFromRowJson, writeSettingsBatch } from "./db";
 import { HttpError, readJson, requestLocale, successJson } from "./http";
 import { requireAuth } from "./auth";
 import { serverText } from "./server-i18n";
@@ -24,7 +24,7 @@ import type { Env } from "./types";
 export async function readSettings(request: Request, env: Env): Promise<Response> {
   const auth = await requireAuth(request, env);
   const settings = await ensureSettings(env, auth.user.id);
-  return successJson(settingsResponse(settings));
+  return successJson(settingsResponse(request, settings));
 }
 
 /**
@@ -36,25 +36,26 @@ export async function updateSettings(request: Request, env: Env): Promise<Respon
   const locale = requestLocale(request);
   const auth = await requireAuth(request, env);
   const patch = await readJson(request, settingsUpdateBodySchema, locale);
-  const current = await ensureSettings(env, auth.user.id);
   const { secretUpdates, ...publicPatch } = patch;
-  // HTTP patch 不含 secret 字段；先合并公开配置，再在内存应用判别联合，最终统一过完整持久化 schema。
-  const withPublicPatch = mergeAppSettingsPatch(current, publicPatch);
-  const next = applySettingsSecretUpdates(withPublicPatch, secretUpdates);
-  await rejectInstalledTelegramBotSettingsChange(env, auth.user.id, current, next, locale);
-  const statements = [settingsUpsertStatement(env, auth.user.id, next)];
-  if (costSharingScheduleSettingsChanged(current, next)) {
-    statements.push(...await buildCostSharingCollectionReminderMirrorStatements(env, auth.user.id, next));
+  // 两个页面同时提交时，基于最新设置重算一次 patch 和派生写；持续冲突交还表单，不能以过期快照返回保存成功。
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const original = await getStoredSettingsJson(env, auth.user.id);
+    const current = settingsFromRowJson(original);
+    const next = applySettingsSecretUpdates(mergeAppSettingsPatch(current, publicPatch), secretUpdates);
+    await rejectInstalledTelegramBotSettingsChange(env, auth.user.id, current, next, locale);
+    const statements: D1PreparedStatement[] = [];
+    if (costSharingScheduleSettingsChanged(current, next)) {
+      statements.push(...await buildCostSharingCollectionReminderMirrorStatements(env, auth.user.id, next));
+    }
+    if (subscriptionScheduleSettingsChanged(current, next)) {
+      statements.push(...await buildSubscriptionSchedulerRefreshStatements(env, auth.user.id, {
+        resetAutoRenewCheck: false,
+        settings: next,
+      }));
+    }
+    if (await writeSettingsBatch(env, auth.user.id, original, next, statements)) return successJson(settingsResponse(request, next));
   }
-  if (subscriptionScheduleSettingsChanged(current, next)) {
-    statements.push(...await buildSubscriptionSchedulerRefreshStatements(env, auth.user.id, {
-      resetAutoRenewCheck: false,
-      settings: next,
-    }));
-  }
-  // settings、受全局规则影响的镜像和 scheduler schedule 必须同批提交，失败时浏览器仍看到旧配置。
-  await env.DB.batch(statements);
-  return successJson(settingsResponse(next));
+  throw new HttpError(409, serverText(locale, "settings.writeConflict"), "SETTINGS_WRITE_CONFLICT");
 }
 
 function subscriptionScheduleSettingsChanged(before: ApiAppSettings, after: ApiAppSettings): boolean {
@@ -67,9 +68,9 @@ function costSharingScheduleSettingsChanged(before: ApiAppSettings, after: ApiAp
     || before.notificationReminderDays !== after.notificationReminderDays;
 }
 
-function settingsResponse(settings: ApiAppSettings) {
+function settingsResponse(request: Request, settings: ApiAppSettings) {
   return settingsPayloadSchema.parse({
-    settings: toPublicAppSettings(settings),
+    settings: toPublicAppSettings(settings, new URL(request.url).searchParams.get("include") === "emailCopy"),
     secretStatus: appSettingsSecretStatus(settings),
   });
 }

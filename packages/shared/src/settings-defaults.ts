@@ -64,6 +64,8 @@ export function createDefaultAppSettings(options: DefaultSettingsOptions = {}): 
     smtpReplyTo: "",
     notifyMultipleAddresses: false,
     recipientEmail: "",
+    emailSubject: "",
+    emailIntro: "",
     barkServerUrl: "https://api.day.app",
     barkDeviceKey: "",
     barkSilentPush: false,

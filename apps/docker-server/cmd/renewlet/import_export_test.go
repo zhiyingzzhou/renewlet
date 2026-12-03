@@ -26,6 +26,30 @@ func TestImportPreviewRequiresAuth(t *testing.T) {
 	}
 }
 
+func TestImportPreservesSmtpProfileWhenBackupPasswordIsRedacted(t *testing.T) {
+	app := newSchemaTestApp(t)
+	if err := ensureSchema(app); err != nil {
+		t.Fatal(err)
+	}
+	user, _ := createRouteTestUser(t, app, "user")
+	const original = `{"smtpHost":"target.example.test","smtpPort":"465","smtpSecure":true,"smtpUser":"target","smtpPassword":"fixture-password","smtpFrom":"target@example.test","smtpReplyTo":"reply@example.test"}`
+	const redacted = `{"smtpHost":"source.example.test","smtpPort":"587","smtpSecure":false,"smtpUser":"source","smtpPassword":"","smtpFrom":"source@example.test","smtpReplyTo":"","emailIntro":"Restored intro","recipientEmail":"restored@example.test"}`
+	for _, raw := range []string{original, redacted} {
+		if _, err := applyImportedSettings(app, user, json.RawMessage(raw)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := currentUserSettings(app, user)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.SMTPHost != "target.example.test" || got.SMTPPort != "465" || !got.SMTPSecure || got.SMTPUser != "target" ||
+		got.SMTPPassword != "fixture-password" || got.SMTPFrom != "target@example.test" || got.SMTPReplyTo != "reply@example.test" ||
+		got.EmailIntro != "Restored intro" || got.RecipientEmail != "restored@example.test" {
+		t.Fatal("incomplete backup replaced the destination SMTP profile or lost the restored message")
+	}
+}
+
 func TestImportApplyCreatesAndSkipsByImportKey(t *testing.T) {
 	app := newSchemaTestApp(t)
 	if err := ensureSchema(app); err != nil {

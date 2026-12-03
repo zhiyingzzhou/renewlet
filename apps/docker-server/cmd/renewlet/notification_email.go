@@ -7,13 +7,17 @@ package main
 //
 // 注意： NotifyMultipleAddresses 只影响收件人截断，不应改变配置校验；否则会让测试发送和定时发送表现不一致。
 import (
+	"crypto/rand"
+	"encoding/base64"
 	"errors"
+	"mime"
 	"net/mail"
 	"os"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
-	"github.com/pocketbase/pocketbase/tools/mailer"
+	smtpmail "github.com/wneessen/go-mail"
 )
 
 // sendEmail 发送 SMTP 邮件通知。
@@ -29,53 +33,84 @@ func sendEmail(settings appSettings, message notificationMessage, locale appLoca
 	if len(recipients) == 0 {
 		return errors.New(serverText(locale, "smtp.recipientRequired"))
 	}
-	to := make([]mail.Address, 0, len(recipients))
+	to := make([]*mail.Address, 0, len(recipients))
 	for _, recipient := range recipients {
 		addr, err := mail.ParseAddress(recipient)
 		if err != nil {
 			return errors.New(serverFormat(locale, "smtp.recipientInvalid", map[string]interface{}{"recipient": recipient}))
 		}
-		to = append(to, *addr)
+		to = append(to, addr)
 	}
 	from, err := mail.ParseAddress(config.From)
 	if err != nil {
 		return errors.New(serverText(locale, "smtp.fromInvalid"))
 	}
-	headers := map[string]string{}
+	content, err := buildNotificationEmail(settings, message, locale)
+	if err != nil {
+		return err
+	}
+	email := content.smtpMessage()
+	email.SetAddrHeaderFromMailAddress(smtpmail.HeaderFrom, from)
+	email.SetAddrHeaderFromMailAddress(smtpmail.HeaderTo, to...)
+	email.SetMessageIDWithValue(rand.Text() + from.Address[strings.LastIndexByte(from.Address, '@'):])
 	if config.ReplyTo != "" {
 		replyTo, err := mail.ParseAddress(config.ReplyTo)
 		if err != nil {
 			return errors.New(serverText(locale, "smtp.replyToInvalid"))
 		}
-		headers["Reply-To"] = replyTo.String()
+		email.SetAddrHeaderFromMailAddress(smtpmail.HeaderReplyTo, replyTo)
 	}
-	client := &mailer.SMTPClient{
-		Host:       config.Host,
-		Port:       config.Port,
-		Username:   config.Username,
-		Password:   config.Password,
-		TLS:        config.Secure,
-		AuthMethod: mailer.SMTPAuthPlain,
+	options := []smtpmail.Option{smtpmail.WithPort(config.Port), smtpmail.WithHELO("localhost"), smtpmail.WithTLSPolicy(smtpmail.TLSOpportunistic)}
+	if config.Secure {
+		options = append(options, smtpmail.WithSSL())
 	}
-	if authMethod := strings.TrimSpace(os.Getenv("SMTP_AUTH_METHOD")); authMethod != "" && !hasSettingsSmtpConfig(settings) {
-		client.AuthMethod = authMethod
+	if config.Username != "" {
+		method := smtpmail.SMTPAuthPlain
+		if !hasSettingsSmtpConfig(settings) && strings.TrimSpace(os.Getenv("SMTP_AUTH_METHOD")) == string(smtpmail.SMTPAuthLogin) {
+			method = smtpmail.SMTPAuthLogin
+		}
+		options = append(options, smtpmail.WithUsername(config.Username), smtpmail.WithPassword(config.Password), smtpmail.WithSMTPAuth(method))
 	}
-	htmlBody, err := buildEmailHTMLMessage(settings, message, locale)
+	client, err := smtpmail.NewClient(config.Host, options...)
 	if err != nil {
 		return err
 	}
-	if err := client.Send(&mailer.Message{
-		From:    *from,
-		To:      to,
-		Subject: message.Title,
-		HTML:    htmlBody,
-		Text:    buildEmailTextBody(message),
-		Headers: headers,
-	}); err != nil {
+	if err := client.DialAndSend(email); err != nil {
 		message := redactUpstreamSecrets(err.Error(), []string{config.Username, config.Password})
 		return newNotificationChannelError(message, createUpstreamErrorDetails(nil, message))
 	}
 	return nil
+}
+
+type notificationEmail struct {
+	Subject, HTML, Text string
+}
+
+func (content notificationEmail) smtpMessage() *smtpmail.Msg {
+	email := smtpmail.NewMsg(smtpmail.WithEncoding(smtpmail.EncodingB64), smtpmail.WithNoDefaultUserAgent())
+	email.Subject(smtpSubject(content.Subject))
+	email.SetBodyString(smtpmail.TypeTextPlain, content.Text)
+	email.AddAlternativeString(smtpmail.TypeTextHTML, content.HTML)
+	return email
+}
+
+// go-mail 为 Subject 首行预留字段名和折行空格。首词最多 63 字节，否则部分收件端会把空首行解成前导空格。
+// 长串及形似编码词的 ASCII 同样按字符边界封装，确保折行后逐字还原。
+func smtpSubject(subject string) string {
+	encoded := mime.BEncoding.Encode("UTF-8", subject)
+	if len(encoded) <= 63 && (encoded != subject || !strings.Contains(subject, "=?")) {
+		return encoded
+	}
+	var words []string
+	for len(subject) > 0 {
+		end := min(36, len(subject))
+		for end < len(subject) && !utf8.RuneStart(subject[end]) {
+			end--
+		}
+		words = append(words, "=?UTF-8?B?"+base64.StdEncoding.EncodeToString([]byte(subject[:end]))+"?=")
+		subject = subject[end:]
+	}
+	return strings.Join(words, " ")
 }
 
 type smtpConfig struct {
@@ -151,8 +186,30 @@ func buildTextMessage(message notificationMessage) string {
 	return message.Title + "\n\n" + message.Content + "\n\n" + message.Timestamp
 }
 
-func buildEmailTextBody(message notificationMessage) string {
-	return message.Content + "\n\n" + message.Timestamp
+func buildNotificationEmail(settings appSettings, message notificationMessage, requestLanguage appLocale) (*notificationEmail, error) {
+	locale := accountContentLocale(settings)
+	// 邮件的两种 MIME 正文共用同一批提醒项和生成时间；多渠道手动发送无需再次查询订阅。
+	if !message.EmailPreview && locale != requestLanguage {
+		message = notificationMessageFromItems(message.Items, message.Timestamp, locale)
+	}
+	if subject := strings.TrimSpace(settings.EmailSubject); subject != "" {
+		message.Title = subject
+	}
+	var paragraphs []string
+	if message.EmailPreview {
+		message.Title = serverFormat(locale, "email.previewSubject", map[string]interface{}{"subject": message.Title})
+		paragraphs = append(paragraphs, serverText(locale, "email.previewNotice"))
+	}
+	if intro := strings.TrimSpace(settings.EmailIntro); intro != "" {
+		paragraphs = append(paragraphs, intro)
+	}
+	html, err := buildEmailHTMLMessage(settings, message, locale)
+	if err != nil {
+		return nil, err
+	}
+	return &notificationEmail{
+		Subject: message.Title, HTML: html, Text: strings.Join(append(paragraphs, message.Content, message.Timestamp), "\n\n"),
+	}, nil
 }
 
 func localizedFieldLabel(locale appLocale, key string) string {

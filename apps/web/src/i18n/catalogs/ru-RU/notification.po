@@ -294,7 +294,7 @@ msgid "notification.historyEmpty"
 msgstr "Записи появятся здесь, когда наступит время уведомлений."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:149
+#: src/i18n/descriptors/notification.ts:150
 msgid "notification.refresh"
 msgstr "Обновить"
 
@@ -304,12 +304,12 @@ msgid "media.loadMoreUploadedLogo"
 msgstr "Загрузить ещё"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:151
+#: src/i18n/descriptors/notification.ts:152
 msgid "notification.loadMore"
 msgstr "Загрузить ещё"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:150
+#: src/i18n/descriptors/notification.ts:151
 msgid "notification.historyLoadFailed"
 msgstr "Не удалось загрузить историю уведомлений. Попробуйте позже."
 
@@ -324,7 +324,7 @@ msgid "notification.content.expiryBlock"
 msgstr "Скоро истекают:"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:145
+#: src/i18n/descriptors/notification.ts:146
 msgid "notification.upcomingTab"
 msgstr "Ближайшие"
 
@@ -339,12 +339,12 @@ msgid "notification.status.sending"
 msgstr "Отправляется"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:147
+#: src/i18n/descriptors/notification.ts:148
 msgid "notification.historyTab"
 msgstr "История"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:148
+#: src/i18n/descriptors/notification.ts:149
 msgid "notification.executionSnapshotsDescription"
 msgstr "История отправок хранит снимок настроек и результата каждого запуска."
 
@@ -449,7 +449,7 @@ msgid "notification.status.sent"
 msgstr "Отправлено"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:146
+#: src/i18n/descriptors/notification.ts:147
 msgid "notification.upcomingDescription"
 msgstr "Рассчитывается на лету по текущим настройкам уведомлений на ближайшие 30 дней."
 
@@ -612,6 +612,11 @@ msgstr "Ожидает"
 #: src/i18n/descriptors/notification.ts:54
 msgid "media.providerFilter.ariaLabel"
 msgstr "Фильтр источников встроенных значков"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/notification.ts:145
+msgid "notification.systemReminderContent"
+msgstr "Текст системного напоминания"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:131

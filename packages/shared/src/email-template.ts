@@ -17,6 +17,8 @@ const SERVER_CATALOGS: Record<Locale, ServerCatalog> = {
 };
 
 export interface NotificationEmailSettings {
+  emailSubject: string;
+  emailIntro: string;
   themeVariant: string;
   themeCustomColor: {
     h: number;
@@ -50,6 +52,7 @@ export interface NotificationEmailItem {
 
 /** 渠道层传入邮件模板的统一消息，不包含任何 SMTP token 或 provider 响应。 */
 export interface NotificationEmailMessage {
+  emailPreview?: true;
   title: string;
   content: string;
   timestamp: string;
@@ -111,6 +114,8 @@ export interface EmailCopy {
   generated: string;
   noReminders: string;
   testNotification: string;
+  previewNotice: string;
+  reminderItem: string;
   reminderItems: string;
   message: string;
   emptyDetails: string;
@@ -133,6 +138,7 @@ export interface EmailCopy {
   daysBefore: string;
   repeatEvery: string;
   preheaderItems: string;
+  preheaderOne: string;
   ctaViewSubscriptions: string;
   ctaOpenSettings: string;
 }
@@ -142,6 +148,7 @@ export interface EmailTemplateData {
   lang: Locale;
   title: string;
   preheader: string;
+  introLines: string[];
   statusLabel: string;
   summary: EmailSummaryPanel;
   messagePanel: EmailMessagePanel | null;
@@ -154,7 +161,7 @@ export interface EmailTemplateData {
   brand: EmailBrand;
 }
 
-export type EmailLayoutMode = "reminder-list" | "test-status" | "empty-message" | "compact-message";
+export type EmailLayoutMode = "reminder-list" | "empty-message" | "compact-message";
 
 export interface EmailSummaryPanel {
   eyebrow: string;
@@ -204,14 +211,20 @@ export function buildNotificationEmail(
   message: NotificationEmailMessage,
   options: BuildNotificationEmailOptions,
 ): NotificationEmail {
-  const data = buildEmailTemplateData(settings, message, options, false);
+  const copy = loadEmailCopy(options.locale);
+  const subject = settings.emailSubject.trim() || message.title;
+  const title = message.emailPreview
+    ? formatCatalogCopy(serverText(options.locale, "email.previewSubject"), { subject })
+    : subject;
+  const input = { ...message, title };
+  const data = buildEmailTemplateData(settings, input, options, copy, false);
   let html = renderEmailTemplate(data);
   if (utf8ByteLength(html) > EMAIL_MAX_HTML_BYTES) {
-    html = renderEmailTemplate(buildEmailTemplateData(settings, message, options, true));
+    html = renderEmailTemplate(buildEmailTemplateData(settings, input, options, copy, true));
   }
   return {
-    subject: message.title,
-    text: `${message.content}\n\n${message.timestamp}`,
+    subject: title,
+    text: [message.emailPreview && copy.previewNotice, settings.emailIntro.trim(), message.content, message.timestamp].filter(Boolean).join("\n\n"),
     html,
   };
 }
@@ -220,10 +233,10 @@ function buildEmailTemplateData(
   settings: NotificationEmailSettings,
   input: NotificationEmailMessage,
   options: BuildNotificationEmailOptions,
+  copy: EmailCopy,
   compact: boolean,
 ): EmailTemplateData {
   const locale = options.locale;
-  const copy = loadEmailCopy(locale);
   const itemCount = input.items.length;
   const hasReminderItems = itemCount > 0;
   const layoutMode = emailLayoutMode(input, compact);
@@ -232,18 +245,20 @@ function buildEmailTemplateData(
     : input;
   const theme = emailThemeFromSettings(settings);
   const groups = message.items.length > 0 ? buildEmailTemplateGroups(message.items, copy) : [];
-  const statusLabel = emailStatusLabel(itemCount, input.hasPayload, copy);
+  const statusLabel = input.emailPreview ? copy.testNotification : hasReminderItems ? copy.generated : copy.noReminders;
+  const preheader = emailPreheader(input, copy);
   const messagePanel = layoutMode === "empty-message" || layoutMode === "compact-message"
     ? { label: copy.message, lines: splitEmailContentLines(message.content, copy) }
     : null;
-  const cta = emailCtaFromAppUrl(options.appUrl ?? "", hasReminderItems, copy);
+  const cta = emailCtaFromAppUrl(options.appUrl ?? "", hasReminderItems && !input.emailPreview, copy);
   return {
     layoutMode,
     lang: locale,
     title: input.title,
-    preheader: emailPreheader(input, copy),
+    preheader,
+    introLines: settings.emailIntro.trim() ? settings.emailIntro.trim().split(/\r\n|\r|\n/) : [],
     statusLabel,
-    summary: emailSummaryPanel(itemCount, groups, statusLabel, message, copy),
+    summary: emailSummaryPanel(itemCount, groups, statusLabel, preheader, copy),
     messagePanel,
     groups,
     cta,
@@ -257,8 +272,7 @@ function buildEmailTemplateData(
 
 function emailLayoutMode(input: NotificationEmailMessage, compact: boolean): EmailLayoutMode {
   if (compact) return "compact-message";
-  if (input.items.length > 0) return "reminder-list";
-  return input.hasPayload ? "test-status" : "empty-message";
+  return input.items.length ? "reminder-list" : "empty-message";
 }
 
 function loadEmailCopy(locale: Locale): EmailCopy {
@@ -268,6 +282,8 @@ function loadEmailCopy(locale: Locale): EmailCopy {
     generated: text("email.generated"),
     noReminders: text("email.noReminders"),
     testNotification: text("email.testNotification"),
+    previewNotice: text("email.previewNotice"),
+    reminderItem: text("email.reminderItem"),
     reminderItems: text("email.reminderItems"),
     message: text("email.message"),
     emptyDetails: text("email.emptyDetails"),
@@ -290,6 +306,7 @@ function loadEmailCopy(locale: Locale): EmailCopy {
     daysBefore: text("email.daysBefore"),
     repeatEvery: text("email.repeatEvery"),
     preheaderItems: text("email.preheaderItems"),
+    preheaderOne: text("email.preheaderOne"),
     ctaViewSubscriptions: text("email.ctaViewSubscriptions"),
     ctaOpenSettings: text("email.ctaOpenSettings"),
   };
@@ -321,25 +338,19 @@ function buildEmailTemplateGroups(items: NotificationEmailItem[], copy: EmailCop
     .filter((group) => group.count > 0);
 }
 
-function emailStatusLabel(itemCount: number, hasPayload: boolean, copy: EmailCopy): string {
-  if (itemCount === 0 && !hasPayload) return copy.noReminders;
-  if (itemCount === 0) return copy.testNotification;
-  return copy.generated;
-}
-
 function emailSummaryPanel(
   itemCount: number,
   groups: EmailTemplateGroup[],
   statusLabel: string,
-  message: NotificationEmailMessage,
+  detail: string,
   copy: EmailCopy,
 ): EmailSummaryPanel {
   const hasReminderItems = itemCount > 0;
   return {
     eyebrow: statusLabel,
     value: String(itemCount),
-    label: hasReminderItems ? copy.reminderItems : statusLabel,
-    detail: hasReminderItems ? formatCatalogCopy(copy.preheaderItems, { count: itemCount }) : firstNonEmptyLine(message.content) || message.title,
+    label: itemCount === 1 ? copy.reminderItem : hasReminderItems ? copy.reminderItems : statusLabel,
+    detail,
     rows: emailSummaryRows(itemCount, groups, copy),
   };
 }
@@ -437,6 +448,8 @@ function validEmailCustomColor(color: NotificationEmailSettings["themeCustomColo
 }
 
 function emailPreheader(message: NotificationEmailMessage, copy: EmailCopy): string {
+  if (message.emailPreview) return copy.previewNotice;
+  if (message.items.length === 1) return copy.preheaderOne;
   if (message.items.length > 0) return formatCatalogCopy(copy.preheaderItems, { count: message.items.length });
   return firstNonEmptyLine(message.content) || message.title;
 }

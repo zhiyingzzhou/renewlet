@@ -19,6 +19,7 @@ import (
 
 	"github.com/pocketbase/dbx"
 	"github.com/pocketbase/pocketbase/core"
+	"github.com/pocketbase/pocketbase/tools/router"
 )
 
 type settingsResponse struct {
@@ -98,7 +99,14 @@ func handleSettingsRead(app core.App, e *core.RequestEvent) error {
 	if err != nil {
 		return e.InternalServerError(serverText(locale, "common.internalError"), err)
 	}
-	return apiSuccessJSON(e, http.StatusOK, newSettingsResponse(settings))
+	return respondSettings(e, settings)
+}
+
+func respondSettings(e *core.RequestEvent, settings appSettings) error {
+	return apiSuccessJSON(e, http.StatusOK, settingsResponse{
+		Settings:     publicAppSettings{appSettings: settings, includeEmailCopy: e.Request.URL.Query().Get("include") == "emailCopy"},
+		SecretStatus: appSettingsSecretStatus(settings),
+	})
 }
 
 func handleSettingsUpdate(app core.App, e *core.RequestEvent) error {
@@ -109,27 +117,26 @@ func handleSettingsUpdate(app core.App, e *core.RequestEvent) error {
 		return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 	}
 
-	record, current, err := settingsRecordOrDefault(app, e.Auth.Id)
-	if err != nil {
-		return e.InternalServerError(serverText(locale, "common.internalError"), err)
-	}
-
-	next, err := mergeSettingsRequest(current, raw, locale)
-	if err != nil {
-		return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
-	}
-	if err := demoModePolicy.RejectSettingsSecretMutation(e, current, next); err != nil {
-		return err
-	}
-	if err := rejectInstalledTelegramBotSettingsChange(app, e.Auth.Id, current, next); err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return e.InternalServerError(serverText(locale, "common.internalError"), err)
-		}
-		return e.BadRequestError(serverText(locale, "common.invalidRequestParameters"), err)
-	}
 	var saved appSettings
-	var validationErr error
+	// 读取和合并与写入共用事务，旧页面保存预算时也能保留另一请求刚提交的邮件文案。
 	err = app.RunInTransaction(func(txApp core.App) error {
+		record, current, err := settingsRecordOrDefault(txApp, e.Auth.Id)
+		if err != nil {
+			return err
+		}
+		next, err := mergeSettingsRequest(current, raw, locale)
+		if err != nil {
+			return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
+		}
+		if err := demoModePolicy.RejectSettingsSecretMutation(e, current, next); err != nil {
+			return err
+		}
+		if err := rejectInstalledTelegramBotSettingsChange(txApp, e.Auth.Id, current, next); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return err
+			}
+			return e.BadRequestError(serverText(locale, "common.invalidRequestParameters"), err)
+		}
 		if record == nil {
 			record, err = createSettingsRecord(txApp, e.Auth.Id, next)
 			if err != nil {
@@ -138,8 +145,7 @@ func handleSettingsUpdate(app core.App, e *core.RequestEvent) error {
 		} else {
 			record.Set("settings", next)
 			if err := txApp.Save(record); err != nil {
-				validationErr = err
-				return err
+				return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 			}
 		}
 		if costSharingScheduleSettingsChanged(current, next) {
@@ -156,12 +162,13 @@ func handleSettingsUpdate(app core.App, e *core.RequestEvent) error {
 		return err
 	})
 	if err != nil {
-		if validationErr != nil {
-			return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", validationErr), validationErr)
+		var apiErr *router.ApiError
+		if errors.As(err, &apiErr) {
+			return apiErr
 		}
 		return e.InternalServerError(serverText(locale, "common.internalError"), err)
 	}
-	return apiSuccessJSON(e, http.StatusOK, newSettingsResponse(saved))
+	return respondSettings(e, saved)
 }
 
 func subscriptionScheduleSettingsChanged(before appSettings, after appSettings) bool {

@@ -23,6 +23,8 @@ const SECRET_SETTING_KEYS: Array<keyof ApiAppSettings> = [
   "smtpFrom",
   "smtpReplyTo",
   "recipientEmail",
+  "emailSubject",
+  "emailIntro",
   "barkServerUrl", "barkDeviceKey", "serverchanSendKey",
   "discordWebhookUrl", "discordBotUsername", "discordBotAvatarUrl", "pushplusToken",
 ];

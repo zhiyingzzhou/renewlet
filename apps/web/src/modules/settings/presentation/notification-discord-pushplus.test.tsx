@@ -99,6 +99,8 @@ function StatefulPanel({
     <NotificationChannelConfigPanel
       channel={channel}
       settings={settings}
+      savedLocalePreference={settings.localePreference}
+      emailCopyErrors={null}
       enabled
       updateSetting={(key, value) => setSettings((previous) => ({ ...previous, [key]: value }))}
       testingChannel={null}

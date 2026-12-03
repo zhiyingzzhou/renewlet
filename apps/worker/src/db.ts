@@ -259,8 +259,12 @@ export async function enabledAdminCount(env: Env): Promise<number> {
 
 /** 后台读取没有设备语言；缺行只返回 auto 默认值，不替账号持久化任何请求语言。 */
 export async function getSettings(env: Env, userId: string): Promise<ApiAppSettings> {
+  return settingsFromRowJson(await getStoredSettingsJson(env, userId));
+}
+
+export async function getStoredSettingsJson(env: Env, userId: string): Promise<string | null> {
   const row = await env.DB.prepare("SELECT settings_json FROM settings WHERE user_id = ? LIMIT 1").bind(userId).first<{ settings_json: string }>();
-  return settingsFromRowJson(row?.settings_json);
+  return row?.settings_json ?? null;
 }
 
 /** 集合只消费时区投影，不加载通知/备份凭据；每次按 owner 读取，设置修改会在下一请求生效。 */
@@ -280,8 +284,8 @@ export async function getSettingsTimezone(env: Env, userId: string): Promise<str
 
 /** 首次补建 settings 固定写 auto；ON CONFLICT 后回读可承接并发登录已经创建的账号设置。 */
 export async function ensureSettings(env: Env, userId: string): Promise<ApiAppSettings> {
-  const existing = await env.DB.prepare("SELECT settings_json FROM settings WHERE user_id = ? LIMIT 1").bind(userId).first<{ settings_json: string }>();
-  if (existing) return normalizeSettingsJson(existing.settings_json);
+  const existing = await getStoredSettingsJson(env, userId);
+  if (existing !== null) return normalizeSettingsJson(existing);
 
   const defaults = createDefaultAppSettings();
   const timestamp = nowIso();
@@ -291,25 +295,27 @@ export async function ensureSettings(env: Env, userId: string): Promise<ApiAppSe
     ON CONFLICT(user_id) DO NOTHING
   `).bind(userId, JSON.stringify(defaults), timestamp, timestamp).run();
 
-  const stored = await env.DB.prepare("SELECT settings_json FROM settings WHERE user_id = ? LIMIT 1").bind(userId).first<{ settings_json: string }>();
-  return stored ? normalizeSettingsJson(stored.settings_json) : defaults;
+  return getSettings(env, userId);
 }
 
-/** 保存设置前重跑完整 shared schema，确保 D1 写入后的数据仍可被 Go/前端同一契约消费。 */
-export async function putSettings(env: Env, userId: string, settings: ApiAppSettings): Promise<ApiAppSettings> {
-  const parsed = appSettingsSchema.parse(settings);
-  await settingsUpsertStatement(env, userId, parsed).run();
-  return parsed;
-}
-
-export function settingsUpsertStatement(env: Env, userId: string, settings: ApiAppSettings): D1PreparedStatement {
-  const parsed = appSettingsSchema.parse(settings);
+export async function writeSettingsBatch(
+  env: Env, userId: string, originalJson: string | null, settings: ApiAppSettings, related: D1PreparedStatement[],
+): Promise<boolean> {
   const timestamp = nowIso();
-  return env.DB.prepare(`
+  // 比较原始 JSON 可覆盖同毫秒并发和缺字段的旧记录。抢占失败须在 SQL 内中断整个 batch，避免调度镜像或导入数据单独提交。
+  const write = env.DB.prepare(`
     INSERT INTO settings (user_id, settings_json, created_at, updated_at)
-    VALUES (?, ?, ?, ?)
+    VALUES (?1, CASE WHEN (SELECT settings_json FROM settings WHERE user_id = ?1) IS ?4
+      THEN ?2 ELSE json('SETTINGS_WRITE_CONFLICT') END, ?3, ?3)
     ON CONFLICT(user_id) DO UPDATE SET settings_json = excluded.settings_json, updated_at = excluded.updated_at
-  `).bind(userId, JSON.stringify(parsed), timestamp, timestamp);
+  `).bind(userId, JSON.stringify(appSettingsSchema.parse(settings)), timestamp, originalJson);
+  try {
+    await env.DB.batch([write, ...related]);
+    return true;
+  } catch (error) {
+    if (await getStoredSettingsJson(env, userId) !== originalJson) return false;
+    throw error;
+  }
 }
 
 export function normalizeSettingsJson(value: string): ApiAppSettings {

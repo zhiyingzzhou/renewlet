@@ -294,7 +294,7 @@ msgid "notification.historyEmpty"
 msgstr "到达通知时间后，这里会显示调度记录。"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:149
+#: src/i18n/descriptors/notification.ts:150
 msgid "notification.refresh"
 msgstr "刷新"
 
@@ -304,12 +304,12 @@ msgid "media.loadMoreUploadedLogo"
 msgstr "加载更多"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:151
+#: src/i18n/descriptors/notification.ts:152
 msgid "notification.loadMore"
 msgstr "加载更多"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:150
+#: src/i18n/descriptors/notification.ts:151
 msgid "notification.historyLoadFailed"
 msgstr "加载通知历史失败，请稍后重试。"
 
@@ -324,7 +324,7 @@ msgid "notification.content.expiryBlock"
 msgstr "即将到期："
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:145
+#: src/i18n/descriptors/notification.ts:146
 msgid "notification.upcomingTab"
 msgstr "即将提醒"
 
@@ -339,12 +339,12 @@ msgid "notification.status.sending"
 msgstr "发送中"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:147
+#: src/i18n/descriptors/notification.ts:148
 msgid "notification.historyTab"
 msgstr "发送历史"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:148
+#: src/i18n/descriptors/notification.ts:149
 msgid "notification.executionSnapshotsDescription"
 msgstr "发送历史保留每次执行时的设置与结果快照。"
 
@@ -449,7 +449,7 @@ msgid "notification.status.sent"
 msgstr "成功"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/notification.ts:146
+#: src/i18n/descriptors/notification.ts:147
 msgid "notification.upcomingDescription"
 msgstr "按当前通知设置实时推导未来 30 天的提醒。"
 
@@ -612,6 +612,11 @@ msgstr "等待中"
 #: src/i18n/descriptors/notification.ts:54
 msgid "media.providerFilter.ariaLabel"
 msgstr "筛选内置图标来源"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/notification.ts:145
+msgid "notification.systemReminderContent"
+msgstr "系统提醒内容"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:131

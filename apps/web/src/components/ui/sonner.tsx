@@ -25,6 +25,8 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
     <Sonner
       theme={resolvedTheme}
       position="bottom-right"
+      offset={{ bottom: "var(--settings-bottom-space, 24px)" }}
+      mobileOffset={{ bottom: "var(--settings-bottom-space, 16px)" }}
       duration={5000}
       visibleToasts={1}
       closeButton

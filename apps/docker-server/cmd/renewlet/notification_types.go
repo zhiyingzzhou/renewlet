@@ -33,6 +33,8 @@ const (
 	dingtalkMessageTypeText         = "text"
 	dingtalkTitleTemplateMaxRunes   = 500
 	dingtalkContentTemplateMaxRunes = 20000
+	emailSubjectMaxRunes            = 120
+	emailIntroMaxRunes              = 500
 	discordContentMaxRunes          = 2000
 )
 
@@ -104,6 +106,8 @@ type appSettings struct {
 	SMTPReplyTo                        string                    `json:"smtpReplyTo"`
 	NotifyMultipleAddresses            bool                      `json:"notifyMultipleAddresses"`
 	RecipientEmail                     string                    `json:"recipientEmail"`
+	EmailSubject                       string                    `json:"emailSubject"`
+	EmailIntro                         string                    `json:"emailIntro"`
 	BarkServerURL                      string                    `json:"barkServerUrl"`
 	BarkDeviceKey                      string                    `json:"barkDeviceKey"`
 	BarkSilentPush                     bool                      `json:"barkSilentPush"`
@@ -175,11 +179,12 @@ type notificationCostSharingPayload struct {
 
 // notificationMessage 是渠道发送层消费的统一消息。
 type notificationMessage struct {
-	Title      string                    `json:"title"`
-	Content    string                    `json:"content"`
-	Timestamp  string                    `json:"timestamp"`
-	Items      []notificationContentItem `json:"items,omitempty"`
-	HasPayload bool                      `json:"hasPayload"`
+	EmailPreview bool                      `json:"-"`
+	Title        string                    `json:"title"`
+	Content      string                    `json:"content"`
+	Timestamp    string                    `json:"timestamp"`
+	Items        []notificationContentItem `json:"items,omitempty"`
+	HasPayload   bool                      `json:"hasPayload"`
 }
 
 type channelFailure struct {

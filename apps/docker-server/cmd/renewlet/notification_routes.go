@@ -56,7 +56,7 @@ func cronBearerSecretMatches(expected string, authorization string) bool {
 
 // handleNotificationTest 发送单个渠道的测试通知。
 // 注意： settings patch 只在本次请求内生效，不会写回 settings collection。
-// 测试正文跟随当前请求语言，不能借临时 patch 改写账号 localePreference。
+// 邮件示例只依据草稿构造，不能查询或披露真实订阅。
 func handleNotificationTest(app core.App, e *core.RequestEvent) error {
 	locale := requestLocale(e.Request)
 	body, err := decodeStrictJSON[notificationTestRequest](e.Request, locale)
@@ -68,7 +68,12 @@ func handleNotificationTest(app core.App, e *core.RequestEvent) error {
 	if err != nil {
 		return e.BadRequestError(serverText(locale, "notification.settingsInvalid"), err)
 	}
-	message := buildTestNotification(time.Now(), settings, locale)
+	var message notificationMessage
+	if body.Channel == "email" {
+		message = buildEmailPreview(time.Now(), settings)
+	} else {
+		message = buildTestNotification(time.Now(), settings, locale)
+	}
 	if err := sendToChannel(app, body.Channel, settings, message, locale); err != nil {
 		return apiErrorJSON(e, http.StatusBadRequest, "NOTIFICATION_TEST_FAILED", serverFormat(locale, "notification.testFailed", map[string]interface{}{"error": err.Error()}), notificationChannelErrorDetails(err))
 	}
@@ -77,7 +82,7 @@ func handleNotificationTest(app core.App, e *core.RequestEvent) error {
 
 // handleNotificationRun 为当前用户手动触发一次通知。
 // sent=false 是“没有应发送内容”的正常业务结果，不应当作为错误处理。
-// 手动正文跟随当前请求语言；后台 Cron 才读取账号内容语言。
+// 手动发送共用一次订阅读取，邮件渠道在渲染时解析账号内容语言。
 func handleNotificationRun(app core.App, e *core.RequestEvent) error {
 	startedAt := time.Now()
 	locale := requestLocale(e.Request)

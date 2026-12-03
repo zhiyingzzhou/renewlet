@@ -29,10 +29,10 @@ export const notificationService = {
   },
 
   async test(channel: NotificationChannel, settings: AppSettings, secretUpdates: SettingsSecretUpdates = {}): Promise<void> {
-    // 测试发送使用未保存的表单设置，服务端只临时合并，不污染持久 settings。
+    // 文案草稿可以暂时超限，只有邮件测试消费它；其它渠道必须能独立测试当前配置。
     await apiFetch("/api/app/notifications/test", notificationsTestResponseSchema, {
       method: "POST",
-      body: JSON.stringify({ channel, settings: { ...toPublicAppSettings(settings), secretUpdates } }),
+      body: JSON.stringify({ channel, settings: { ...toPublicAppSettings(settings, channel === "email"), secretUpdates } }),
       timeoutMs: NOTIFICATION_TEST_TIMEOUT_MS,
     });
   },

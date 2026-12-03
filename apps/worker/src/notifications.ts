@@ -35,6 +35,7 @@ import { accountContentLocale, serverFormat, serverText } from "./server-i18n";
 import { requireAuth } from "./auth";
 import { notificationChannelErrorDetails } from "./notification-errors";
 import { sendChannel, sendChannels } from "./notification-channel-send";
+import { notificationMessageFromItems } from "./notification-content";
 import type { Env, NotificationJobRow } from "./types";
 import { readNotificationHistoryRows } from "./notification-message-storage";
 import { runCronForUser, type CronRunOutcome } from "./notification-cron";
@@ -66,13 +67,13 @@ import {
 
 type NotificationMessage = NotificationEmailMessage;
 
-/** 发送单渠道测试通知；settings 只临时合并，正文跟随请求语言，两者都不改写账号偏好。 */
+/** 草稿仅作用于本次测试；邮件预览使用账号内容语言，配置错误继续按请求语言返回。 */
 export async function notificationTest(request: Request, env: Env): Promise<Response> {
   const locale = requestLocale(request);
   const auth = await requireAuth(request, env);
   const body = await readJson(request, notificationsTestBodySchema, locale);
   const settings = await effectiveSettings(env, auth.user.id, body.settings);
-  const message = buildTestMessage(new Date(), settings, locale);
+  const message = buildTestMessage(new Date(), settings, locale, body.channel);
   try {
     await sendChannel(env, body.channel, settings, message, locale, requestAppUrl(request));
   } catch (error) {
@@ -86,7 +87,7 @@ export async function notificationTest(request: Request, env: Env): Promise<Resp
   return ok();
 }
 
-/** 手动运行当前用户通知任务；正文跟随请求语言，force 只影响本次 due 判断。 */
+/** force 只影响本次 due 判断；渠道共享同一批提醒项。 */
 export async function notificationRun(request: Request, env: Env): Promise<Response> {
   const startedAt = performance.now();
   const locale = requestLocale(request);
@@ -273,78 +274,27 @@ function buildOverview(now: Date, settings: ApiAppSettings, subscriptions: ApiSu
   };
 }
 
-function buildTestMessage(now: Date, settings: ApiAppSettings, locale: AppLocale): NotificationMessage {
+function buildTestMessage(now: Date, settings: ApiAppSettings, locale: AppLocale, channel: ApiAppSettings["enabledChannels"][number]): NotificationMessage {
+  if (channel === "email") {
+    const emailLocale = accountContentLocale(settings.localePreference);
+    const days = settings.notificationReminderDays;
+    const sample: NotificationEmailItem = {
+      type: "renewal", name: serverText(emailLocale, "email.sampleSubscription"), price: "12", currency: settings.defaultCurrency,
+      status: "active", targetDate: addDays(dateOnlyInZone(now, settings.timezone), days), reminderDays: days, daysUntil: days,
+    };
+    return { ...notificationMessageFromItems([sample], displayTime(now, settings), emailLocale), emailPreview: true };
+  }
   return { title: serverText(locale, "notification.content.testTitle"), content: serverText(locale, "notification.content.testBody"), timestamp: displayTime(now, settings), hasPayload: true, items: [] };
 }
 
 function buildDueMessage(now: Date, settings: ApiAppSettings, subscriptions: ApiSubscription[], includeExpired: boolean, locale: AppLocale): NotificationMessage {
   const items = collectItems(dateOnlyInZone(now, settings.timezone), settings, subscriptions, { includeExpired });
-  return buildMessageFromItems(now, settings, items, locale);
+  return notificationMessageFromItems(items, displayTime(now, settings), locale);
 }
 
 function buildDueMessageForSchedule(schedule: ScheduleOccurrence, now: Date, settings: ApiAppSettings, subscriptions: ApiSubscription[], includeExpired: boolean, locale: AppLocale): NotificationMessage {
   const items = collectItemsForSchedule(schedule, settings, subscriptions, { includeExpired });
-  return buildMessageFromItems(now, settings, items, locale);
-}
-
-function buildMessageFromItems(now: Date, settings: ApiAppSettings, items: NotificationEmailItem[], locale: AppLocale): NotificationMessage {
-  const content = items.length === 0
-    ? serverText(locale, "notification.content.empty")
-    : groupedNotificationContent(items, locale);
-  return { title: serverText(locale, "notification.content.title"), content, timestamp: displayTime(now, settings), hasPayload: items.length > 0, items };
-}
-
-function groupedNotificationContent(items: NotificationEmailItem[], locale: AppLocale): string {
-  const groups = [
-    ["renewal", "notification.content.renewalBlock"],
-    ["expiry", "notification.content.expiryBlock"],
-    ["trial", "notification.content.trialBlock"],
-    ["expired", "notification.content.expiredBlock"],
-    ["costSharing", "notification.content.costSharingBlock"],
-  ] as const;
-  return groups
-    .map(([type, titleKey]) => {
-      const lines = items
-        .filter((item) => item.type === type)
-        .map((item) => notificationItemLine(item, locale));
-      return lines.length > 0 ? `${serverText(locale, titleKey)}\n${lines.join("\n")}` : "";
-    })
-    .filter(Boolean)
-    .join("\n\n");
-}
-
-function notificationItemLine(item: NotificationEmailItem, locale: AppLocale): string {
-  let extra = serverFormat(locale, "notification.content.reminderDays", { days: item.reminderDays });
-  if (item.type === "trial") {
-    extra = serverFormat(locale, "notification.content.trialReminderDays", { days: item.reminderDays });
-  } else if (item.type === "expiry") {
-    extra = serverFormat(locale, "notification.content.expiryReminderDays", { days: item.reminderDays });
-  } else if (item.type === "expired") {
-    extra = serverText(locale, "notification.content.expiredStatus");
-  } else if (item.type === "costSharing" && item.costSharing) {
-    extra = serverFormat(locale, "notification.content.costSharingReminderDays", { member: item.costSharing.memberName, days: item.reminderDays });
-  }
-  if (item.repeatReminder) {
-    extra += serverText(locale, "notification.content.repeatSeparator") + serverFormat(locale, "notification.content.repeatEvery", { hours: repeatReminderHours(item.repeatReminder.interval) });
-  }
-  const amount = item.type === "costSharing" && item.costSharing ? item.costSharing.amount : item.price;
-  const currency = item.type === "costSharing" && item.costSharing ? item.costSharing.currency : item.currency;
-  return serverFormat(locale, "notification.content.itemLine", {
-    name: item.name,
-    targetDate: item.targetDate,
-    amount: formatAmount(amount),
-    currency,
-    extra,
-  });
-}
-
-function repeatReminderHours(interval: string): number {
-  const match = /^(\d+)h$/.exec(interval);
-  return match?.[1] ? Number.parseInt(match[1], 10) : 1;
-}
-
-function formatAmount(amount: string): string {
-  return amount;
+  return notificationMessageFromItems(items, displayTime(now, settings), locale);
 }
 
 export function collectNotificationItemsForLocalDate(

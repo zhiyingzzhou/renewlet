@@ -613,7 +613,7 @@ msgid "settings.publicApiTokens"
 msgstr "Список токенов публичного API"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:697
+#: src/i18n/descriptors/settings.ts:710
 msgid "settings.pushplusToken"
 msgstr "Токен PushPlus"
 
@@ -638,7 +638,7 @@ msgid "settings.cloudBackupProviderS3"
 msgstr "S3-совместимое хранилище"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:691
+#: src/i18n/descriptors/settings.ts:704
 msgid "settings.serverchanSendKeyPlaceholder"
 msgstr "SCTxxxxxxxxxxxxxxxx или sctp123tabc"
 
@@ -658,7 +658,7 @@ msgid "settings.builtInIconSource.selfhst"
 msgstr "selfh.st icons"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:690
+#: src/i18n/descriptors/settings.ts:703
 msgid "settings.serverchanSendKey"
 msgstr "SendKey"
 
@@ -798,7 +798,7 @@ msgid "settings.cloudBackupWebdavUrl"
 msgstr "WebDAV URL"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:693
+#: src/i18n/descriptors/settings.ts:706
 msgid "settings.discordWebhookUrl"
 msgstr "Webhook URL"
 
@@ -998,7 +998,7 @@ msgid "settings.uploadedIconsDeleteBlockedByBoth"
 msgstr "Ещё используется в {subscriptionCount, plural, one {# подписке} few {# подписках} many {# подписках} other {# подписки}} и {paymentMethodCount, plural, one {# способе оплаты} few {# способах оплаты} many {# способах оплаты} other {# способа оплаты}}. Сначала замените логотипы и значки способов оплаты."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:687
+#: src/i18n/descriptors/settings.ts:700
 msgid "settings.barkKeyHelp"
 msgstr "Device Key из приложения Bark для iOS"
 
@@ -1008,7 +1008,7 @@ msgid "settings.notifyxHelp"
 msgstr "API-ключ с платформы Notifyx"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:698
+#: src/i18n/descriptors/settings.ts:711
 msgid "settings.pushplusHelp"
 msgstr "Токен сообщений или токен пользователя из PushPlus. Renewlet отправляет сообщения в текстовом шаблоне."
 
@@ -1597,6 +1597,11 @@ msgid "settings.calendarFeedSubscriptionsList"
 msgstr "Список ссылок календаря для отдельных подписок"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:692
+msgid "settings.emailSubjectHint"
+msgstr "Одна строка обычного текста, до {limit} символов."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:512
 msgid "settings.subscriptionPriceReference"
 msgstr "Справочная цена для подписок"
@@ -1610,6 +1615,11 @@ msgstr "Справочная валюта для подписок"
 #: src/i18n/descriptors/settings.ts:677
 msgid "settings.smtpFrom"
 msgstr "Отправитель"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:717
+msgid "settings.testChannel.email"
+msgstr "Отправить тестовое письмо"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:634
@@ -1632,7 +1642,7 @@ msgid "settings.cloudBackupPathHelp"
 msgstr "Укажите только префикс каталога, без .. и имени файла."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:694
+#: src/i18n/descriptors/settings.ts:707
 msgid "settings.discordWebhookHelp"
 msgstr "Поддерживаются только официальные Discord Webhook URL. При отправке упоминания @everyone, пользователей и ролей отключаются."
 
@@ -1692,7 +1702,7 @@ msgid "settings.currencyManagerDescription"
 msgstr "Включайте и выключайте доступные валюты. Общий источник курсов поддерживает 146 валют."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:689
+#: src/i18n/descriptors/settings.ts:702
 msgid "settings.barkSilentHelp"
 msgstr "Если включено, push-уведомления приходят без звука."
 
@@ -1970,6 +1980,11 @@ msgstr "Для официальных платформ оставьте пуст
 #: src/i18n/descriptors/settings-cloud-backup.ts:44
 msgid "settings.cloudBackupSchedule"
 msgstr "Автоматическое копирование по расписанию"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:687
+msgid "settings.emailLanguageScheduled"
+msgstr "Письма по расписанию — {language}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:25
@@ -2297,6 +2312,16 @@ msgid "settings.mfaRecoveryRegenerated"
 msgstr "Коды восстановления созданы заново"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:690
+msgid "settings.emailCopyHelp"
+msgstr "Все получатели увидят один и тот же текст. Оставьте любое поле пустым, чтобы использовать его значение по умолчанию."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:107
+msgid "settings.languageHelp"
+msgstr "Выбранный язык сразу отображается в интерфейсе. Сохраните его для аккаунта. В режиме «Как на устройстве» интерфейс использует язык устройства, а письма с напоминаниями приходят на английском."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:90
 msgid "settings.cloudBackupError.requiredCapability"
 msgstr "Требуемое разрешение"
@@ -2377,6 +2402,11 @@ msgid "settings.tip"
 msgstr "Совет"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:684
+msgid "settings.emailLanguage"
+msgstr "Язык писем с напоминаниями"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:322
 msgid "settings.timezoneSearch"
 msgstr "Поиск по городу, часовому поясу или смещению UTC..."
@@ -2452,7 +2482,7 @@ msgid "settings.uploadedIconsIconDescription"
 msgstr "Значки, загруженные в управлении способами оплаты. Значки, выбранные через поиск, здесь не отображаются."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:692
+#: src/i18n/descriptors/settings.ts:705
 msgid "settings.serverchanHelp"
 msgstr "Поддерживаются SendKey для ServerChan Turbo и ServerChan 3; по умолчанию используется официальный канал отправки."
 
@@ -2727,6 +2757,11 @@ msgid "settings.showLunarCalendar"
 msgstr "Показывать даты китайского лунного календаря"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:695
+msgid "settings.emailIntroHint"
+msgstr "Отображается между сводкой и подробностями. Можно использовать переносы строк. До {limit} символов."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:105
 msgid "settings.display"
 msgstr "Отображение"
@@ -2760,6 +2795,11 @@ msgstr "Заменить аутентификатор"
 #: src/i18n/descriptors/settings.ts:119
 msgid "settings.builtInIconSourcesPendingHint"
 msgstr "Изменения вступят в силу после сохранения страницы настроек."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:685
+msgid "settings.changeEmailLanguage"
+msgstr "Изменить язык"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:156
@@ -2817,7 +2857,7 @@ msgid "settings.unsavedChanges"
 msgstr "Несохранённые изменения"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:684
+#: src/i18n/descriptors/settings.ts:697
 msgid "settings.barkServer"
 msgstr "URL сервера"
 
@@ -2982,6 +3022,11 @@ msgid "settings.cloudBackupError.clientMessage"
 msgstr "Ошибка локальной обработки"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:688
+msgid "settings.emailLanguageTest"
+msgstr "Тестовое письмо — {language}"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:257
 msgid "aiRecognition.thinkingRunHelp"
 msgstr "Для этого распознавания можно временно изменить значение по умолчанию из настроек."
@@ -3007,12 +3052,12 @@ msgid "settings.telegramBotTokenLabel"
 msgstr "Токен бота"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:696
+#: src/i18n/descriptors/settings.ts:709
 msgid "settings.discordBotAvatarUrl"
 msgstr "URL аватара бота (необязательно)"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:695
+#: src/i18n/descriptors/settings.ts:708
 msgid "settings.discordBotUsername"
 msgstr "Имя бота (необязательно)"
 
@@ -3222,53 +3267,48 @@ msgid "aiRecognition.modelSelectEmpty"
 msgstr "Нет доступных моделей. Проверьте Base URL / API-ключ или переключитесь на ручной ввод."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:701
+#: src/i18n/descriptors/settings.ts:714
 msgid "settings.testChannel.webhook"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:699
+#: src/i18n/descriptors/settings.ts:712
 msgid "settings.testChannel.telegram"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:700
+#: src/i18n/descriptors/settings.ts:713
 msgid "settings.testChannel.notifyx"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:702
+#: src/i18n/descriptors/settings.ts:715
 msgid "settings.testChannel.dingtalk"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:703
+#: src/i18n/descriptors/settings.ts:716
 msgid "settings.testChannel.wechat"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:705
+#: src/i18n/descriptors/settings.ts:718
 msgid "settings.testChannel.bark"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:706
+#: src/i18n/descriptors/settings.ts:719
 msgid "settings.testChannel.serverchan"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:707
+#: src/i18n/descriptors/settings.ts:720
 msgid "settings.testChannel.discord"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:708
+#: src/i18n/descriptors/settings.ts:721
 msgid "settings.testChannel.pushplus"
-msgstr "Тестовое уведомление {channel}"
-
-#. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:704
-msgid "settings.testChannel.email"
 msgstr "Тестовое уведомление {channel}"
 
 #. js-lingui-explicit-id
@@ -3282,7 +3322,7 @@ msgid "aiRecognition.testing"
 msgstr "Проверка..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:709
+#: src/i18n/descriptors/settings.ts:722
 msgid "settings.testing"
 msgstr "Проверка..."
 
@@ -3332,7 +3372,7 @@ msgid "settings.telegramBotCommandsDemoDisabled"
 msgstr "В демо-режиме нельзя установить внешние команды Telegram."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:710
+#: src/i18n/descriptors/settings.ts:723
 msgid "settings.accountSecurityDemoDisabled"
 msgstr "Демо-режим доступен только для просмотра. Настройки аутентификатора и ключей доступа изменить нельзя."
 
@@ -3612,6 +3652,11 @@ msgid "settings.webhookHeaders"
 msgstr "Свои заголовки (необязательно, JSON)"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:689
+msgid "settings.emailCopy"
+msgstr "Настроить текст письма"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:42
 msgid "settings.newPasswordPlaceholder"
 msgstr "Не менее 8 символов"
@@ -3667,7 +3712,7 @@ msgid "settings.notificationReminderDaysHelp"
 msgstr "Для подписок с напоминанием «по умолчанию» используется это количество дней до продления."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:686
+#: src/i18n/descriptors/settings.ts:699
 msgid "settings.barkKey"
 msgstr "Device Key"
 
@@ -3722,14 +3767,14 @@ msgid "settings.language"
 msgstr "Язык"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:107
-msgid "settings.languageHelp"
-msgstr "Язык меняется сразу для предпросмотра. При сохранении он синхронизируется с настройками аккаунта; режим «как на устройстве» не привязывает фоновый контент к языку устройства."
-
-#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:373
 msgid "settings.calendarFeedSubscriptionsEmpty"
 msgstr "Создайте ссылку через «Добавить в календарь» в карточке подписки."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:693
+msgid "settings.emailSubjectInvalid"
+msgstr "Введите одну строку длиной до {limit} символов без управляющих символов."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:312
@@ -3755,6 +3800,11 @@ msgstr "Отправьте тестовое сообщение для прове
 #: src/i18n/descriptors/settings.ts:340
 msgid "settings.calendarFeedOpenSystemFailedDescription"
 msgstr "Скопируйте URL и добавьте его вручную."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:696
+msgid "settings.emailIntroInvalid"
+msgstr "Сократите вступление до {limit} символов."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:337
@@ -3917,6 +3967,11 @@ msgid "settings.mfaRecoveryCodesDescription"
 msgstr "Эти коды восстановления показываются только один раз. Каждый код можно использовать однократно."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:679
+msgid "settings.smtpHelp"
+msgstr "Эти настройки SMTP действуют для вашей учётной записи. В Docker поля можно оставить пустыми, чтобы использовать почтовый сервер, указанный при развёртывании."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:26
 msgid "settings.cloudBackupWebdavPath"
 msgstr "Удалённый путь"
@@ -3945,6 +4000,11 @@ msgstr "Выберите часовой пояс IANA. По нему опред�
 #: src/i18n/descriptors/settings.ts:117
 msgid "settings.builtInIconSourcesDialogDescription"
 msgstr "Выберите источники для поиска логотипов и значков способов оплаты; онлайн-значки приложений используются только при ручном поиске логотипа."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:686
+msgid "settings.emailLanguageAuto"
+msgstr "В режиме «Как на устройстве» письма приходят на английском."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:645
@@ -4047,9 +4107,14 @@ msgid "settings.onlineIconSource.appStore.help"
 msgstr "Запрашивает Apple Search API через сервер Renewlet и возвращает URL значков приложений. По умолчанию используется регион US; изображения не скачиваются и не размещаются повторно."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:679
-msgid "settings.smtpHelp"
-msgstr "Уведомления по email отправляются через SMTP текущего аккаунта. Если поля не заполнены, резервные настройки развёртывания не используются."
+#: src/i18n/descriptors/settings.ts:691
+msgid "settings.emailSubject"
+msgstr "Тема письма"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:694
+msgid "settings.emailIntro"
+msgstr "Вступление письма"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:112
@@ -4177,7 +4242,7 @@ msgid "settings.publicStatusHideLifetime"
 msgstr "Скрыть бессрочные подписки"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:688
+#: src/i18n/descriptors/settings.ts:701
 msgid "settings.barkSilent"
 msgstr "Беззвучные уведомления"
 
@@ -4232,7 +4297,7 @@ msgid "settings.cloudBackupS3AddressingStyleHelp"
 msgstr "По умолчанию SDK определяет endpoint автоматически; для собственного endpoint без virtual-hosted выберите Path-style."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:685
+#: src/i18n/descriptors/settings.ts:698
 msgid "settings.barkServerHelp"
 msgstr "По умолчанию используется официальный сервис `https://api.day.app`. Если у вас свой сервер Bark, укажите его URL."
 

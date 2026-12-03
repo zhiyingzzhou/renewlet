@@ -1371,7 +1371,7 @@ msgstr "Экспорт резервной копии ZIP"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:280
 msgid "subscriptions.exportJsonWithSecrets"
-msgstr "Экспорт резервной копии ZIP с секретами уведомлений"
+msgstr "Экспорт резервной копии ZIP с конфиденциальными настройками"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:282

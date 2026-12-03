@@ -19,6 +19,8 @@ type UpdateSetting = <K extends keyof AppSettings>(key: K, value: AppSettings[K]
 
 export interface SettingsFormController {
   settings: AppSettings;
+  savedLocalePreference: AppSettings["localePreference"];
+  emailCopyErrors: { subject: boolean; intro: boolean } | null;
   secretStatus: SettingsSecretStatus;
   clearSecret: (key: SettingsSecretKey) => void;
   effectiveThemeMode: ThemeMode;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS } from "@/types/subscription";
+import { fromRenewletExportSettingsV1 } from "@renewlet/shared/schemas/import-export";
 import type { Subscription } from "@/types/subscription";
 import { assertDateOnly } from "@/lib/time/date-only";
 import { sanitizeSettingsForExport, subscriptionToExportRow, subscriptionToImportSubscription } from "./import-export-model";
@@ -17,6 +18,8 @@ describe("sanitizeSettingsForExport", () => {
       dingtalkKeyword: "自定义关键词",
       dingtalkTitleTemplate: "自定义标题",
       dingtalkContentTemplate: "自定义正文",
+      emailSubject: "{team}",
+      emailIntro: "Private\nintro",
     };
 
     const sanitized = sanitizeSettingsForExport(settings, false);
@@ -29,6 +32,8 @@ describe("sanitizeSettingsForExport", () => {
     expect(sanitized).not.toHaveProperty("dingtalkKeyword");
     expect(sanitized).not.toHaveProperty("dingtalkTitleTemplate");
     expect(sanitized).not.toHaveProperty("dingtalkContentTemplate");
+    expect(sanitized).not.toHaveProperty("emailSubject");
+    expect(sanitized).not.toHaveProperty("emailIntro");
     expect(JSON.stringify(sanitized)).not.toContain("push-token");
     expect(JSON.stringify(sanitized)).not.toContain("ding-token");
     expect(JSON.stringify(sanitized)).not.toContain("SECsecret");
@@ -36,6 +41,7 @@ describe("sanitizeSettingsForExport", () => {
     expect(JSON.stringify(sanitized)).not.toContain("自定义正文");
 
     const withSecrets = sanitizeSettingsForExport(settings, true);
+    expect(fromRenewletExportSettingsV1(withSecrets)).toMatchObject({ emailSubject: "{team}", emailIntro: "Private\nintro" });
     expect(withSecrets.discordWebhookUrl).toBe("https://discord.com/api/webhooks/123/secret");
     expect(withSecrets.discordBotUsername).toBe("Renewlet");
     expect(withSecrets.discordBotAvatarUrl).toBe("https://cdn.example.com/avatar.png");

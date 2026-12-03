@@ -508,7 +508,7 @@ describe("Subscriptions page sorting", () => {
     expect(mocks.exportToJSON).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: "导出订阅" }));
-    await user.click(await screen.findByRole("menuitem", { name: "导出备份 ZIP（含通知密钥）" }));
+    await user.click(await screen.findByRole("menuitem", { name: "导出备份 ZIP（含敏感配置）" }));
     expect(mocks.exportToJSONWithSecrets).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole("button", { name: "导出订阅" }));

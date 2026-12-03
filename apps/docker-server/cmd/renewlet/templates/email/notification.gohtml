@@ -100,7 +100,10 @@
                 </tr>
               </table>
 
-              {{if and (ne .LayoutMode "test-status") (ne .LayoutMode "reminder-list")}}
+              {{with .IntroLines}}
+              <p class="email-px" style="margin:0; padding:16px 36px 0; color:{{$.Theme.Text}}; font-size:14px; line-height:22px; overflow-wrap:anywhere; word-break:break-word;">{{range $i, $line := .}}{{if $i}}<br>{{end}}{{$line}}{{end}}</p>
+              {{end}}
+              {{if ne .LayoutMode "reminder-list"}}
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
                 <tr>
                   <td class="email-px" style="padding:24px 36px 0 36px;">

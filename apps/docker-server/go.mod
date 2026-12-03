@@ -14,6 +14,7 @@ require (
 	github.com/pocketbase/pocketbase v0.40.4
 	github.com/pquerna/otp v1.5.0
 	github.com/studio-b12/gowebdav v0.13.0
+	github.com/wneessen/go-mail v0.8.2
 	github.com/zendev-sh/goai v0.10.5
 	golang.org/x/net v0.62.0
 	golang.org/x/oauth2 v0.36.0

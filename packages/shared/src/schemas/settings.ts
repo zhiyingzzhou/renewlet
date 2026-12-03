@@ -65,10 +65,13 @@ export const telegramMessageFormatSchema = z.enum(["plain", "html"]);
 export const dingtalkMessageTypeSchema = z.enum(["markdown", "text"]);
 export const DINGTALK_TITLE_TEMPLATE_MAX_LENGTH = 500;
 export const DINGTALK_CONTENT_TEMPLATE_MAX_LENGTH = 20_000;
-const dingtalkTemplateSchema = (maxLength: number) => z.string().refine(
-  (value) => Array.from(value).length <= maxLength,
-  `最多 ${maxLength} 字符`,
-);
+export const EMAIL_SUBJECT_MAX_LENGTH = 120;
+export const EMAIL_INTRO_MAX_LENGTH = 500;
+const limitedTextSchema = (maxLength: number) => z.string().max(maxLength, `最多 ${maxLength} 字符`);
+// 主题是邮件头，须在任何 trim 之前拒绝换行和控制字符；正文始终按纯文本转义。
+export const emailSubjectSchema = limitedTextSchema(EMAIL_SUBJECT_MAX_LENGTH)
+  .refine((value) => !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(value), "邮件主题必须为单行文本");
+export const emailIntroSchema = limitedTextSchema(EMAIL_INTRO_MAX_LENGTH);
 
 const builtInIconSourceSettingSchema = z.object({
   enabled: z.boolean(),
@@ -142,8 +145,8 @@ const appSettingsShape = {
   dingtalkSecret: z.string().trim().max(512),
   dingtalkKeyword: z.string().trim().max(100),
   dingtalkMessageType: dingtalkMessageTypeSchema,
-  dingtalkTitleTemplate: dingtalkTemplateSchema(DINGTALK_TITLE_TEMPLATE_MAX_LENGTH),
-  dingtalkContentTemplate: dingtalkTemplateSchema(DINGTALK_CONTENT_TEMPLATE_MAX_LENGTH),
+  dingtalkTitleTemplate: limitedTextSchema(DINGTALK_TITLE_TEMPLATE_MAX_LENGTH),
+  dingtalkContentTemplate: limitedTextSchema(DINGTALK_CONTENT_TEMPLATE_MAX_LENGTH),
   wechatWebhookUrl: optionalHttpsUrlSchema,
   wechatMessageType: z.enum(["text", "markdown"]),
   wechatAddModeTag: z.boolean(),
@@ -157,6 +160,8 @@ const appSettingsShape = {
   smtpFrom: z.string().trim().max(320),
   smtpReplyTo: z.string().trim().max(320),
   notifyMultipleAddresses: z.boolean(),
+  emailSubject: emailSubjectSchema,
+  emailIntro: emailIntroSchema,
   // 多收件人用逗号分隔，和设置页文本框一致；这里是最终格式边界。
   recipientEmail: z.string().trim().max(2000).refine((value) => {
     if (!value) return true;
@@ -226,7 +231,10 @@ const topLevelSecretOmissions = {
   pushplusToken: true,
 } as const;
 
-export const publicAppSettingsSchema = appSettingsSchema
+// 旧页面严格校验设置响应。新页面按需读取邮件文案；缺少这两项表示服务端未提供编辑能力，空串才表示使用默认文案。
+const editableAppSettingsSchema = appSettingsSchema.partial({ emailSubject: true, emailIntro: true });
+export type EditableAppSettings = z.infer<typeof editableAppSettingsSchema>;
+export const publicAppSettingsSchema = editableAppSettingsSchema
   .omit(topLevelSecretOmissions)
   .extend({ aiRecognition: aiRecognitionPublicSettingsSchema })
   .strict();
@@ -256,7 +264,10 @@ export const settingsSecretStatusSchema = z.record(
 export type SettingsSecretStatus = z.infer<typeof settingsSecretStatusSchema>;
 
 export const settingsPayloadSchema = z.object({
-  settings: publicAppSettingsSchema,
+  settings: publicAppSettingsSchema.refine(
+    ({ emailSubject, emailIntro }) => (emailSubject === undefined) === (emailIntro === undefined),
+    "邮件文案读取必须同时返回主题和引言",
+  ),
   secretStatus: settingsSecretStatusSchema,
 }).strict();
 export const settingsResponseSchema = apiSuccessResponseSchema(settingsPayloadSchema);
@@ -292,7 +303,7 @@ export const persistedAppSettingsSchema = persistedSettingsBackupSchema.required
   localePreference: true,
 });
 
-export function toPublicAppSettings(settings: ApiAppSettings): PublicAppSettings {
+export function toPublicAppSettings(settings: EditableAppSettings, includeEmailCopy = true): PublicAppSettings {
   const {
     telegramBotToken: _telegramBotToken,
     notifyxApiKey: _notifyxApiKey,
@@ -309,6 +320,10 @@ export function toPublicAppSettings(settings: ApiAppSettings): PublicAppSettings
     aiRecognition,
     ...publicSettings
   } = settings;
+  if (!includeEmailCopy) {
+    delete publicSettings.emailSubject;
+    delete publicSettings.emailIntro;
+  }
   const { apiKey: _apiKey, ...publicAIRecognition } = aiRecognition;
   return publicAppSettingsSchema.parse({ ...publicSettings, aiRecognition: publicAIRecognition });
 }
@@ -316,8 +331,8 @@ export function toPublicAppSettings(settings: ApiAppSettings): PublicAppSettings
 /**
  * 将脱敏后的公共设置还原为浏览器可编辑模型；write-only 字段只能为空，configured 状态由独立契约表达。
  */
-export function toEditableAppSettings(settings: PublicAppSettings): ApiAppSettings {
-  return appSettingsSchema.parse({
+export function toEditableAppSettings(settings: PublicAppSettings): EditableAppSettings {
+  return editableAppSettingsSchema.parse({
     ...settings,
     telegramBotToken: "",
     notifyxApiKey: "",
@@ -335,7 +350,7 @@ export function toEditableAppSettings(settings: PublicAppSettings): ApiAppSettin
   });
 }
 
-export function appSettingsSecretStatus(settings: ApiAppSettings): SettingsSecretStatus {
+export function appSettingsSecretStatus(settings: EditableAppSettings): SettingsSecretStatus {
   return settingsSecretStatusSchema.parse({
     telegramBotToken: { configured: settings.telegramBotToken.trim().length > 0 },
     notifyxApiKey: { configured: settings.notifyxApiKey.trim().length > 0 },

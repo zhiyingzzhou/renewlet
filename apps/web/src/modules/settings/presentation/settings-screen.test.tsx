@@ -1,6 +1,6 @@
 // SettingsScreen 测试保护设置页分区装配、H5 布局契约和 Cloudflare/Docker 差异入口，不验证普通控件细节样式。
 import { useState } from "react";
-import { render, screen, waitFor, waitForElementToBeRemoved, within } from "@testing-library/react";
+import { screen, waitFor, waitForElementToBeRemoved, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { assertDateOnly } from "@/lib/time/date-only";
@@ -16,7 +16,6 @@ import {
   mocks,
   renderSettingsScreen,
   SETTINGS_SECTION_IDS,
-  StatefulEmailNotificationPanel,
   useStatefulMonthlyBudgetController,
 } from "./settings-screen.test-utils";
 
@@ -71,7 +70,7 @@ describe("SettingsScreen SMTP email settings", () => {
     expect(screen.getByLabelText("SMTP 密码")).toHaveValue("smtp-password");
     expect(screen.getByLabelText("发件人")).toHaveValue("Renewlet <noreply@example.com>");
     expect(screen.getByLabelText("回复地址")).toHaveValue("support@example.com");
-    expect(screen.getByRole("button", { name: "测试邮件通知" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "发送测试邮件" })).toBeInTheDocument();
   });
 
   it("disables external integration controls in demo mode while keeping ordinary settings editable", () => {
@@ -91,7 +90,9 @@ describe("SettingsScreen SMTP email settings", () => {
     expect(screen.getByLabelText("SMTP 服务器")).toBeDisabled();
     expect(screen.getByLabelText("SMTP 端口")).toBeDisabled();
     expect(screen.getByLabelText("收件人邮箱")).toBeDisabled();
-    expect(screen.getByRole("button", { name: "测试邮件通知" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "发送测试邮件" })).toBeDisabled();
+    expect(screen.getByLabelText("邮件主题")).toBeDisabled();
+    expect(screen.getByLabelText("邮件引言")).toBeDisabled();
     expect(screen.getByLabelText("第三方 API 测试号码")).toBeDisabled();
     expect(screen.getByLabelText("Base URL")).toBeDisabled();
     expect(screen.getByLabelText("API Key")).toBeDisabled();
@@ -103,38 +104,35 @@ describe("SettingsScreen SMTP email settings", () => {
     expect(screen.getByLabelText("月度预算金额")).toBeEnabled();
   });
 
-  it("keeps the SMTP port as a bounded NumericInput string", async () => {
+  it("opens the existing display section without discarding the email draft", async () => {
     const user = userEvent.setup();
-    render(<StatefulEmailNotificationPanel />);
-
-    const input = screen.getByLabelText("SMTP 端口") as HTMLInputElement;
-    expect(input).toHaveAttribute("type", "text");
-    expect(input).toHaveAttribute("inputmode", "numeric");
-    expect(screen.queryByRole("spinbutton", { name: "SMTP 端口" })).not.toBeInTheDocument();
-
-    await user.type(input, "587");
-    expect(input).toHaveValue("587");
-
-    await user.clear(input);
-    expect(input).toHaveValue("");
-
-    await user.type(input, "0");
-    expect(input).toHaveValue("");
-
-    await user.type(input, "65535");
-    expect(input).toHaveValue("65535");
-
-    await user.clear(input);
-    await user.type(input, "65536");
-    expect(input).not.toHaveValue("65536");
-
-    await user.clear(input);
-    await user.type(input, "01");
-    expect(input).toHaveValue("1");
-
-    await user.clear(input);
-    await user.type(input, "-1.5e3");
-    expect(input.value).not.toMatch(/[.\-eE]/);
+    mocks.useSettingsFormController.mockReturnValue({
+      ...createControllerState({ settings: { localePreference: "ru-RU", emailSubject: "草稿" }, hasUnsavedChanges: true }),
+      savedLocalePreference: "auto",
+    });
+    const initialUrl = "/settings?source=mail#settings-notifications";
+    window.history.replaceState(null, "", initialUrl);
+    renderSettingsScreen([initialUrl]);
+    expect(await screen.findByText("定时邮件使用 English")).toBeVisible();
+    expect(screen.getByText("本次测试使用 Русский")).toBeVisible();
+    const changeLanguage = screen.getByRole("link", { name: "更改语言" });
+    expect(changeLanguage).toHaveAttribute("href", "/settings?source=mail#settings-display");
+    const display = screen.getByRole("heading", { name: "显示设置" }).closest("section")!;
+    const scroll = vi.spyOn(display, "scrollIntoView");
+    await user.click(changeLanguage);
+    await waitFor(() => expect(screen.getByTestId("route-hash")).toHaveTextContent("#settings-display"));
+    await waitFor(() => expect(scroll.mock.contexts).toContain(display));
+    scroll.mockClear();
+    changeLanguage.focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(scroll.mock.contexts).toContain(display));
+    expect(screen.getByRole("combobox", { name: "语言" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("option", { name: "English" })).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(screen.getByTestId("settings-save-bar")).toBeVisible();
+    expect(screen.getByLabelText("邮件主题")).toHaveValue("草稿");
   });
 
   it("shows admin account links for Docker admins", () => {

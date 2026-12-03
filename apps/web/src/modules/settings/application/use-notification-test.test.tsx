@@ -54,7 +54,7 @@ describe("useNotificationTest", () => {
       method: "POST",
       body: JSON.stringify({
         channel: "telegram",
-        settings: { ...toPublicAppSettings(DEFAULT_SETTINGS), secretUpdates: {} },
+        settings: { ...toPublicAppSettings(DEFAULT_SETTINGS, false), secretUpdates: {} },
       }),
       timeoutMs: 20_000,
     });

@@ -44,11 +44,23 @@ export const importSubscriptionSchema = subscriptionCreateBodySchema.safeExtend(
 }).strict();
 export type ImportSubscription = z.infer<typeof importSubscriptionSchema>;
 
+function omitIncompleteSmtpProfile(settings: PersistedSettingsBackup): PersistedSettingsBackup {
+  if (!settings.smtpUser?.trim() || settings.smtpPassword?.trim()) return settings;
+  // 浏览器的只写密码回显为空。备份须整组省略这套登录配置，避免清除目标密码或把它用于源账号的邮件服务器。
+  const copy = { ...settings };
+  for (const key of ["smtpHost", "smtpPort", "smtpSecure", "smtpUser", "smtpPassword", "smtpFrom", "smtpReplyTo"] as const) {
+    delete copy[key];
+  }
+  return copy;
+}
+
+const importSettingsSchema = persistedSettingsBackupSchema.transform(omitIncompleteSmtpProfile);
+
 export const importPayloadSchema = z.object({
   source: importSourceSchema,
   // 导入 payload 是前端、Go route 与 Worker apply 共享契约；上限保护预览解析和冲突查询，不代表一次写库上限。
   subscriptions: z.array(importSubscriptionSchema).max(IMPORT_PREVIEW_SUBSCRIPTION_LIMIT, "IMPORT_TOO_LARGE"),
-  settings: persistedSettingsBackupSchema.optional(),
+  settings: importSettingsSchema.optional(),
   customConfig: customConfigSchema.optional(),
   exchangeRateSnapshots: z.array(exchangeRateSnapshotV1Schema).max(240).optional(),
 }).strict();
@@ -153,7 +165,7 @@ export type RenewletExportSettingsV1 = z.infer<typeof renewletExportSettingsV1Sc
 
 /** 将当前设置投影到 v1；`auto` 没有等价旧值，必须省略而不能固化为导出设备的实际语言。 */
 export function toRenewletExportSettingsV1(settings: PersistedSettingsBackup): RenewletExportSettingsV1 {
-  const { localePreference, ...rest } = settings;
+  const { localePreference, ...rest } = omitIncompleteSmtpProfile(settings);
   return renewletExportSettingsV1Schema.parse({
     ...rest,
     ...(localePreference && localePreference !== "auto" ? { locale: localePreference } : {}),
@@ -164,7 +176,7 @@ export function toRenewletExportSettingsV1(settings: PersistedSettingsBackup): R
 export function fromRenewletExportSettingsV1(settings: RenewletExportSettingsV1 | undefined): PersistedSettingsBackup | undefined {
   if (!settings) return undefined;
   const { locale, ...rest } = settings;
-  return persistedSettingsBackupSchema.parse({
+  return importSettingsSchema.parse({
     ...rest,
     ...(locale ? { localePreference: locale } : {}),
   });

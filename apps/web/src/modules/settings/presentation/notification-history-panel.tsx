@@ -290,7 +290,10 @@ function HistoryDetail({ job, className, testId }: { job: NotificationHistoryJob
       ) : null}
 
       {content ? (
-        <pre className="mt-4 max-h-48 max-w-full overflow-auto whitespace-pre-wrap wrap-break-word rounded-lg bg-background p-3 text-xs text-foreground">{content}</pre>
+        <div className="mt-4 grid gap-1.5">
+          <p className="text-xs font-medium text-muted-foreground">{t("notification.systemReminderContent")}</p>
+          <pre className="max-h-48 max-w-full overflow-auto whitespace-pre-wrap wrap-break-word rounded-lg bg-background p-3 text-xs text-foreground">{content}</pre>
+        </div>
       ) : null}
     </div>
   );

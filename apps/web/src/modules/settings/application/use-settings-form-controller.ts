@@ -53,6 +53,7 @@ import {
   areJsonSnapshotsEqual,
   createDraftSettingsFromRemote,
   createSavedSettingsBaseline,
+  getEmailCopyErrors,
   EXTERNAL_INTEGRATION_SETTING_KEYS,
   getExchangeRateProviderSaveErrorMessage,
 } from "./settings-form-controller-utils";
@@ -115,6 +116,8 @@ export function useSettingsFormController(): SettingsFormController {
   } = useReportExchangeRates(savedSettings.exchangeRateProvider);
   const ratesRefreshPending = ratesLoading || ratesRefreshing;
   const { t, commitLocalePreference, syncRemoteLocalePreference } = useI18n();
+  const emailCopyErrors = getEmailCopyErrors(settings);
+  const emailCopyInvalid = emailCopyErrors !== null;
   const appStatus = useAppStatus();
   const appStatusReady = appStatus.status === "ready";
   const appStatusDemoMode = appStatusReady && appStatus.data?.demoMode === true;
@@ -147,7 +150,7 @@ export function useSettingsFormController(): SettingsFormController {
     // overview 由 useUpdateSettings 成功后的统一失效负责；这里仅刷新历史分页，避免同一次保存重复请求概览。
     await notificationHistory.history.retry();
   }, [notificationHistory.history]);
-  const hasInitializedFromRemoteRef = useRef(false);
+  const persistedSettingsRef = useRef<AppSettings | null>(null);
   const hasResolvedDefaultRecipientEmailRef = useRef(false);
   const settingsDirtyRef = useRef(false);
   const customConfigDirtyRef = useRef(false);
@@ -201,17 +204,9 @@ export function useSettingsFormController(): SettingsFormController {
     );
     const nextSavedSettings = createSavedSettingsBaseline(remoteSettings, nextDraft);
     const hasResolvedRecipientEmail = Boolean(nextDraft.recipientEmail.trim());
-    if (!hasInitializedFromRemoteRef.current) {
-      setSavedSettings(nextSavedSettings);
-      setSettings(nextDraft);
-      setMonthlyBudgetInput(String(nextDraft.monthlyBudget));
-      if (hasResolvedRecipientEmail) hasResolvedDefaultRecipientEmailRef.current = true;
-      hasInitializedFromRemoteRef.current = true;
-      return;
-    }
-
-    // 只有本地草稿未脏时才用远端刷新覆盖，避免 React Query 背景刷新吞掉用户未保存编辑。
-    if (!settingsDirtyRef.current) {
+    // 写入基线与草稿同时换代，保存时才能区分用户编辑、自动补全的收件人和其他页面在此期间更新的字段。
+    if (!persistedSettingsRef.current || !settingsDirtyRef.current) {
+      persistedSettingsRef.current = remoteSettings;
       setSavedSettings(nextSavedSettings);
       setSettings(nextDraft);
       setMonthlyBudgetInput(String(nextDraft.monthlyBudget));
@@ -355,7 +350,7 @@ export function useSettingsFormController(): SettingsFormController {
 
   // 保存失败使用完整远端基线驱动预览回滚，因此回调必须依赖整个 savedSettings 快照，不能按当前字段手工拆分。
   const handleSaveChanges = useCallback(async () => {
-    if (isSavingSettings || !hasUnsavedChanges) return;
+    if (isSavingSettings || !hasUnsavedChanges || emailCopyInvalid) return;
     if (monthlyBudgetError) {
       toast.error(t("settings.saveFailed"), { description: monthlyBudgetError });
       return;
@@ -373,7 +368,7 @@ export function useSettingsFormController(): SettingsFormController {
     try {
       const secretUpdates = buildSecretUpdates();
       const settingsPromise = shouldSaveSettings
-        ? updateSettings.mutateAsync({ patch: settings, secretUpdates })
+        ? updateSettings.mutateAsync({ baseline: persistedSettingsRef.current ?? savedSettings, patch: settings, secretUpdates })
         : Promise.resolve(null);
       const customConfigPromise: Promise<CustomConfig | null> = shouldSaveCustomConfig
         ? saveConfig(customConfig)
@@ -390,6 +385,7 @@ export function useSettingsFormController(): SettingsFormController {
 
       if (settingsResult.status === "fulfilled" && settingsResult.value) {
         const saved = settingsResult.value.settings;
+        persistedSettingsRef.current = saved;
         setSavedSettings(saved);
         setSettings(saved);
         resetSecretDrafts();
@@ -446,6 +442,7 @@ export function useSettingsFormController(): SettingsFormController {
   }, [
     customConfig,
     customConfigDirty,
+    emailCopyInvalid,
     hasUnsavedChanges,
     isSavingSettings,
     monthlyBudgetError,
@@ -533,14 +530,16 @@ export function useSettingsFormController(): SettingsFormController {
 
   const handleTestConnection = useCallback(
     (channel: NotificationChannel) => {
-      if (externalIntegrationsDisabled) return;
+      if (externalIntegrationsDisabled || (channel === "email" && emailCopyInvalid)) return;
       return notificationTest.testConnection(channel);
     },
-    [externalIntegrationsDisabled, notificationTest],
+    [externalIntegrationsDisabled, emailCopyInvalid, notificationTest],
   );
 
   return {
     settings: settingsWithDrafts,
+    savedLocalePreference: savedSettings.localePreference,
+    emailCopyErrors,
     secretStatus,
     clearSecret,
     effectiveThemeMode,

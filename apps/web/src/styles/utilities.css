@@ -289,9 +289,13 @@
       calc(1rem + env(safe-area-inset-left));
   }
 
-  /* 12rem 覆盖按钮、提示文案和安全区的最坏组合；这是避免最后一项被固定栏压住的垫片。 */
+  /* Sonner 挂在设置页之外。可滚动内容和浮层共用保存栏的预留空间，试发提示出现时仍可点击保存或放弃。 */
+  body:has(.h5-bottom-bar) {
+    --settings-bottom-space: calc(12rem + env(safe-area-inset-bottom));
+  }
+
   .h5-bottom-bar-space {
-    padding-bottom: calc(12rem + env(safe-area-inset-bottom));
+    padding-bottom: var(--settings-bottom-space);
   }
 
   /* Recharts 外框承接焦点 ring，SVG 子节点拿焦点时别在扇区上画零碎蓝框。 */
@@ -329,8 +333,8 @@
       padding: 1rem;
     }
 
-    .h5-bottom-bar-space {
-      padding-bottom: 6rem;
+    body:has(.h5-bottom-bar) {
+      --settings-bottom-space: 6rem;
     }
 
   }
