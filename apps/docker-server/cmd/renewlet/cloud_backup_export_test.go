@@ -29,6 +29,7 @@ func TestCloudBackupExportSettingsStripsExternalNotificationSecrets(t *testing.T
 	settings.DingTalkSecret = "SECsecret"
 	settings.DingTalkKeyword = "自定义关键词"
 	settings.DingTalkTitleTemplate = "自定义标题"
+	settings.EmailSubject, settings.EmailIntro = "private subject", "private intro"
 	settings.DingTalkContentTemplate = "自定义正文"
 	if _, err := createSettingsRecord(app, user.Id, settings); err != nil {
 		t.Fatal(err)
@@ -42,7 +43,7 @@ func TestCloudBackupExportSettingsStripsExternalNotificationSecrets(t *testing.T
 		t.Fatal("expected settings to be exported")
 	}
 	exported := jsonObjectForTest(t, exportedSettings)
-	for _, key := range []string{"discordWebhookUrl", "discordBotUsername", "discordBotAvatarUrl", "pushplusToken", "dingtalkWebhookUrl", "dingtalkSecret", "dingtalkKeyword", "dingtalkTitleTemplate", "dingtalkContentTemplate"} {
+	for _, key := range []string{"discordWebhookUrl", "discordBotUsername", "discordBotAvatarUrl", "pushplusToken", "dingtalkWebhookUrl", "dingtalkSecret", "dingtalkKeyword", "dingtalkTitleTemplate", "dingtalkContentTemplate", "emailSubject", "emailIntro"} {
 		if _, exists := exported[key]; exists {
 			t.Fatalf("expected %s to be stripped from cloud backup settings: %#v", key, exported)
 		}
@@ -339,8 +340,9 @@ func TestCloudBackupExportTypedSettingsPreserveV1Projection(t *testing.T) {
 	settings.AIRecognition.BaseURL = "https://private.example.test"
 	settings.AIRecognition.APIKey = "private-api-key"
 	settings.LocalePreference = "ru-RU"
+	settings.EmailSubject, settings.EmailIntro = "Private subject", "Private introduction"
 	expected := jsonObjectForTest(t, settings)
-	for _, key := range strings.Fields(`testPhone telegramBotToken telegramChatId notifyxApiKey webhookUrl webhookHeaders webhookPayload dingtalkWebhookUrl dingtalkSecret dingtalkKeyword dingtalkTitleTemplate dingtalkContentTemplate wechatWebhookUrl wechatAtPhones smtpHost smtpPort smtpSecure smtpUser smtpPassword smtpFrom smtpReplyTo recipientEmail barkServerUrl barkDeviceKey serverchanSendKey discordWebhookUrl discordBotUsername discordBotAvatarUrl pushplusToken localePreference`) {
+	for _, key := range strings.Fields(`testPhone telegramBotToken telegramChatId notifyxApiKey webhookUrl webhookHeaders webhookPayload dingtalkWebhookUrl dingtalkSecret dingtalkKeyword dingtalkTitleTemplate dingtalkContentTemplate wechatWebhookUrl wechatAtPhones smtpHost smtpPort smtpSecure smtpUser smtpPassword smtpFrom smtpReplyTo recipientEmail emailSubject emailIntro barkServerUrl barkDeviceKey serverchanSendKey discordWebhookUrl discordBotUsername discordBotAvatarUrl pushplusToken localePreference`) {
 		delete(expected, key)
 	}
 	expected["locale"] = "ru-RU"

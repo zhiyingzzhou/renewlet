@@ -22,11 +22,11 @@ import type { ThemeMode } from "@/types/theme";
 import { BUILT_IN_ICON_PROVIDERS, type BuiltInIconProvider } from "@renewlet/shared/built-in-icons";
 import { SettingsScreen } from "./settings-screen";
 import type { SettingsSectionId } from "./settings-section-navigation";
-import { NotificationChannelConfigPanel } from "./notification-channel-config-panel";
 import type { UploadedAssetsManagerController } from "../application/use-uploaded-assets-manager";
 import type { SettingsAuthSecurityController } from "../application/use-auth-security-settings-controller";
 import type { SettingsTelegramBotCommandsController } from "../application/use-telegram-bot-commands-controller";
 import type { SettingsFormController } from "../application/settings-form-controller-types";
+import { getEmailCopyErrors } from "../application/settings-form-controller-utils";
 import type { SettingsCalendarFeedController } from "../application/use-calendar-feed-settings-controller";
 import { createCloudBackupControllerState } from "./cloud-backup-controller-test-utils";
 import type { SettingsReadState } from "../application/settings-read-state";
@@ -61,27 +61,6 @@ export const SETTINGS_SECTION_IDS = [
 export const TEST_MOBILE_ANCHOR_LINE_PX = 208;
 export const TEST_ACTIVE_SECTION_TOP_PX = TEST_MOBILE_ANCHOR_LINE_PX - 24;
 export const TEST_NEXT_SECTION_TOP_PX = TEST_MOBILE_ANCHOR_LINE_PX + 160;
-
-export function StatefulEmailNotificationPanel({ initialPort = "" }: { initialPort?: string }) {
-  const [settings, setSettings] = useState({
-    ...DEFAULT_SETTINGS,
-    enabledChannels: ["email" as const],
-    smtpHost: "smtp.example.com",
-    smtpPort: initialPort,
-    recipientEmail: "alice@example.com",
-  });
-
-  return (
-    <NotificationChannelConfigPanel
-      channel="email"
-      settings={settings}
-      enabled
-      updateSetting={(key, value) => setSettings((previous) => ({ ...previous, [key]: value }))}
-      testingChannel={null}
-      onTest={vi.fn()}
-    />
-  );
-}
 
 export function useStatefulMonthlyBudgetController(initialBudget = "10000") {
   const [monthlyBudgetInput, setMonthlyBudgetInput] = useState(String(initialBudget));
@@ -527,6 +506,8 @@ export function createControllerState(overrides: {
     updateSetting: fn,
     monthlyBudgetInput: String(overrides.settings?.monthlyBudget ?? DEFAULT_SETTINGS.monthlyBudget),
     monthlyBudgetError: null,
+    savedLocalePreference: DEFAULT_SETTINGS.localePreference,
+    emailCopyErrors: getEmailCopyErrors({ ...DEFAULT_SETTINGS, ...overrides.settings }),
     handleMonthlyBudgetInputChange: fn,
     toggleChannel: fn,
     handleRefreshRates: fn,

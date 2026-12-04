@@ -5,8 +5,15 @@ import {
   readSettingsAppearanceDraftFromStorage,
 } from "@/lib/theme-storage";
 import type { AppSettings } from "@/types/subscription";
+import { emailIntroSchema, emailSubjectSchema } from "@renewlet/shared/schemas/settings";
 
 type Translate = (key: MessageKey, params?: MessageParams) => string;
+
+export function getEmailCopyErrors(settings: Pick<AppSettings, "emailSubject" | "emailIntro">) {
+  const subject = settings.emailSubject !== undefined && !emailSubjectSchema.safeParse(settings.emailSubject).success;
+  const intro = settings.emailIntro !== undefined && !emailIntroSchema.safeParse(settings.emailIntro).success;
+  return subject || intro ? { subject, intro } : null;
+}
 
 function isObjectRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -94,6 +101,8 @@ export const EXTERNAL_INTEGRATION_SETTING_KEYS = new Set<keyof AppSettings>([
   "smtpReplyTo",
   "notifyMultipleAddresses",
   "recipientEmail",
+  "emailSubject",
+  "emailIntro",
   "barkServerUrl",
   "barkDeviceKey",
   "barkSilentPush",

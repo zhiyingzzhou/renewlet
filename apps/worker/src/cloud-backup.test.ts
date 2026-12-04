@@ -420,6 +420,8 @@ describe("Cloudflare cloud backup", () => {
       dingtalkKeyword: "自定义关键词",
       dingtalkTitleTemplate: "自定义标题",
       dingtalkContentTemplate: "自定义正文",
+      emailSubject: "Private subject",
+      emailIntro: "Private intro",
     });
 
     expect(sanitized).not.toHaveProperty("discordWebhookUrl");
@@ -431,6 +433,8 @@ describe("Cloudflare cloud backup", () => {
     expect(sanitized).not.toHaveProperty("dingtalkKeyword");
     expect(sanitized).not.toHaveProperty("dingtalkTitleTemplate");
     expect(sanitized).not.toHaveProperty("dingtalkContentTemplate");
+    expect(sanitized).not.toHaveProperty("emailSubject");
+    expect(sanitized).not.toHaveProperty("emailIntro");
     expect(JSON.stringify(sanitized)).not.toContain("secret");
     expect(JSON.stringify(sanitized)).not.toContain("push-token");
     expect(JSON.stringify(sanitized)).not.toContain("ding-token");

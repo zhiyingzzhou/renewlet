@@ -6,7 +6,7 @@
  *
  * 注意： date-only、本地时间和 custom 周期是核心不变量；新增字段时要同步 Go schema/hooks 与前端 schema。
  */
-import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
+import type { EditableAppSettings } from "@renewlet/shared/schemas/settings";
 import { labelsFromCatalog } from "@/i18n/label-messages";
 import { labels, withDerivedLabels, type LocalizedLabels } from '@/i18n/locales';
 import { SUPPORTED_EXCHANGE_RATE_CURRENCIES, getIntlCurrencyOptionLabel } from '@/lib/currency-data';
@@ -240,7 +240,7 @@ export interface SubscriptionStats {
 export type PublicStatusCurrency = "inherit" | (string & {});
 export type SubscriptionPriceReferenceCurrency = "default" | (string & {});
 
-export type AppSettings = ApiAppSettings;
+export type AppSettings = EditableAppSettings;
 
 export const CATEGORY_LABELS: Record<BuiltInCategory, LocalizedLabels> = {
   productivity: labelsFromCatalog("category.productivity"),
@@ -437,4 +437,4 @@ export const REPEAT_REMINDER_WINDOW_OPTIONS = [
   { value: 'full', labels: labelsFromCatalog("repeat.windowFull") },
 ] as const satisfies readonly RepeatReminderWindowOption[];
 
-export const DEFAULT_SETTINGS: AppSettings = createDefaultAppSettings();
+export const DEFAULT_SETTINGS = createDefaultAppSettings();

@@ -59,17 +59,33 @@ describe("product API services", () => {
     expect(loaded.secretStatus.telegramBotToken.configured).toBe(true);
     expect(loaded.secretStatus["aiRecognition.apiKey"].configured).toBe(true);
 
-    expect(mocks.apiFetch.mock.calls[0]?.[0]).toBe("/api/app/settings");
-    expect(mocks.apiFetch.mock.calls[1]?.[0]).toBe("/api/app/settings");
+    expect(mocks.apiFetch.mock.calls[0]?.[0]).toBe("/api/app/settings?include=emailCopy");
+    expect(mocks.apiFetch.mock.calls[1]?.[0]).toBe("/api/app/settings?include=emailCopy");
     expect(mocks.apiFetch.mock.calls[1]?.[2]).toMatchObject({ method: "PUT" });
     const rawUpdateBody: unknown = JSON.parse(String((mocks.apiFetch.mock.calls[1]?.[2] as RequestInit | undefined)?.body));
     const updateBody = settingsUpdateBodySchema.parse(rawUpdateBody);
-    expect(updateBody.secretUpdates).toEqual({});
-    expect(updateBody).not.toHaveProperty("telegramBotToken");
-    expect(updateBody.aiRecognition).not.toHaveProperty("apiKey");
+    expect(updateBody).toEqual({ monthlyBudget: "2000", secretUpdates: {} });
     for (const [url] of mocks.apiFetch.mock.calls) {
       expect(String(url)).not.toContain("/api/collections/settings/records");
     }
+  });
+
+  it("saves an old server's settings and sends only explicitly edited email fields on a new server", async () => {
+    const secretStatus = appSettingsSecretStatus(DEFAULT_SETTINGS);
+    mocks.apiFetch.mockResolvedValue({ settings: toPublicAppSettings(DEFAULT_SETTINGS, false), secretStatus });
+    const legacy = await settingsService.get();
+    expect(legacy.settings).not.toHaveProperty("emailSubject");
+    await settingsService.update(legacy.settings, { ...legacy.settings, monthlyBudget: "75" });
+    const body = () => {
+      const request = mocks.apiFetch.mock.lastCall?.[2] as RequestInit | undefined;
+      return settingsUpdateBodySchema.parse(JSON.parse(String(request?.body)));
+    };
+    expect(body()).toEqual({ monthlyBudget: "75", secretUpdates: {} });
+
+    const saved = { ...DEFAULT_SETTINGS, emailSubject: "Team", emailIntro: "Billing" };
+    mocks.apiFetch.mockResolvedValue({ settings: toPublicAppSettings(saved), secretStatus });
+    await settingsService.update(saved, { ...saved, emailIntro: "" });
+    expect(body()).toEqual({ emailIntro: "", secretUpdates: {} });
   });
 
   it("loads and saves custom config through /api/app/custom-config", async () => {

@@ -201,6 +201,70 @@ describe("useSettingsFormController", () => {
     expect(result.current.hasUnsavedChanges).toBe(false);
   });
 
+  it("saves and discards email copy with the account language and allows clearing a single field", async () => {
+    const saved = { localePreference: "zh-CN", emailSubject: "原主题", emailIntro: "原引言" } as const;
+    const draft = { localePreference: "ru-RU", emailSubject: "{team}", emailIntro: "Первая строка\nВторая строка" } as const;
+    mocks.remoteSettings = { ...BASE_SETTINGS, ...saved };
+    const { result } = renderSettingsFormController();
+
+    act(() => {
+      result.current.updateSetting("localePreference", draft.localePreference);
+      result.current.updateSetting("emailSubject", draft.emailSubject);
+      result.current.updateSetting("emailIntro", draft.emailIntro);
+    });
+    expect(result.current.savedLocalePreference).toBe(saved.localePreference);
+    expect(mocks.updateSettingsMutateAsync).not.toHaveBeenCalled();
+    await act(() => result.current.handleSaveChanges());
+    expect(mocks.updateSettingsMutateAsync.mock.lastCall?.[0].patch).toMatchObject(draft);
+    expect(result.current.savedLocalePreference).toBe(draft.localePreference);
+    expect(result.current.hasUnsavedChanges).toBe(false);
+
+    act(() => {
+      result.current.updateSetting("localePreference", "auto");
+      result.current.updateSetting("emailIntro", "");
+    });
+    act(() => result.current.handleDiscardChanges());
+    expect(result.current.settings).toMatchObject(draft);
+    expect(mocks.updateSettingsMutateAsync).toHaveBeenCalledTimes(1);
+
+    act(() => result.current.updateSetting("emailSubject", ""));
+    await act(() => result.current.handleSaveChanges());
+    expect(mocks.updateSettingsMutateAsync.mock.lastCall?.[0].patch).toMatchObject({ ...draft, emailSubject: "" });
+    expect(result.current.hasUnsavedChanges).toBe(false);
+  });
+
+  it("keeps an over-limit introduction editable and blocks saving and email testing", async () => {
+    const { result } = renderSettingsFormController();
+    const intro = "🌏".repeat(501);
+    act(() => result.current.updateSetting("emailIntro", intro));
+    expect(result.current.settings.emailIntro).toBe(intro);
+    expect(result.current.emailCopyErrors).toEqual({ subject: false, intro: true });
+    await act(() => result.current.handleSaveChanges());
+    await act(async () => { await result.current.handleTestConnection("email"); });
+    expect(mocks.updateSettingsMutateAsync).not.toHaveBeenCalled();
+    expect(mocks.testConnection).not.toHaveBeenCalled();
+    act(() => result.current.handleDiscardChanges());
+    expect(result.current.emailCopyErrors).toBeNull();
+  });
+
+  it("retains the persisted baseline while editing email copy across a remote refresh", async () => {
+    const original = { ...BASE_SETTINGS, monthlyBudget: "2801", recipientEmail: "" };
+    mocks.remoteSettings = original;
+    const { result, rerender } = renderSettingsFormController();
+    await waitFor(() => expect(result.current.settings.recipientEmail).toBe("alice@example.com"));
+    act(() => result.current.updateSetting("emailSubject", "Billing"));
+    mocks.remoteSettings = { ...original, monthlyBudget: "2811" };
+    rerender();
+
+    await act(() => result.current.handleSaveChanges());
+
+    expect(mocks.updateSettingsMutateAsync.mock.lastCall?.[0]).toMatchObject({
+      baseline: original,
+      patch: { monthlyBudget: "2801", recipientEmail: "alice@example.com", emailSubject: "Billing" },
+      secretUpdates: {},
+    });
+  });
+
   it("does not mark settings dirty when the global header theme changes", async () => {
     localStorage.setItem(APPEARANCE_PENDING_STORAGE_KEY, "1");
     const { result, rerender } = renderSettingsFormController();

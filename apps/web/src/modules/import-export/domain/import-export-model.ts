@@ -119,6 +119,8 @@ const SECRET_SETTING_KEYS = new Set<keyof AppSettings>([
   "smtpFrom",
   "smtpReplyTo",
   "recipientEmail",
+  "emailSubject",
+  "emailIntro",
   "barkServerUrl",
   "barkDeviceKey",
   "serverchanSendKey",

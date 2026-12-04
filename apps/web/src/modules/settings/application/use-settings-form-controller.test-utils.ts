@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, type AppSettings } from "@/types/subscription";
 import { BUILT_IN_ICON_PROVIDERS, type BuiltInIconProvider } from "@renewlet/shared/built-in-icons";
 import {
   applySettingsSecretUpdates,
+  appSettingsSchema,
   appSettingsSecretStatus,
   type SettingsSecretUpdates,
 } from "@renewlet/shared/schemas/settings";
@@ -103,7 +104,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 function settingsMutationResult(command: SettingsMutationCommand) {
-  const persisted = applySettingsSecretUpdates(command.patch, command.secretUpdates);
+  const persisted = applySettingsSecretUpdates(appSettingsSchema.parse(command.patch), command.secretUpdates);
   const secretStatus = appSettingsSecretStatus(persisted);
   mocks.remoteSecretStatus = secretStatus;
   return { settings: command.patch, secretStatus };

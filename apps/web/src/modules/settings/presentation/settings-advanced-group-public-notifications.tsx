@@ -156,7 +156,20 @@ export function SettingsAdvancedPublicNotificationsGroup({
           </div>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_1fr]">
             <NotificationChannelList settings={settings} activeChannel={activeNotificationChannel} onSelect={setSelectedNotificationChannel} onToggle={handleNotificationChannelToggle} disabled={externalIntegrationsDisabled} />
-            <NotificationChannelConfigPanel channel={activeNotificationChannel} settings={settings} enabled={settings.enabledChannels.includes(activeNotificationChannel)} updateSetting={updateSetting} testingChannel={testingChannel} onTest={handleTestConnection} disabled={externalIntegrationsDisabled} telegramBotCommands={telegramBotCommands} secretStatus={secretStatus} onClearSecret={clearSecret} />
+            <NotificationChannelConfigPanel
+              channel={activeNotificationChannel}
+              settings={settings}
+              savedLocalePreference={controller.savedLocalePreference}
+              emailCopyErrors={controller.emailCopyErrors}
+              enabled={settings.enabledChannels.includes(activeNotificationChannel)}
+              updateSetting={updateSetting}
+              testingChannel={testingChannel}
+              onTest={handleTestConnection}
+              disabled={externalIntegrationsDisabled}
+              telegramBotCommands={telegramBotCommands}
+              secretStatus={secretStatus}
+              onClearSecret={clearSecret}
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="testPhone">{t("settings.testPhone")}</Label>

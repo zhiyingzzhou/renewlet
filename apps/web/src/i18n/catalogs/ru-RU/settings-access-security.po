@@ -74,12 +74,12 @@ msgid "settings.turnstileSaving"
 msgstr "Сохранение..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:55
+#: src/i18n/descriptors/settings-access-security.ts:56
 msgid "settings.oidcEnable"
 msgstr "Сохранить и включить"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:60
+#: src/i18n/descriptors/settings-access-security.ts:61
 msgid "settings.oidcDisable"
 msgstr "Отключить единый вход"
 
@@ -89,7 +89,7 @@ msgid "settings.turnstileSiteKeyHelp"
 msgstr "Передаётся странице входа для отображения виджета Turnstile."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:59
+#: src/i18n/descriptors/settings-access-security.ts:60
 msgid "settings.oidcBind"
 msgstr "Привязать у провайдера"
 
@@ -159,6 +159,11 @@ msgid "settings.oidcAccountHelp"
 msgstr "Привяжите внешнюю учётную запись для входа с других устройств."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:54
+msgid "settings.oidcNotLinked"
+msgstr "Провайдер не привязан"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-access-security.ts:15
 msgid "settings.turnstileSecretConfiguredPlaceholder"
 msgstr "Сохранён; оставьте пустым, чтобы не менять"
@@ -169,7 +174,7 @@ msgid "settings.oidcCopied"
 msgstr "Скопировано"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:54
+#: src/i18n/descriptors/settings-access-security.ts:55
 msgid "settings.oidcLinked"
 msgstr "Привязанный провайдер"
 
@@ -214,7 +219,7 @@ msgid "settings.turnstileTesting"
 msgstr "Проверка..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:57
+#: src/i18n/descriptors/settings-access-security.ts:58
 msgid "settings.oidcTest"
 msgstr "Проверить вход"
 
@@ -239,7 +244,7 @@ msgid "settings.turnstileSecretKeepHelp"
 msgstr "Оставьте пустым, чтобы сохранить текущий ключ, или введите новое значение для замены."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:56
+#: src/i18n/descriptors/settings-access-security.ts:57
 msgid "settings.oidcConfirm"
 msgstr "Подтвердить привязку"
 
@@ -259,7 +264,7 @@ msgid "settings.turnstileEnable"
 msgstr "Требовать проверку на человека при входе по email и паролю"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:58
+#: src/i18n/descriptors/settings-access-security.ts:59
 msgid "settings.oidcUnlink"
 msgstr "Отвязать"
 

@@ -70,11 +70,14 @@ type settingsSecretConfiguredStatus struct {
 	Configured bool `json:"configured"`
 }
 
-type publicAppSettings appSettings
+type publicAppSettings struct {
+	appSettings
+	includeEmailCopy bool
+}
 
 func (settings publicAppSettings) MarshalJSON() ([]byte, error) {
 	// 公开 view 从完整持久化结构生成后统一删 secret，避免新增普通字段时再维护一份易漂移的复制 DTO。
-	data, err := json.Marshal(appSettings(settings))
+	data, err := json.Marshal(settings.appSettings)
 	if err != nil {
 		return nil, err
 	}
@@ -84,6 +87,11 @@ func (settings publicAppSettings) MarshalJSON() ([]byte, error) {
 	}
 	for _, key := range settingsSecretKeys[:len(settingsSecretKeys)-1] {
 		delete(public, key)
+	}
+	// 发布版页面会拒绝任何未知键；只在请求邮件文案时返回这两个字段，包括表示系统默认的空串。
+	if !settings.includeEmailCopy {
+		delete(public, "emailSubject")
+		delete(public, "emailIntro")
 	}
 	var ai map[string]json.RawMessage
 	if err := json.Unmarshal(public["aiRecognition"], &ai); err != nil {
@@ -95,13 +103,6 @@ func (settings publicAppSettings) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	return json.Marshal(public)
-}
-
-func newSettingsResponse(settings appSettings) settingsResponse {
-	return settingsResponse{
-		Settings:     publicAppSettings(settings),
-		SecretStatus: appSettingsSecretStatus(settings),
-	}
 }
 
 func appSettingsSecretStatus(settings appSettings) map[string]settingsSecretConfiguredStatus {

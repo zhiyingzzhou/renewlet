@@ -37,18 +37,16 @@ export function notificationMessageStatements(env: Env, claim: NotificationJobRo
   return statements;
 }
 
-export function restoreNotificationJobMessage(metadata: string, parts: string[]): string {
+export function restoreNotificationJobResult(metadata: string, parts: string[]): Record<string, unknown> {
   let fields: unknown;
-  try { fields = JSON.parse(metadata); } catch { return "{}"; }
-  if (!fields || typeof fields !== "object" || Array.isArray(fields) || !("messageChunkCount" in fields)) return "{}";
-  const { messageChunkCount, ...metadataFields } = fields;
-  // 渠道续接仅供Worker调度器使用，历史API继续满足两端相同的严格公开schema。
-  const { deliveryPending: _pending, ...result } = metadataFields as Record<string, unknown>;
+  try { fields = JSON.parse(metadata); } catch { return {}; }
+  if (!fields || typeof fields !== "object" || Array.isArray(fields) || !("messageChunkCount" in fields)) return {};
+  const { messageChunkCount, ...result } = fields;
   // 分段数属于完整性校验，不是兼容版本；缺段不能伪装成“这次没有通知内容”。
   if (!Number.isInteger(messageChunkCount) || messageChunkCount !== parts.length || parts.length === 0) {
     throw new Error("Notification message snapshot is incomplete");
   }
-  return JSON.stringify({ ...result, message: JSON.parse(parts.join("")) as unknown });
+  return { ...result, message: JSON.parse(parts.join("")) as unknown };
 }
 
 type NotificationMessageRow = NotificationJobRow & { chunk_index: number | null; content: string | null };
@@ -80,7 +78,9 @@ export async function readNotificationHistoryRows(env: Env, userId: string, stat
       end++;
     }
     const { chunk_index: _chunkIndex, content: _content, ...job } = row;
-    jobs.push({ ...job, result_json: restoreNotificationJobMessage(row.result_json, parts) });
+    // 续发游标和待投递的私人文案只供调度器读取，历史详情始终返回通用提醒内容。
+    const { deliveryPending: _pending, deliveryEmailCopy: _emailCopy, ...publicResult } = restoreNotificationJobResult(row.result_json, parts);
+    jobs.push({ ...job, result_json: JSON.stringify(publicResult) });
     start = end;
   }
   return jobs;

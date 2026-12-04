@@ -15,6 +15,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/pocketbase/dbx"
 	"github.com/pocketbase/pocketbase/core"
@@ -144,8 +145,22 @@ func mergeSettingsWithOptions(base appSettings, patch json.RawMessage, validateW
 	if err != nil {
 		return base, err
 	}
-	if err := decodeStrictJSONBytesInto(patch, &settings, validationLocale, false); err != nil {
+	// JSON null 解码到 Go string 会静默保留旧值；这两个字段只有空字符串表示恢复默认，省略则保留草稿基线。
+	target := struct {
+		*appSettings
+		EmailSubject *string `json:"emailSubject"`
+		EmailIntro   *string `json:"emailIntro"`
+	}{&settings, &settings.EmailSubject, &settings.EmailIntro}
+	if err := decodeStrictJSONBytesInto(patch, &target, validationLocale, false); err != nil {
 		return base, err
+	}
+	if target.EmailSubject == nil || runeCount(settings.EmailSubject) > emailSubjectMaxRunes || strings.IndexFunc(settings.EmailSubject, func(char rune) bool {
+		return unicode.IsControl(char) || char == '\u2028' || char == '\u2029'
+	}) >= 0 {
+		return base, errors.New(serverText(validationLocale, "email.invalidSubject"))
+	}
+	if target.EmailIntro == nil || runeCount(settings.EmailIntro) > emailIntroMaxRunes {
+		return base, errors.New(serverText(validationLocale, "email.invalidIntro"))
 	}
 	// 旧语言值只归一次性 migration 所有；运行时读取与写入都必须拒绝迁移后的契约漂移。
 	if !isSupportedLocalePreference(settings.LocalePreference) {

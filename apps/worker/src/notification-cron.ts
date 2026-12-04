@@ -64,8 +64,9 @@ export async function runCronForUser(
     claim = created.created ? created.row : null;
   }
   if (!claim) return "keep_due";
-  if (!await checkpointNotificationDelivery(env, claim, result, nextChannels, parts.length, "sending", parts)) return "keep_due";
-  return await deliverChannel(env, claim, result, nextChannels, parts.length, settings, budget);
+  const delivery = { ...result, deliveryEmailCopy: { emailSubject: settings.emailSubject, emailIntro: settings.emailIntro } };
+  if (!await checkpointNotificationDelivery(env, claim, delivery, nextChannels, parts.length, "sending", parts)) return "keep_due";
+  return await deliverChannel(env, claim, delivery, nextChannels, parts.length, settings, budget);
 }
 
 async function continueDelivery(env: Env, existing: NotificationJobRow, pending: Channel[], settings: ApiAppSettings, budget?: CronBudget): Promise<CronRunOutcome> {
@@ -97,7 +98,11 @@ async function deliverChannel(env: Env, claim: NotificationJobRow, result: CronJ
   if (!channel) throw new Error("Notification delivery channel is missing");
   let summary: JobChannels;
   try {
-    summary = await sendChannels(env, [channel], settings, result.message, normalizeServerLocale(result.settings.locale), undefined, budget);
+    const locale = normalizeServerLocale(result.settings.locale);
+    // 同轮续发沿用首片的语言和文案；旧快照缺少文案时使用系统默认，收件人和 SMTP 凭据仍取当前配置。
+    const deliverySettings = channel === "email" ? { ...settings, localePreference: locale,
+      emailSubject: result.deliveryEmailCopy?.emailSubject ?? "", emailIntro: result.deliveryEmailCopy?.emailIntro ?? "" } : settings;
+    summary = await sendChannels(env, [channel], deliverySettings, result.message, locale, undefined, budget);
   } catch (error) {
     if (!(error instanceof CronBudgetExceeded) || error.resource !== "external") throw error;
     // 预算错误没有provider原文；保留此前成功渠道，并以稳定错误结束本渠道的这轮尝试。

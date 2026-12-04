@@ -3,11 +3,16 @@ package main
 // Go 邮件模板测试保护与 Worker/shared 邮件语义一致的 HTML/Text fallback、CTA、安全转义和服务端 i18n key。
 
 import (
+	"bytes"
 	"fmt"
 	"math"
+	"mime"
+	"net/mail"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/pocketbase/pocketbase/core"
 )
 
 func TestBuildEmailHTMLMessageRendersModernLightOnlyReminderTemplate(t *testing.T) {
@@ -188,33 +193,42 @@ func TestBuildEmailHTMLMessageRendersEnglishTestNotification(t *testing.T) {
 	settings.LocalePreference = string(preferenceEnUS)
 	settings.Timezone = "UTC"
 
-	message := buildTestNotification(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings, accountContentLocale(settings))
+	message := buildEmailPreview(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings)
 	body := mustBuildEmailHTML(t, settings, message)
 
 	assertContainsAll(t, body,
 		`<html lang="en-US">`,
-		"Renewlet test notification",
+		"[Test] Renewlet subscription reminder",
 		"Channel check",
-		"If you received this message",
+		"This is a test email", "Example subscription", `class="email-group-card"`,
 		"Generated at",
 	)
 	assertEmailBrand(t, body)
-	assertNotContainsAny(t, body, `<h1 class="email-h1"`, `class="email-message-panel"`, `class="email-group-card"`, "email-ledger", "Reminder items")
+	assertNotContainsAny(t, body, `<h1 class="email-h1"`, `class="email-message-panel"`, "email-ledger", "Reminder items")
 	assertContainsAll(t, body, `padding-bottom:36px`)
 	assertNotContainsAny(t, body, `email-card-bottom-safe-area`)
 }
 
-func TestBuildEmailHTMLMessageRendersTestStatusWithoutDuplicateMessagePanel(t *testing.T) {
+func TestBuildEmailHTMLMessagePreviewPreservesLiteralSubjectAndIntroduction(t *testing.T) {
 	t.Setenv("APP_URL", "")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(preferenceZhCN)
-	message := buildTestNotification(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings, accountContentLocale(settings))
-	body := mustBuildEmailHTML(t, settings, message)
-
-	assertContainsAll(t, body, "<title>Renewlet 测试通知</title>", "配置检查", `>0 <span`, "如果你收到了这条消息")
+	settings.EmailSubject, settings.EmailIntro = "{title}", "第一行 <团队>\n{date}"
+	message := buildEmailPreview(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings)
+	email, err := buildNotificationEmail(settings, message, localeEnUS)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := email.HTML
+	assertContainsAll(t, body, "<title>【测试】{title}</title>", "配置检查", `>1 <span`, "这是一封测试邮件", `class="email-group-card"`)
+	assertContainsAll(t, email.Text, "示例订阅", "这是一封测试邮件")
+	if strings.Count(email.Text, settings.EmailIntro) != 1 || strings.Count(body, "第一行 &lt;团队&gt;<br>{date}") != 1 ||
+		strings.Index(body, "第一行") < strings.Index(body, "email-summary-panel") || strings.Index(body, "第一行") > strings.Index(body, "email-group-card") {
+		t.Fatalf("unexpected preview introduction or placement")
+	}
 	assertContainsAll(t, body, `padding-bottom:36px`)
 	assertEmailBrand(t, body)
-	assertNotContainsAny(t, body, `<h1 class="email-h1"`, "消息内容", `class="email-message-panel"`, `class="email-group-card"`, `email-card-bottom-safe-area`, "email-ledger")
+	assertNotContainsAny(t, body, `<h1 class="email-h1"`, "消息内容", `class="email-message-panel"`, `email-card-bottom-safe-area`, "email-ledger")
 }
 
 func TestBuildEmailHTMLMessageRendersReminderCTAFromAppURL(t *testing.T) {
@@ -238,7 +252,7 @@ func TestBuildEmailHTMLMessageRendersSettingsCTAForTestNotification(t *testing.T
 	t.Setenv("APP_URL", "https://renewlet.example")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(preferenceEnUS)
-	message := buildTestNotification(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings, accountContentLocale(settings))
+	message := buildEmailPreview(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings)
 
 	body := mustBuildEmailHTML(t, settings, message)
 
@@ -253,7 +267,7 @@ func TestBuildEmailHTMLMessageOmitsCTAForInvalidAppURL(t *testing.T) {
 	t.Setenv("APP_URL", "javascript:alert(1)")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(preferenceZhCN)
-	message := buildTestNotification(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings, accountContentLocale(settings))
+	message := buildEmailPreview(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings)
 
 	body := mustBuildEmailHTML(t, settings, message)
 
@@ -338,6 +352,7 @@ func TestBuildEmailHTMLMessageCapsLargeHTMLBody(t *testing.T) {
 	t.Setenv("APP_URL", "")
 	settings := defaultAppSettings()
 	settings.LocalePreference = string(preferenceZhCN)
+	settings.EmailIntro = "{compact} <intro>"
 	// 邮件客户端常按体积截断 HTML；超长通知必须降级到 compact 视图，而不是继续膨胀完整列表。
 	items := make([]notificationContentItem, 0, 800)
 	for i := 0; i < 800; i++ {
@@ -364,6 +379,9 @@ func TestBuildEmailHTMLMessageCapsLargeHTMLBody(t *testing.T) {
 		t.Fatalf("expected compact email html below clipping guard, got %d bytes", len(body))
 	}
 	assertContainsAll(t, body, "内容较长", "消息内容", "提醒项目", ">800</strong>")
+	if strings.Count(body, "{compact} &lt;intro&gt;") != 1 {
+		t.Fatal("compact HTML lost or duplicated the custom introduction")
+	}
 	assertContainsAll(t, body, `class="email-message-panel"`, `padding-bottom:36px`)
 	assertEmailBrand(t, body)
 	assertNotContainsAny(t, body, `class="email-group-card"`, `email-card-bottom-safe-area`)
@@ -397,7 +415,7 @@ func TestEmailThemesRenderWithoutTemplateCSSSanitizerFailures(t *testing.T) {
 			if variant == "custom" {
 				settings.ThemeCustomColor = themeCustomColor{H: 210, S: 90, L: 45}
 			}
-			body := mustBuildEmailHTML(t, settings, buildTestNotification(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings, accountContentLocale(settings)))
+			body := mustBuildEmailHTML(t, settings, buildEmailPreview(time.Date(2026, 5, 14, 1, 2, 3, 0, time.UTC), settings))
 
 			assertContainsAll(t, body, emailThemeFromSettings(settings).Primary)
 			assertNotContainsAny(t, body, "ZgotmplZ")
@@ -436,17 +454,73 @@ func TestEmailPlainTextFallbackContentRemainsAvailable(t *testing.T) {
 		Timestamp: "2026-05-14 08:00:00 UTC",
 	}
 
-	plain := buildEmailTextBody(message)
-	assertContainsAll(t, plain, "Upcoming renewals", "2026-05-14 08:00:00 UTC")
+	email, err := buildNotificationEmail(defaultAppSettings(), message, appLocale("en-US"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertContainsAll(t, email.Text, "Upcoming renewals", "2026-05-14 08:00:00 UTC")
+}
+
+func TestSMTPSubjectPreservesLiteralTextWithinLineLimit(t *testing.T) {
+	subjects := []string{
+		"Renewlet subscription reminder",
+		strings.Repeat("a", 64),
+		strings.Repeat("a", emailSubjectMaxRunes),
+		strings.Repeat("🌏", emailSubjectMaxRunes),
+		strings.Repeat("=?UTF-8?B?YWJj?= ", 7),
+	}
+	for _, locale := range supportedAppLocales {
+		for _, subject := range subjects {
+			for _, input := range []string{subject, serverFormat(locale, "email.previewSubject", map[string]interface{}{"subject": subject})} {
+				var wire bytes.Buffer
+				message := notificationEmail{Subject: input, Text: "plain", HTML: "<p>html</p>"}
+				if _, err := message.smtpMessage().WriteTo(&wire); err != nil {
+					t.Fatal(err)
+				}
+				headers, _, _ := strings.Cut(wire.String(), "\r\n\r\n")
+				for _, line := range strings.Split(headers, "\r\n") {
+					if strings.TrimRight(line, " ") == "Subject:" {
+						t.Error("empty Subject first line introduces leading whitespace in mail readers")
+					}
+					if strings.Contains(line, "=?") && len(line) > 76 {
+						t.Errorf("encoded SMTP header line is %d bytes", len(line))
+					}
+				}
+				parsed, err := mail.ReadMessage(&wire)
+				if err != nil {
+					t.Fatal(err)
+				}
+				decoded, err := new(mime.WordDecoder).DecodeHeader(parsed.Header.Get("Subject"))
+				if err != nil || decoded != input {
+					t.Errorf("decoded subject = %q, want %q, error = %v", decoded, input, err)
+				}
+			}
+		}
+	}
 }
 
 func mustBuildEmailHTML(t *testing.T, settings appSettings, message notificationMessage) string {
 	t.Helper()
-	body, err := buildEmailHTMLMessage(settings, message, accountContentLocale(settings))
+	email, err := buildNotificationEmail(settings, message, accountContentLocale(settings))
 	if err != nil {
 		t.Fatal(err)
 	}
-	return body
+	return email.HTML
+}
+
+func captureNotificationEmails(t *testing.T) *[]*notificationEmail {
+	t.Helper()
+	var emails []*notificationEmail
+	original := notificationSenders["email"]
+	notificationSenders["email"] = notificationSenderFunc(func(_ core.App, settings appSettings, message notificationMessage, locale appLocale) error {
+		email, err := buildNotificationEmail(settings, message, locale)
+		if err == nil {
+			emails = append(emails, email)
+		}
+		return err
+	})
+	t.Cleanup(func() { notificationSenders["email"] = original })
+	return &emails
 }
 
 func assertContainsAll(t *testing.T, body string, parts ...string) {

@@ -74,12 +74,12 @@ msgid "settings.turnstileSaving"
 msgstr "Saving..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:55
+#: src/i18n/descriptors/settings-access-security.ts:56
 msgid "settings.oidcEnable"
 msgstr "Save and enable"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:60
+#: src/i18n/descriptors/settings-access-security.ts:61
 msgid "settings.oidcDisable"
 msgstr "Disable single sign-on"
 
@@ -89,7 +89,7 @@ msgid "settings.turnstileSiteKeyHelp"
 msgstr "Shown to the login page so it can render the Turnstile widget."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:59
+#: src/i18n/descriptors/settings-access-security.ts:60
 msgid "settings.oidcBind"
 msgstr "Link with provider"
 
@@ -159,6 +159,11 @@ msgid "settings.oidcAccountHelp"
 msgstr "Link your external identity to sign in to this account on other devices."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:54
+msgid "settings.oidcNotLinked"
+msgstr "No provider linked"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-access-security.ts:15
 msgid "settings.turnstileSecretConfiguredPlaceholder"
 msgstr "Saved; leave blank to keep it unchanged"
@@ -169,7 +174,7 @@ msgid "settings.oidcCopied"
 msgstr "Copied"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:54
+#: src/i18n/descriptors/settings-access-security.ts:55
 msgid "settings.oidcLinked"
 msgstr "Linked provider"
 
@@ -214,7 +219,7 @@ msgid "settings.turnstileTesting"
 msgstr "Testing..."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:57
+#: src/i18n/descriptors/settings-access-security.ts:58
 msgid "settings.oidcTest"
 msgstr "Test sign-in"
 
@@ -239,7 +244,7 @@ msgid "settings.turnstileSecretKeepHelp"
 msgstr "Leave blank to keep the current key; enter a new value to replace it."
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:56
+#: src/i18n/descriptors/settings-access-security.ts:57
 msgid "settings.oidcConfirm"
 msgstr "Confirm link"
 
@@ -259,7 +264,7 @@ msgid "settings.turnstileEnable"
 msgstr "Require human verification for email/password login"
 
 #. js-lingui-explicit-id
-#: src/i18n/descriptors/settings-access-security.ts:58
+#: src/i18n/descriptors/settings-access-security.ts:59
 msgid "settings.oidcUnlink"
 msgstr "Unlink identity"
 

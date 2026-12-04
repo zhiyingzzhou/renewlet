@@ -10,13 +10,18 @@ const to: Mailbox[] = [
 
 describe("composeEmail", () => {
   it("builds a multipart alternative message with text and html parts", () => {
-    const body = composeEmail(email(), from, to, null);
+    const input = { ...email(), text: "Plain 🌏\n--renewlet-notification-alternative\n" + "字".repeat(500) };
+    const body = composeEmail(input, from, to, null);
 
     expect(body).toContain('Content-Type: multipart/alternative; boundary="renewlet-notification-alternative"');
     expect(body).toContain("Content-Type: text/plain; charset=UTF-8");
     expect(body).toContain("Content-Type: text/html; charset=UTF-8");
-    expect(body).toContain("Plain body\r\nNext line");
-    expect(body).toContain("<strong>HTML body</strong>\r\nNext line");
+    const decoded = [...body.matchAll(/Content-Transfer-Encoding: base64\r\n\r\n([\s\S]*?)\r\n--/g)].map((part) => {
+      const lines = part[1]?.split("\r\n") ?? [];
+      expect(lines.every((line) => line.length <= 76)).toBe(true);
+      return Buffer.from(lines.join(""), "base64").toString("utf8");
+    });
+    expect(decoded).toEqual([input.text.replaceAll("\n", "\r\n"), input.html.replaceAll("\n", "\r\n")]);
     expect(body).toContain("--renewlet-notification-alternative--");
   });
 
@@ -30,6 +35,19 @@ describe("composeEmail", () => {
     expect(body).toContain("Reply-To: =?UTF-8?B?");
     expect(body).toContain("Subject: =?UTF-8?B?");
     expect(body).not.toContain("\r\nBcc:");
+  });
+
+  it.each(["Напоминание о подписках Renewlet", "🌏文字Я".repeat(30), "a".repeat(120), "=?UTF-8?B?YWJj?="])("round trips subject %s within folded header limits", (subject) => {
+    const raw = composeEmail({ ...email(), subject }, from, to, null);
+    const header = /^Subject: (.*(?:\r\n [^\r\n]*)*)/m.exec(raw)?.[1] ?? "";
+    const words = header.split("\r\n ");
+    const decoded = words.map((word) => {
+      expect(word.length).toBeLessThanOrEqual(75);
+      const encoded = /^=\?UTF-8\?B\?(.+)\?=$/.exec(word)?.[1] ?? "";
+      return new TextDecoder("utf-8", { fatal: true }).decode(Buffer.from(encoded, "base64"));
+    });
+    expect(`Subject: ${words[0]}`.length).toBeLessThanOrEqual(78);
+    expect(decoded.join("")).toBe(subject);
   });
 });
 

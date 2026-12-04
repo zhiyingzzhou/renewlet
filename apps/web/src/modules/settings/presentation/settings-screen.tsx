@@ -297,7 +297,7 @@ export function SettingsScreen() {
                 type="button"
                 className="relative bg-primary text-primary-foreground hover:bg-primary-glow"
                 onClick={handleSaveChanges}
-                disabled={isSavingSettings || Boolean(monthlyBudgetError)}
+                disabled={isSavingSettings || Boolean(monthlyBudgetError || controller.emailCopyErrors)}
                 aria-busy={isSavingSettings ? true : undefined}
               >
                 <LoadingButtonContent loading={isSavingSettings} loadingLabel={t("common.saving")}>

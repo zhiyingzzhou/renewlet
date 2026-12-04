@@ -277,7 +277,7 @@ export const messages = [
   msg({ id: "subscriptions.filteredCount", message: "（从 {count} 个中筛选）" }),
   msg({ id: "subscriptions.exportMenu", message: "导出订阅" }),
   msg({ id: "subscriptions.exportJson", message: "导出备份 ZIP" }),
-  msg({ id: "subscriptions.exportJsonWithSecrets", message: "导出备份 ZIP（含通知密钥）" }),
+  msg({ id: "subscriptions.exportJsonWithSecrets", message: "导出备份 ZIP（含敏感配置）" }),
   msg({ id: "subscriptions.exportCsv", message: "导出 CSV" }),
   msg({ id: "subscriptions.exportFailed", message: "导出失败，请稍后重试" }),
   msg({ id: "subscriptions.importData", message: "导入数据" }),

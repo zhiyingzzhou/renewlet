@@ -142,6 +142,7 @@ export const messages = [
   msg({ id: "notification.historyTitle", message: "通知调度与发送历史" }),
   msg({ id: "notification.historyDescription", message: "查看通知调度与发送记录。" }),
   msg({ id: "notification.historyDetailTitle", message: "发送详情" }),
+  msg({ id: "notification.systemReminderContent", message: "系统提醒内容" }),
   msg({ id: "notification.upcomingTab", message: "即将提醒" }),
   msg({ id: "notification.upcomingDescription", message: "按当前通知设置实时推导未来 30 天的提醒。" }),
   msg({ id: "notification.historyTab", message: "发送历史" }),

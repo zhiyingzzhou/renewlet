@@ -7,6 +7,29 @@ import (
 	"testing"
 )
 
+func TestEmailCopyPatchPreservesOmittedFieldsAndCountsCodePoints(t *testing.T) {
+	settings, err := settingsFromValue(json.RawMessage(`{"localePreference":"auto"}`))
+	if err != nil || settings.EmailSubject != "" || settings.EmailIntro != "" {
+		t.Fatalf("reading existing settings: %v", err)
+	}
+	subject, intro := strings.Repeat("🌏", 120), strings.Repeat("🌏", 498)+"\n文"
+	patch, _ := json.Marshal(map[string]string{"emailSubject": subject, "emailIntro": intro})
+	settings, err = mergeSettingsForWrite(settings, patch)
+	if err != nil || settings.EmailSubject != subject || settings.EmailIntro != intro {
+		t.Fatalf("writing Unicode copy: %v", err)
+	}
+	for _, raw := range []string{`{"emailSubject":null}`, `{"emailIntro":null}`, `{"emailSubject":"header\n"}`, `{"emailSubject":"a\tb"}`,
+		`{"emailSubject":"x\u0085"}`, `{"emailSubject":"x\u2028"}`, `{"emailSubject":"` + subject + `字"}`, `{"emailIntro":"` + strings.Repeat("字", 501) + `"}`} {
+		if _, err := mergeSettingsForWrite(settings, json.RawMessage(raw)); err == nil {
+			t.Fatalf("accepted invalid email copy %q", raw)
+		}
+	}
+	cleared, err := mergeSettingsForWrite(settings, json.RawMessage(`{"emailSubject":""}`))
+	if err != nil || cleared.EmailSubject != "" || cleared.EmailIntro != intro {
+		t.Fatalf("clearing only the subject: %v", err)
+	}
+}
+
 func TestSettingsFromValueRejectsUnsupportedPersistedLocalePreference(t *testing.T) {
 	if _, err := settingsFromValue(json.RawMessage(`{"localePreference":"fr-FR","monthlyBudget":"2333"}`)); err == nil {
 		t.Fatal("expected unsupported persisted locale preference to fail")

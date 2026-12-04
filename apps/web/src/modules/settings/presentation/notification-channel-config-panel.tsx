@@ -23,6 +23,8 @@ import {
 } from '@/types/subscription';
 import { ChoiceRadioGroup, CheckboxSettingRow, LoadingButtonContent, type UpdateSetting } from './settings-shared-controls';
 import { NotificationDingTalkConfigPanel, NotificationWebhookConfigPanel } from './notification-webhook-dingtalk-configs';
+import { NotificationEmailCopyFields } from './notification-email-copy-fields';
+import type { SettingsFormController } from '../application/settings-form-controller-types';
 import type { SettingsTelegramBotCommandsController } from '../application/use-telegram-bot-commands-controller';
 import type { SettingsSecretKey, SettingsSecretStatus } from '@/lib/api/schemas/settings';
 import { ManagerDataBoundary } from './manager-data-boundary';
@@ -76,40 +78,6 @@ function isAllowedSmtpPortValue(values: NumericAllowedValues) {
   );
 }
 
-function NotificationTestButton({
-  channel,
-  label,
-  testingChannel,
-  onTest,
-  disabled,
-}: {
-  channel: NotificationChannel;
-  label: string;
-  testingChannel: NotificationChannel | null;
-  onTest: (channel: NotificationChannel) => void;
-  disabled: boolean;
-}) {
-  const { t } = useI18n();
-  const isTesting = testingChannel === channel;
-
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      className="relative border-primary text-primary hover:bg-primary/10"
-      onClick={() => onTest(channel)}
-      disabled={disabled || testingChannel !== null}
-      aria-busy={isTesting ? true : undefined}
-    >
-      <LoadingButtonContent loading={isTesting} loadingLabel={t("settings.testing")}>
-        <Check aria-hidden="true" className="h-4 w-4" />
-        {label}
-      </LoadingButtonContent>
-    </Button>
-  );
-}
-
-
 function getNotificationChannelHelp(channel: NotificationChannel, t: Translate): { href: string; label: string } | null {
   switch (channel) {
     case 'telegram':
@@ -139,6 +107,8 @@ function getNotificationChannelHelp(channel: NotificationChannel, t: Translate):
 export function NotificationChannelConfigPanel({
   channel,
   settings,
+  savedLocalePreference,
+  emailCopyErrors,
   enabled,
   updateSetting,
   testingChannel,
@@ -150,6 +120,8 @@ export function NotificationChannelConfigPanel({
 }: {
   channel: NotificationChannel;
   settings: AppSettings;
+  savedLocalePreference: AppSettings['localePreference'];
+  emailCopyErrors: SettingsFormController['emailCopyErrors'];
   enabled: boolean;
   updateSetting: UpdateSetting;
   testingChannel: NotificationChannel | null;
@@ -164,7 +136,22 @@ export function NotificationChannelConfigPanel({
   const telegramCommandsFocusFallbackRef = useRef<HTMLButtonElement>(null);
   const help = getNotificationChannelHelp(channel, t);
   const channelLabel = label(CHANNEL_LABELS[channel]);
-  const testChannelLabel = t(NOTIFICATION_TEST_LABEL_KEYS[channel], { channel: channelLabel });
+  const isTesting = testingChannel === channel;
+  const testButton = (
+    <Button
+      type="button"
+      variant="outline"
+      className="relative border-primary text-primary hover:bg-primary/10"
+      onClick={() => onTest(channel)}
+      disabled={disabled || testingChannel !== null || (channel === "email" && Boolean(emailCopyErrors))}
+      aria-busy={isTesting || undefined}
+    >
+      <LoadingButtonContent loading={isTesting} loadingLabel={t("settings.testing")}>
+        <Check aria-hidden="true" className="h-4 w-4" />
+        {t(NOTIFICATION_TEST_LABEL_KEYS[channel], { channel: channelLabel })}
+      </LoadingButtonContent>
+    </Button>
+  );
   const commandData = telegramBotCommands?.readState.data;
   const commandStatus = commandData?.status;
   // 刷新失败由读取边界唯一标记“未更新”；Badge 继续显示缓存命令状态，避免 stale 提示覆盖领域事实。
@@ -278,13 +265,7 @@ export function NotificationChannelConfigPanel({
             />
           </div>
           <div className="mt-4 flex flex-col items-start gap-2 sm:items-end">
-            <NotificationTestButton
-              channel="telegram"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
           {telegramBotCommands ? (
             <div className="mt-4 rounded-md border border-border bg-background/70 p-3">
@@ -366,13 +347,7 @@ export function NotificationChannelConfigPanel({
             <p className="text-xs text-muted-foreground">{t("settings.notifyxHelp")}</p>
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton
-              channel="notifyx"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -382,15 +357,7 @@ export function NotificationChannelConfigPanel({
           settings={settings}
           updateSetting={updateSetting}
           disabled={disabled}
-          testButton={(
-            <NotificationTestButton
-              channel="webhook"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
-          )}
+          testButton={testButton}
         />
       ) : null}
 
@@ -399,15 +366,7 @@ export function NotificationChannelConfigPanel({
           settings={settings}
           updateSetting={updateSetting}
           disabled={disabled}
-          testButton={(
-            <NotificationTestButton
-              channel="dingtalk"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
-          )}
+          testButton={testButton}
         />
       ) : null}
 
@@ -484,13 +443,7 @@ export function NotificationChannelConfigPanel({
             />
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton
-              channel="wechat"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -619,15 +572,13 @@ export function NotificationChannelConfigPanel({
               />
               <p className="text-xs text-muted-foreground">{t("settings.recipientEmailHelp")}</p>
             </div>
+            {settings.emailSubject !== undefined && (
+              <NotificationEmailCopyFields settings={settings} savedLocalePreference={savedLocalePreference}
+                errors={emailCopyErrors} disabled={disabled} updateSetting={updateSetting} />
+            )}
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton
-              channel="email"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -671,13 +622,7 @@ export function NotificationChannelConfigPanel({
             />
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton
-              channel="bark"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -700,13 +645,7 @@ export function NotificationChannelConfigPanel({
             <p className="text-xs text-muted-foreground">{t("settings.serverchanHelp")}</p>
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton
-              channel="serverchan"
-              label={testChannelLabel}
-              testingChannel={testingChannel}
-              onTest={onTest}
-              disabled={disabled}
-            />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -761,7 +700,7 @@ export function NotificationChannelConfigPanel({
             </FormFieldRow>
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton channel="discord" label={testChannelLabel} testingChannel={testingChannel} onTest={onTest} disabled={disabled} />
+            {testButton}
           </div>
         </>
       ) : null}
@@ -782,7 +721,7 @@ export function NotificationChannelConfigPanel({
             <p className="text-xs text-muted-foreground">{t("settings.pushplusHelp")}</p>
           </div>
           <div className="mt-4 flex justify-end">
-            <NotificationTestButton channel="pushplus" label={testChannelLabel} testingChannel={testingChannel} onTest={onTest} disabled={disabled} />
+            {testButton}
           </div>
         </>
       ) : null}

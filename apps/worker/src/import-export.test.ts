@@ -32,7 +32,7 @@ const authMocks = vi.hoisted(() => ({
 
 const dbMocks = vi.hoisted(() => ({
   listSubscriptions: vi.fn(),
-  getSettings: vi.fn(),
+  getStoredSettingsJson: vi.fn(),
   nowIso: vi.fn(),
   newId: vi.fn(),
 }));
@@ -46,7 +46,7 @@ vi.mock("./db", async (importOriginal) => {
   return {
     ...actual,
     listSubscriptions: dbMocks.listSubscriptions,
-    getSettings: dbMocks.getSettings,
+    getStoredSettingsJson: dbMocks.getStoredSettingsJson,
     nowIso: dbMocks.nowIso,
     newId: dbMocks.newId,
   };
@@ -173,12 +173,12 @@ describe("Cloudflare import", () => {
   beforeEach(() => {
     authMocks.requireAuth.mockReset();
     dbMocks.listSubscriptions.mockReset();
-    dbMocks.getSettings.mockReset();
+    dbMocks.getStoredSettingsJson.mockReset();
     dbMocks.nowIso.mockReset();
     dbMocks.newId.mockReset();
     authMocks.requireAuth.mockResolvedValue({ user: authUser, session: { id: "ses" } });
     dbMocks.listSubscriptions.mockResolvedValue([]);
-    dbMocks.getSettings.mockResolvedValue(createDefaultAppSettings());
+    dbMocks.getStoredSettingsJson.mockResolvedValue(JSON.stringify(createDefaultAppSettings()));
     dbMocks.nowIso.mockReturnValue("2026-06-05T00:00:00.000Z");
     dbMocks.newId.mockReturnValue("sub_new");
   });

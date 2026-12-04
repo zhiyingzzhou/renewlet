@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { toPublicAppSettings } from "@/lib/api/schemas/settings";
 import { DEFAULT_SETTINGS } from "@/types/subscription";
 import { notificationService } from "./notification-service";
 
@@ -24,6 +25,14 @@ describe("notificationService", () => {
     expect(mocks.apiFetch.mock.calls[0]?.[2]).toMatchObject({
       method: "POST",
       timeoutMs: 20_000,
+    });
+  });
+
+  it("keeps an unfinished email draft out of other channel tests", async () => {
+    const discordDraft = { ...DEFAULT_SETTINGS, discordBotUsername: "Draft sender" };
+    await notificationService.test("discord", { ...discordDraft, emailSubject: "🌏".repeat(121), emailIntro: "private intro" });
+    expect(mocks.apiFetch.mock.lastCall?.[2]).toMatchObject({
+      body: JSON.stringify({ channel: "discord", settings: { ...toPublicAppSettings(discordDraft, false), secretUpdates: {} } }),
     });
   });
 });

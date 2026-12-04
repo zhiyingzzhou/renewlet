@@ -78,6 +78,8 @@ type emailCatalog struct {
 	Generated             string `json:"generated"`
 	NoReminders           string `json:"noReminders"`
 	TestNotification      string `json:"testNotification"`
+	PreviewNotice         string `json:"previewNotice"`
+	ReminderItem          string `json:"reminderItem"`
 	ReminderItems         string `json:"reminderItems"`
 	Message               string `json:"message"`
 	EmptyDetails          string `json:"emptyDetails"`
@@ -100,6 +102,7 @@ type emailCatalog struct {
 	DaysBefore            string `json:"daysBefore"`
 	RepeatEvery           string `json:"repeatEvery"`
 	PreheaderItems        string `json:"preheaderItems"`
+	PreheaderOne          string `json:"preheaderOne"`
 	CTAViewSubscriptions  string `json:"ctaViewSubscriptions"`
 	CTAOpenSettings       string `json:"ctaOpenSettings"`
 }
@@ -109,6 +112,7 @@ type emailTemplateData struct {
 	Lang                  string
 	Title                 string
 	Preheader             string
+	IntroLines            []string
 	StatusLabel           string
 	Summary               emailTemplateSummaryPanel
 	MessagePanel          *emailTemplateMessagePanel
@@ -127,7 +131,6 @@ type emailLayoutMode string
 
 const (
 	emailLayoutReminderList   emailLayoutMode = "reminder-list"
-	emailLayoutTestStatus     emailLayoutMode = "test-status"
 	emailLayoutEmptyMessage   emailLayoutMode = "empty-message"
 	emailLayoutCompactMessage emailLayoutMode = "compact-message"
 )
@@ -191,6 +194,7 @@ func buildEmailTemplateData(settings appSettings, message notificationMessage, l
 	itemCount := len(message.Items)
 	hasReminderItems := itemCount > 0
 	layoutMode := emailLayoutModeForMessage(message, compact)
+	preheader := emailPreheader(message, copy)
 	if compact {
 		message.Items = nil
 		message.Content = emailCompactContent(message.Content, copy)
@@ -200,7 +204,16 @@ func buildEmailTemplateData(settings appSettings, message notificationMessage, l
 	if len(message.Items) > 0 {
 		groups = buildEmailTemplateGroups(message.Items, locale, copy)
 	}
-	statusLabel := emailStatusLabel(itemCount, message.HasPayload, copy)
+	statusLabel := copy.Generated
+	if message.EmailPreview {
+		statusLabel = copy.TestNotification
+	} else if !hasReminderItems {
+		statusLabel = copy.NoReminders
+	}
+	var introLines []string
+	if intro := strings.TrimSpace(settings.EmailIntro); intro != "" {
+		introLines = strings.Split(strings.ReplaceAll(strings.ReplaceAll(intro, "\r\n", "\n"), "\r", "\n"), "\n")
+	}
 
 	var messagePanel *emailTemplateMessagePanel
 	if layoutMode == emailLayoutEmptyMessage || layoutMode == emailLayoutCompactMessage {
@@ -209,15 +222,16 @@ func buildEmailTemplateData(settings appSettings, message notificationMessage, l
 			Lines: splitEmailContentLines(message.Content, copy),
 		}
 	}
-	showCTA, ctaURL, ctaLabel := emailCTAFromAppURL(os.Getenv("APP_URL"), hasReminderItems, copy)
+	showCTA, ctaURL, ctaLabel := emailCTAFromAppURL(os.Getenv("APP_URL"), hasReminderItems && !message.EmailPreview, copy)
 
 	return emailTemplateData{
 		LayoutMode:            string(layoutMode),
 		Lang:                  emailHTMLLang(locale),
 		Title:                 message.Title,
-		Preheader:             emailPreheader(message, copy),
+		Preheader:             preheader,
+		IntroLines:            introLines,
 		StatusLabel:           statusLabel,
-		Summary:               emailSummaryPanel(itemCount, groups, statusLabel, message, copy),
+		Summary:               emailSummaryPanel(itemCount, groups, statusLabel, preheader, copy),
 		MessagePanel:          messagePanel,
 		Groups:                groups,
 		ShowCTA:               showCTA,
@@ -237,9 +251,6 @@ func emailLayoutModeForMessage(message notificationMessage, compact bool) emailL
 	}
 	if len(message.Items) > 0 {
 		return emailLayoutReminderList
-	}
-	if message.HasPayload {
-		return emailLayoutTestStatus
 	}
 	return emailLayoutEmptyMessage
 }
@@ -269,6 +280,8 @@ func loadEmailCatalog(locale appLocale) emailCatalog {
 		Generated:             serverText(locale, "email.generated"),
 		NoReminders:           serverText(locale, "email.noReminders"),
 		TestNotification:      serverText(locale, "email.testNotification"),
+		PreviewNotice:         serverText(locale, "email.previewNotice"),
+		ReminderItem:          serverText(locale, "email.reminderItem"),
 		ReminderItems:         serverText(locale, "email.reminderItems"),
 		Message:               serverText(locale, "email.message"),
 		EmptyDetails:          serverText(locale, "email.emptyDetails"),
@@ -291,6 +304,7 @@ func loadEmailCatalog(locale appLocale) emailCatalog {
 		DaysBefore:            serverText(locale, "email.daysBefore"),
 		RepeatEvery:           serverText(locale, "email.repeatEvery"),
 		PreheaderItems:        serverText(locale, "email.preheaderItems"),
+		PreheaderOne:          serverText(locale, "email.preheaderOne"),
 		CTAViewSubscriptions:  serverText(locale, "email.ctaViewSubscriptions"),
 		CTAOpenSettings:       serverText(locale, "email.ctaOpenSettings"),
 	}
@@ -342,26 +356,11 @@ func buildEmailTemplateGroups(items []notificationContentItem, locale appLocale,
 	return groups
 }
 
-func emailStatusLabel(itemCount int, hasPayload bool, copy emailCatalog) string {
-	if itemCount == 0 && !hasPayload {
-		return copy.NoReminders
-	}
-	if itemCount == 0 {
-		return copy.TestNotification
-	}
-	return copy.Generated
-}
-
-func emailSummaryPanel(itemCount int, groups []emailTemplateGroup, statusLabel string, message notificationMessage, copy emailCatalog) emailTemplateSummaryPanel {
-	hasReminderItems := itemCount > 0
-	detail := firstNonEmptyLine(message.Content)
-	if hasReminderItems {
-		detail = formatCatalogCopy(copy.PreheaderItems, map[string]interface{}{"count": itemCount})
-	} else if detail == "" {
-		detail = message.Title
-	}
+func emailSummaryPanel(itemCount int, groups []emailTemplateGroup, statusLabel, detail string, copy emailCatalog) emailTemplateSummaryPanel {
 	label := statusLabel
-	if hasReminderItems {
+	if itemCount == 1 {
+		label = copy.ReminderItem
+	} else if itemCount > 1 {
 		label = copy.ReminderItems
 	}
 	return emailTemplateSummaryPanel{
@@ -506,6 +505,12 @@ func emailHTMLLang(locale appLocale) string {
 }
 
 func emailPreheader(message notificationMessage, copy emailCatalog) string {
+	if message.EmailPreview {
+		return copy.PreviewNotice
+	}
+	if len(message.Items) == 1 {
+		return copy.PreheaderOne
+	}
 	if len(message.Items) > 0 {
 		return formatCatalogCopy(copy.PreheaderItems, map[string]interface{}{"count": len(message.Items)})
 	}

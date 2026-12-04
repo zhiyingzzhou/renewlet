@@ -7,6 +7,7 @@ import { CronBudget, CronBudgetExceeded } from "./cron-budget";
 import { createCronFixture, scheduledAt, settings } from "./cron-test-support";
 import { runCronForUser } from "./notification-cron";
 import { notificationSenders } from "./notification-channel-send";
+import { sendSmtpEmail } from "./smtp";
 import { createCronJobResult, createNotificationJob, finalizeNotificationJob, getNotificationJob, markNotificationJobSending } from "./notification-jobs";
 import { checkpointNotificationDelivery, notificationDeliveryPending, readNotificationDelivery } from "./notification-delivery-storage";
 import { readNotificationHistoryRows, notificationMessageParts } from "./notification-message-storage";
@@ -46,6 +47,29 @@ function stubChannels() {
 }
 
 describe("durable notification delivery rounds", () => {
+  it.each([false, true])("freezes email language and text across minutes, old snapshot=%s", async (oldSnapshot) => {
+    const f = fixture(["telegram", "email"]);
+    const first = { ...f.current, emailSubject: "First subject", emailIntro: "First intro", recipientEmail: "first@example.test" };
+    vi.spyOn(notificationSenders, "telegram").mockResolvedValue(undefined);
+    vi.mocked(sendSmtpEmail).mockClear();
+    expect(await f.run(first)).toBe("keep_due");
+    const row = await f.job();
+    if (oldSnapshot) f.db.prepare("UPDATE notification_jobs SET result_json = json_remove(result_json, '$.deliveryEmailCopy') WHERE id = ?").run(row.id);
+    const [history] = await readNotificationHistoryRows(f.env, f.userId, "all", 1);
+    expect(history?.result_json).not.toContain("First subject");
+    expect(history?.result_json).not.toContain("deliveryEmailCopy");
+    vi.setSystemTime(new Date(Date.now() + 60_000));
+    expect(await f.run({ ...first, localePreference: "ru-RU", emailSubject: "Edited subject", emailIntro: "Edited intro",
+      recipientEmail: "current@example.test" })).toBe("settled");
+    const [, email] = vi.mocked(sendSmtpEmail).mock.calls[0]!;
+    expect(email.to).toEqual(["current@example.test"]);
+    expect(email.subject).toBe(oldSnapshot ? message.title : "First subject");
+    expect(email.html).toContain('<html lang="en-US">');
+    expect(email.text.startsWith("First intro\n\n")).toBe(!oldSnapshot);
+    expect(email.text).not.toContain("Edited intro");
+    expect((await f.job()).result_json).not.toContain("deliveryEmailCopy");
+    expect(f.build).toHaveBeenCalledOnce();
+  });
   it("delivers all ten channels once across fresh invocations with one frozen snapshot and attempt", async () => {
     const senders = stubChannels();
     const f = fixture();

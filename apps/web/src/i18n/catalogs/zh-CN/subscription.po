@@ -1371,7 +1371,7 @@ msgstr "导出备份 ZIP"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:280
 msgid "subscriptions.exportJsonWithSecrets"
-msgstr "导出备份 ZIP（含通知密钥）"
+msgstr "导出备份 ZIP（含敏感配置）"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:282

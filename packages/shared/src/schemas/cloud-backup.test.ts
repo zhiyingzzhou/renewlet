@@ -584,4 +584,18 @@ describe("renewlet export schema", () => {
     });
     expect(fromRenewletExportSettingsV1({ defaultCurrency: "CNY" })).toEqual({ defaultCurrency: "CNY" });
   });
+
+  it("preserves the destination SMTP profile when a backup contains only the browser password placeholder", () => {
+    const content = { emailSubject: "", emailIntro: "Restored intro", recipientEmail: "new@example.test" };
+    const smtp = { smtpHost: "source.example.test", smtpPort: "465", smtpSecure: true,
+      smtpUser: "source", smtpPassword: "", smtpFrom: "mail@example.test", smtpReplyTo: "reply@example.test" };
+    const oldBackup = { ...content, ...smtp };
+    expect(toRenewletExportSettingsV1(oldBackup)).toEqual(content);
+    expect(fromRenewletExportSettingsV1(oldBackup)).toEqual(content);
+    expect(importPayloadSchema.parse({ source: "renewlet", subscriptions: [], settings: oldBackup }).settings).toEqual(content);
+    for (const profile of [{ ...smtp, smtpPassword: "fixture-password" }, { ...smtp, smtpUser: "" }]) {
+      const settings = { ...content, ...profile };
+      expect(fromRenewletExportSettingsV1(toRenewletExportSettingsV1(settings))).toEqual(settings);
+    }
+  });
 });

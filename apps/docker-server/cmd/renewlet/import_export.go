@@ -485,6 +485,19 @@ func applyImportedSettings(app core.App, user *core.Record, raw json.RawMessage)
 	if err != nil {
 		return false, err
 	}
+	var smtp struct {
+		User     string `json:"smtpUser"`
+		Password string `json:"smtpPassword"`
+	}
+	if err := json.Unmarshal(raw, &smtp); err != nil {
+		return false, err
+	}
+	if strings.TrimSpace(smtp.User) != "" && strings.TrimSpace(smtp.Password) == "" {
+		// 旧版浏览器备份可能只有用户名和空密码占位。整组保留目标 SMTP，防止恢复清空密码或把目标凭据用于导入的主机。
+		next.SMTPHost, next.SMTPPort, next.SMTPSecure = current.SMTPHost, current.SMTPPort, current.SMTPSecure
+		next.SMTPUser, next.SMTPPassword = current.SMTPUser, current.SMTPPassword
+		next.SMTPFrom, next.SMTPReplyTo = current.SMTPFrom, current.SMTPReplyTo
+	}
 	scheduleChanged := importSettingsAffectSchedule(current, next)
 	if record == nil {
 		collection, err := app.FindCollectionByNameOrId("settings")

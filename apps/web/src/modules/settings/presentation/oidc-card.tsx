@@ -1,13 +1,20 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { useI18n } from "@/i18n/I18nProvider";
 import { toast } from "@/components/ui/sonner";
 import { takeOidcReturn } from "@/lib/redirect";
+import { createLazyDialogResource, useLazyDialogSession } from "@/hooks/use-lazy-dialog-session";
+import { ManagerReadError } from "./manager-data-boundary";
+import { OidcFormLayout } from "./oidc-form-layout";
 
-const OidcForm = lazy(() => import("./oidc-form"));
+const formResource = createLazyDialogResource(() => import("./oidc-form").then((module) => module.default));
+
+function preloadForm() {
+  void formResource.load().catch(() => undefined);
+}
 
 export function OidcCard({
   site = false,
@@ -19,8 +26,11 @@ export function OidcCard({
   disabled?: boolean;
 }) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [review, setReview] = useState(false);
+  const [dialog, setDialog] = useState({ open: false, review: false, id: 0 });
+  const [busy, setBusy] = useState(false);
+  const [resource, setResource] = useState(formResource);
+  const { value: Form, error } = useLazyDialogSession(dialog.open, resource);
+  const title = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const section = site ? "#settings-access-security" : "#settings-account";
@@ -28,8 +38,7 @@ export function OidcCard({
     const result = takeOidcReturn();
     if (!result) return;
     if (result === (site ? "test" : "link")) {
-      setReview(true);
-      setOpen(true);
+      setDialog((previous) => ({ open: true, review: true, id: previous.id + 1 }));
     } else if (result !== "cancelled") {
       toast.error(t("auth.oidcFailed"));
     }
@@ -37,69 +46,85 @@ export function OidcCard({
     trigger.current?.focus();
   }, [site, t]);
   const description = site ? t("settings.oidcSiteHelp") : t("settings.oidcAccountHelp");
+  const actionLabel = site ? t("settings.oidcConfigure") : t("settings.oidcManage");
   return (
-    <div className="grid gap-3 rounded-md border border-border bg-secondary/20 p-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="grid min-w-0 gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" />
-            <h3 className="text-sm font-semibold">{t("settings.oidcTitle")}</h3>
-            {site && (
-              <Badge variant={enabled ? "default" : "secondary"}>
-                {enabled === undefined
-                  ? t("settings.statusUnknown")
-                  : enabled
-                    ? t("common.enabled")
-                    : t("common.disabled")}
-              </Badge>
-            )}
+    <Dialog
+      open={dialog.open}
+      onOpenChange={(next) => {
+        if (busy) return;
+        // 开启时原子切换草稿身份；退场中重开也要清空密码和密钥，且只挂载一次新查询。
+        setDialog((previous) => next
+          ? { open: true, review: false, id: previous.id + 1 }
+          : { ...previous, open: false });
+      }}
+    >
+      <div className="grid gap-3 rounded-md border border-border bg-secondary/20 p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="grid min-w-0 gap-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" />
+              <h3 className="text-sm font-semibold">{t("settings.oidcTitle")}</h3>
+              {site && (
+                <Badge variant={enabled ? "default" : "secondary"}>
+                  {enabled === undefined
+                    ? t("settings.statusUnknown")
+                    : enabled
+                      ? t("common.enabled")
+                      : t("common.disabled")}
+                </Badge>
+              )}
+            </div>
+            <p className="text-xs leading-5 text-muted-foreground">{description}</p>
           </div>
-          <p className="text-xs leading-5 text-muted-foreground">{description}</p>
+          <DialogTrigger asChild>
+            <Button
+              ref={trigger}
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={disabled}
+              onFocus={preloadForm}
+              onPointerEnter={preloadForm}
+            >
+              {actionLabel}
+            </Button>
+          </DialogTrigger>
         </div>
-        <Button
-          ref={trigger}
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={disabled}
-          onClick={() => setOpen(true)}
-        >
-          {site ? t("settings.oidcConfigure") : t("settings.oidcManage")}
-        </Button>
       </div>
-      <Dialog
-        open={open}
-        onOpenChange={(value) => {
-          setOpen(value);
-          if (!value) setReview(false);
+      <DialogContent
+        closeLabel={t("common.close")}
+        closeDisabled={busy}
+        dismissMode="explicit"
+        className="h5-dialog-auto-frame grid grid-rows-[auto_minmax(0,1fr)] gap-0 border-border bg-card p-0 sm:max-w-md"
+        // 标题跨模块、接口和重试一直存在；焦点停在这里，慢网转就绪时不会选中回调地址或唤起软键盘。
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          title.current?.focus();
         }}
       >
-        {open && (
-          <DialogContent
-            closeLabel={t("common.close")}
-            className="max-h-[calc(var(--app-viewport-height)-2rem)] overflow-y-auto sm:max-w-md"
-            onCloseAutoFocus={(e) => {
-              e.preventDefault();
-              trigger.current?.focus();
-            }}
-          >
-            <DialogHeader>
-              <DialogTitle>{site ? t("settings.oidcConfigure") : t("settings.oidcManage")}</DialogTitle>
-              <DialogDescription>{description}</DialogDescription>
-            </DialogHeader>
-            <Suspense fallback={<p role="status">{t("common.loading")}</p>}>
-              <OidcForm
-                site={site}
-                review={review}
-                done={() => {
-                  setReview(false);
-                  setOpen(false);
-                }}
-              />
-            </Suspense>
-          </DialogContent>
-        )}
-      </Dialog>
-    </div>
+        <DialogHeader data-settings-manager-header="" className="shrink-0 border-b border-border px-4 py-5 pr-14 text-left sm:px-6 sm:pr-14">
+          <DialogTitle ref={title} tabIndex={-1} className="wrap-anywhere">{actionLabel}</DialogTitle>
+          <DialogDescription className="sr-only">{description}</DialogDescription>
+        </DialogHeader>
+        {Form ? (
+          <Form
+            key={dialog.id}
+            site={site}
+            review={dialog.review}
+            enabled={enabled}
+            disabled={disabled}
+            setBusy={setBusy}
+            done={() => setDialog((previous) => ({ ...previous, open: false }))}
+          />
+        ) : error ? (
+          <div className="h5-mobile-sheet-scroll p-4 sm:px-6">
+            <ManagerReadError state={{
+              isRefreshing: false,
+              retry: () => setResource({ ...formResource }),
+            }} />
+          </div>
+        ) : <OidcFormLayout site={site} review={dialog.review} enabled={enabled} />}
+      </DialogContent>
+    </Dialog>
   );
 }

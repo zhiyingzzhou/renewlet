@@ -61,6 +61,7 @@ export function renderEmailTemplate(data: EmailTemplateData): string {
           <tr>
             <td class="email-main-card" style="background:${data.theme.surface}; border:1px solid ${data.theme.border}; border-radius:20px; overflow:hidden;${cardBottomPadding}">
               ${renderSummaryPanel(data)}
+              ${data.introLines.length ? `<p class="email-px" style="margin:0; padding:16px 36px 0; color:${data.theme.text}; font-size:14px; line-height:22px; overflow-wrap:anywhere; word-break:break-word;">${data.introLines.map(escapeHtml).join("<br>")}</p>` : ""}
               ${titleBlock}
               ${bodyContent}
               ${cta}
@@ -77,7 +78,7 @@ export function renderEmailTemplate(data: EmailTemplateData): string {
 }
 
 function renderTitleBlock(data: EmailTemplateData): string {
-  if (data.layoutMode === "test-status" || data.layoutMode === "reminder-list") return "";
+  if (data.layoutMode === "reminder-list") return "";
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
                 <tr>
                   <td class="email-px" style="padding:24px 36px 0 36px;">
@@ -89,8 +90,7 @@ function renderTitleBlock(data: EmailTemplateData): string {
 
 function renderBodyContent(data: EmailTemplateData): string {
   if (data.layoutMode === "reminder-list") return renderGroups(data);
-  if (data.layoutMode === "empty-message" || data.layoutMode === "compact-message") return renderMessagePanel(data);
-  return "";
+  return renderMessagePanel(data);
 }
 
 function renderSummaryPanel(data: EmailTemplateData): string {

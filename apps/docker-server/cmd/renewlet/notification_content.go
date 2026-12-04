@@ -168,6 +168,18 @@ func buildTestNotification(now time.Time, settings appSettings, locale appLocale
 	}
 }
 
+func buildEmailPreview(now time.Time, settings appSettings) notificationMessage {
+	locale := accountContentLocale(settings)
+	days := settings.NotificationReminderDays
+	sample := notificationContentItem{
+		Type: "renewal", Name: serverText(locale, "email.sampleSubscription"), Price: "12", Currency: settings.DefaultCurrency,
+		Status: "active", TargetDate: addDateOnly(todayDateOnly(now, settings.Timezone), days), ReminderDays: days, DaysUntil: days,
+	}
+	message := buildNotificationContent(now, settings, []notificationContentItem{sample}, locale)
+	message.EmailPreview = true
+	return message
+}
+
 // buildDueNotification 根据当前时间和用户时区构造到期提醒。
 func buildDueNotification(now time.Time, settings appSettings, subscriptions []notificationSubscription, includeExpired bool, locale appLocale) notificationMessage {
 	localDate := todayDateOnly(now, settings.Timezone)
@@ -439,6 +451,10 @@ func repeatReminderOccurrenceMatches(scheduledInstant time.Time, settings appSet
 
 // buildNotificationContent 将提醒项分组为可读消息。
 func buildNotificationContent(now time.Time, settings appSettings, items []notificationContentItem, locale appLocale) notificationMessage {
+	return notificationMessageFromItems(items, formatNotificationTime(now, settings.Timezone), locale)
+}
+
+func notificationMessageFromItems(items []notificationContentItem, timestamp string, locale appLocale) notificationMessage {
 	renewals := []string{}
 	expiries := []string{}
 	trials := []string{}
@@ -484,7 +500,7 @@ func buildNotificationContent(now time.Time, settings appSettings, items []notif
 	return notificationMessage{
 		Title:      serverText(locale, "notification.content.title"),
 		Content:    content,
-		Timestamp:  formatNotificationTime(now, settings.Timezone),
+		Timestamp:  timestamp,
 		Items:      items,
 		HasPayload: hasPayload,
 	}
