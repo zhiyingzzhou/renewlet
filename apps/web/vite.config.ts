@@ -67,13 +67,8 @@ function contentSecurityPolicy(customHeadHTML: CustomHeadHTML | undefined): stri
 const coreChunkGroups = [
   {
     name: "react-core",
-    test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+    test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
     priority: 30,
-  },
-  {
-    name: "router-core",
-    test: /node_modules[\\/]react-router[\\/]/,
-    priority: 20,
   },
   {
     name: "query-core",
