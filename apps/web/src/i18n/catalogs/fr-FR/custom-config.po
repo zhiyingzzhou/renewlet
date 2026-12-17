@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:11
+msgid "customConfig.enabledCount"
+msgstr "{enabled}/{total} activés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:7
+msgid "customConfig.labelZhPlaceholder"
+msgstr "Nom chinois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:14
+msgid "customConfig.dragSortOnly"
+msgstr "Tri par glisser-déposer uniquement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:22
+msgid "customConfig.saveNamed"
+msgstr "Enregistrer « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:16
+msgid "customConfig.totalItems"
+msgstr "{count, plural, =0 {0 éléments au total} one {# élément au total} other {# éléments au total}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:21
+msgid "customConfig.deleteNamed"
+msgstr "Supprimer « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:24
+msgid "customConfig.confirmDeleteTitle"
+msgstr "Supprimer « {label} » ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:23
+msgid "customConfig.cancelEditNamed"
+msgstr "Annuler la modification de « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:19
+msgid "customConfig.toggleNamed"
+msgstr "Activer ou désactiver « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:5
+msgid "customConfig.iconLabel"
+msgstr "Icône :"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:25
+msgid "customConfig.confirmDeleteDescription"
+msgstr "Les abonnements existants sont conservés. Cette option ne pourra plus être choisie, ce qui peut affecter l'affichage ou les filtres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:18
+msgid "customConfig.dragNamed"
+msgstr "Réordonner « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:15
+msgid "customConfig.dragSort"
+msgstr "Glisser pour trier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:13
+msgid "customConfig.dragSortEnabled"
+msgstr "Glisser pour trier · {enabled}/{total} activés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:10
+msgid "customConfig.empty"
+msgstr "Aucun élément de configuration"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:17
+msgid "customConfig.addOption"
+msgstr "Ajouter une option"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:12
+msgid "customConfig.srDescription"
+msgstr "Gérez les options, l'ordre et l'état d'activation de {title}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:20
+msgid "customConfig.editNamed"
+msgstr "Modifier « {label} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:9
+msgid "customConfig.customColorPlaceholder"
+msgstr "Couleur personnalisée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:8
+msgid "customConfig.labelEnPlaceholder"
+msgstr "Nom anglais"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/custom-config.ts:6
+msgid "customConfig.valuePlaceholder"
+msgstr "Valeur"

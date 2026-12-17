@@ -64,6 +64,11 @@ msgid "locale.ruRU"
 msgstr "Русский"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:142
+msgid "locale.frFR"
+msgstr "Français"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/common.ts:24
 msgid "common.uploading"
 msgstr "上传中…"

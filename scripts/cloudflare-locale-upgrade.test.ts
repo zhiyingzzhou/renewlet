@@ -13,7 +13,7 @@ import {
 } from "./cloudflare-deploy";
 
 const migrationsDir = new URL("../apps/worker/migrations/", import.meta.url);
-const localeGuardMigration = "0044_exclusive_settings_locale_guard.sql";
+const localeGuardMigration = "0049_exclusive_settings_locale_fr_fr.sql";
 const russianMigration = "0043_settings_locale_preference_ru_ru.sql";
 const migrationSQL = (name: string) => readFileSync(new URL(name, migrationsDir), "utf8");
 const migrationNames = readdirSync(migrationsDir).filter((name) => name.endsWith(".sql")).sort();
@@ -108,13 +108,13 @@ test("fresh migrations satisfy current locale and full trigger invariants", (con
     verifyDatabase(database, names);
   }
   assert.throws(() => database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'ru'")
-    .run('{"localePreference":"fr-FR"}'), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+    .run('{"localePreference":"de-DE"}'), /SETTINGS_LOCALE_CONTRACT_INVALID/);
 
   database.exec("DROP TRIGGER renewlet_settings_locale_contract_update");
   assert.throws(() => verifyDatabase(database, names), /is missing/);
   const guardedSQL = exclusiveMigrationTriggerDefinitions(names).get("renewlet_settings_locale_contract_update");
   assert.ok(guardedSQL);
-  database.exec(guardedSQL.replace("'en-US', 'ru-RU'", "'en-US', 'ru-RU', 'fr-FR'"));
+  database.exec(guardedSQL.replace("'ru-RU', 'fr-FR'", "'ru-RU', 'fr-FR', 'de-DE'"));
   assert.throws(() => verifyDatabase(database, names), /definition drifted/);
 });
 
@@ -183,7 +183,7 @@ test("locale invariant rejects malformed or unsupported settings without losing 
   database.exec("CREATE TABLE settings (settings_json TEXT NOT NULL)");
   const insert = database.prepare("INSERT INTO settings VALUES (?)");
   for (const settings of [
-    "not-json", "[]", "null", "{}", '{"localePreference":"fr-FR"}',
+    "not-json", "[]", "null", "{}", '{"localePreference":"de-DE"}',
     '{"localePreference":"ru-RU","locale":"ru-RU"}',
     '{"localePreference":"ru-RU","localePreference":"en-US"}',
   ]) {

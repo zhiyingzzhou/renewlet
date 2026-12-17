@@ -20,7 +20,8 @@ const (
 // 白名单是持久化契约，新增语言必须追加新的 guard 迁移，不能原地改写已安装 trigger 的期望定义。
 const (
 	settingsLocalePreferenceGuardV1AllowList = `'auto', 'zh-CN', 'en-US'`
-	settingsLocalePreferenceGuardAllowList   = `'auto', 'zh-CN', 'en-US', 'ru-RU'`
+	settingsLocalePreferenceGuardV2AllowList = `'auto', 'zh-CN', 'en-US', 'ru-RU'`
+	settingsLocalePreferenceGuardAllowList   = `'auto', 'zh-CN', 'en-US', 'ru-RU', 'fr-FR'`
 )
 
 func settingsLocalePreferenceGuardCondition(allowList string) string {
@@ -49,6 +50,7 @@ func settingsLocalePreferenceGuardStatements(allowList string) map[string]string
 
 var (
 	settingsLocalePreferenceGuardV1SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV1AllowList)
+	settingsLocalePreferenceGuardV2SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV2AllowList)
 	settingsLocalePreferenceGuardSQL   = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardAllowList)
 )
 
@@ -223,19 +225,27 @@ func verifySettingsLocalePreferenceInvariant(app core.App) error {
 	})
 }
 
-func installSettingsLocalePreferenceGuard(app core.App) error {
+func installSettingsLocalePreferenceGuardFrom(app core.App, statements map[string]string) error {
 	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
-		if _, err := app.DB().NewQuery(settingsLocalePreferenceGuardSQL[name]).Execute(); err != nil {
+		if _, err := app.DB().NewQuery(statements[name]).Execute(); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// 这里只复核历史 v1 账本：旧库尚为 v1，重启的新库已为 v2；随后 guard_v2 必须收敛并严格复核当前定义。
-// 不能在此只认 v2 而阻断旧库升级，也不能把两代定义的过渡复核用于最终运行时校验。
+func installSettingsLocalePreferenceGuard(app core.App) error {
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardSQL)
+}
+
+// 这里只复核历史账本：旧库可能仍是 v1 或 v2，当前库已是 v3。随后最新 guard 必须收敛并严格复核当前定义。
+// 不能在此只认最新定义而阻断旧库升级，也不能把过渡复核用于最终运行时校验。
 func verifySettingsLocalePreferenceGuardV1(app core.App) error {
-	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV1SQL, settingsLocalePreferenceGuardSQL)
+	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV1SQL, settingsLocalePreferenceGuardV2SQL, settingsLocalePreferenceGuardSQL)
+}
+
+func verifySettingsLocalePreferenceGuardV2(app core.App) error {
+	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV2SQL, settingsLocalePreferenceGuardSQL)
 }
 
 func verifySettingsLocalePreferenceGuard(app core.App) error {
@@ -267,12 +277,27 @@ func verifySettingsLocalePreferenceGuardDefinitions(app core.App, accepted ...ma
 	return nil
 }
 
-// guard_v2 只替换白名单，不改写 settings；DROP、CREATE 与完成标记由调用方放在同一事务，失败必须恢复旧 guard。
-func replaceSettingsLocalePreferenceGuard(app core.App) error {
+func dropSettingsLocalePreferenceGuards(app core.App) error {
 	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
 		if _, err := app.DB().NewQuery(`DROP TRIGGER IF EXISTS ` + name).Execute(); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// guard_v2 只把白名单扩到 ru-RU，不改写 settings；已发布的 v2 定义必须保持不变。
+func replaceSettingsLocalePreferenceGuard(app core.App) error {
+	if err := dropSettingsLocalePreferenceGuards(app); err != nil {
+		return err
+	}
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardV2SQL)
+}
+
+// guard_v3 只把白名单扩到 fr-FR，不改写 settings；DROP、CREATE 与完成标记由调用方放在同一事务。
+func replaceSettingsLocalePreferenceGuardV3(app core.App) error {
+	if err := dropSettingsLocalePreferenceGuards(app); err != nil {
+		return err
 	}
 	return installSettingsLocalePreferenceGuard(app)
 }

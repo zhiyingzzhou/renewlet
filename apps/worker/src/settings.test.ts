@@ -403,7 +403,7 @@ describe("Cloudflare settings initialization", () => {
   it("does not create settings for invalid or legacy locale fields", async () => {
     const { env, state } = createEnv();
 
-    await expect(updateSettings(settingsRequest("PUT", "zh-CN", { localePreference: "fr-FR" }), env))
+    await expect(updateSettings(settingsRequest("PUT", "zh-CN", { localePreference: "de-DE" }), env))
       .rejects.toMatchObject({ status: 400, code: "INVALID_PAYLOAD" });
     await expect(updateSettings(settingsRequest("PUT", "zh-CN", { locale: "zh-CN" }), env))
       .rejects.toMatchObject({ status: 400, code: "INVALID_PAYLOAD" });

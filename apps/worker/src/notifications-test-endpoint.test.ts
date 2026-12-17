@@ -103,7 +103,7 @@ describe("Cloudflare notification test endpoint upstream details", () => {
   });
 
   it.each([
-    ["auto", "en-US"], ["zh-CN", "zh-CN"], ["ru-RU", "ru-RU"], ["en-US", "en-US"],
+    ["auto", "en-US"], ["zh-CN", "zh-CN"], ["ru-RU", "ru-RU"], ["fr-FR", "fr-FR"], ["en-US", "en-US"],
   ] as const)("renders the %s email draft for both recipients without reading subscriptions", async (localePreference, locale) => {
     await notificationTest(notificationTestRequest("email", {
       localePreference, emailSubject: "{team}", emailIntro: "草稿\n引言", notifyMultipleAddresses: true,

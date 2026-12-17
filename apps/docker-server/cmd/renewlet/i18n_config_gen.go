@@ -8,12 +8,14 @@ const (
 	localeZhCN           appLocale           = "zh-CN"
 	localeEnUS           appLocale           = "en-US"
 	localeRuRU           appLocale           = "ru-RU"
+	localeFrFR           appLocale           = "fr-FR"
 	sourceAppLocale      appLocale           = localeZhCN
 	defaultAppLocale     appLocale           = localeEnUS
 	autoLocalePreference appLocalePreference = "auto"
 	preferenceZhCN       appLocalePreference = "zh-CN"
 	preferenceEnUS       appLocalePreference = "en-US"
 	preferenceRuRU       appLocalePreference = "ru-RU"
+	preferenceFrFR       appLocalePreference = "fr-FR"
 )
 
-var supportedAppLocales = []appLocale{localeZhCN, localeEnUS, localeRuRU}
+var supportedAppLocales = []appLocale{localeZhCN, localeEnUS, localeRuRU, localeFrFR}

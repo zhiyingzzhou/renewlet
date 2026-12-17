@@ -83,10 +83,11 @@ export function isSameMonthDateOnly(date: DateOnly | string, month: DateOnly | s
 
 export type DateOnlyDisplayStyle = "short" | "monthDay" | "full";
 
-// 数字日期习惯按语言区分：英文只有完整日期补零，俄文 dd.MM.yyyy 全部补零，中文不补零。
+// 数字日期习惯按语言区分：英文只有完整日期补零，俄文 dd.MM.yyyy 与法文 dd/MM/yyyy 全部补零，中文不补零。
 const ZERO_PADDED_DATE_STYLES: Partial<Record<Locale, readonly DateOnlyDisplayStyle[]>> = {
   "en-US": ["full"],
   "ru-RU": ["short", "monthDay", "full"],
+  "fr-FR": ["short", "monthDay", "full"],
 };
 
 /** 生成日期 catalog 消息参数；只影响展示，DateOnly 值本身不变。 */

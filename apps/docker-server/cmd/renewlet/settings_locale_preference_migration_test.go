@@ -40,7 +40,8 @@ func TestSettingsLocalePreferenceMigrationReplacesLegacyField(t *testing.T) {
 	}{
 		{name: "legacy Chinese", settings: map[string]interface{}{"locale": "zh-CN", "monthlyBudget": "2333"}, want: "zh-CN"},
 		{name: "legacy English", settings: map[string]interface{}{"locale": "en-US"}, want: "en-US"},
-		{name: "invalid legacy", settings: map[string]interface{}{"locale": "fr-FR"}, want: "auto"},
+		{name: "invalid legacy", settings: map[string]interface{}{"locale": "de-DE"}, want: "auto"},
+		{name: "legacy French", settings: map[string]interface{}{"locale": "fr-FR"}, want: "fr-FR"},
 		{name: "missing legacy", settings: map[string]interface{}{"monthlyBudget": "2333"}, want: "auto"},
 		{name: "existing new preference wins", settings: map[string]interface{}{"locale": "en-US", "localePreference": "zh-CN"}, want: "zh-CN"},
 	}
@@ -168,7 +169,7 @@ func TestSettingsLocalePreferenceGuardRejectsLegacyWritersAndDrift(t *testing.T)
 	invalidValues := []string{
 		`{"locale":"zh-CN"}`,
 		`{"monthlyBudget":"42"}`,
-		`{"localePreference":"fr-FR"}`,
+		`{"localePreference":"de-DE"}`,
 		`{"localePreference":"auto","monthlyBudget":"1","monthlyBudget":"2"}`,
 		`not-json`,
 	}

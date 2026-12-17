@@ -209,6 +209,7 @@ export function SettingsScreen() {
                         <SelectItem value="zh-CN">{t("locale.zhCN")}</SelectItem>
                         <SelectItem value="en-US">{t("locale.enUS")}</SelectItem>
                         <SelectItem value="ru-RU">{t("locale.ruRU")}</SelectItem>
+                        <SelectItem value="fr-FR">{t("locale.frFR")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">{t("settings.languageHelp")}</p>

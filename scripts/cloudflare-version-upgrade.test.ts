@@ -417,7 +417,7 @@ function assertCurrentLocaleContract(db: DatabaseSync): void {
       update.run(locale, userId);
       assert.equal(db.prepare(settingsLocaleInvariantQuery).get()?.["count"], 0);
     }
-    assert.throws(() => update.run("fr-FR", userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+    assert.throws(() => update.run("de-DE", userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
     assert.throws(() => db.prepare("UPDATE settings SET settings_json = ? WHERE user_id = ?")
       .run('{"locale":"ru-RU"}', userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
   } finally {

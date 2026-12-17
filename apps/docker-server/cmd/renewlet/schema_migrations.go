@@ -18,6 +18,8 @@ const (
 
 	settingsLocalePreferenceGuardV2MigrationName            = "settings_locale_preference_guard_v2"
 	settingsLocalePreferenceGuardV2RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v2.zip"
+	settingsLocalePreferenceGuardV3MigrationName            = "settings_locale_preference_guard_v3"
+	settingsLocalePreferenceGuardV3RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v3.zip"
 	subscriptionCancelledNotificationSemanticsMigrationName = "subscription_cancelled_notification_semantics_v1"
 )
 
@@ -53,6 +55,16 @@ func runSchemaDataMigrations(app core.App) error {
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
 				InstallGuard: replaceSettingsLocalePreferenceGuard,
+				VerifyGuard:  verifySettingsLocalePreferenceGuardV2,
+			},
+		},
+		{
+			Name: settingsLocalePreferenceGuardV3MigrationName,
+			Run:  func(core.App) error { return nil },
+			Exclusive: &exclusiveSchemaDataMigration{
+				Preflight:    preflightSettingsLocalePreferenceMigration,
+				Verify:       verifySettingsLocalePreferenceInvariant,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV3,
 				VerifyGuard:  verifySettingsLocalePreferenceGuard,
 			},
 		},

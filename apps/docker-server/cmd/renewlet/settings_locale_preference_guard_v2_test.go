@@ -48,10 +48,13 @@ func TestSettingsLocalePreferenceGuardV2UpgradesLegacyTrigger(t *testing.T) {
 	}
 
 	if err := insert("upgraded_ru", `{"localePreference":"ru-RU"}`); err != nil {
-		t.Fatalf("v2 guard should accept ru-RU, got %v", err)
+		t.Fatalf("current guard should accept ru-RU, got %v", err)
 	}
-	if err := insert("upgraded_fr", `{"localePreference":"fr-FR"}`); err == nil || !strings.Contains(err.Error(), "SETTINGS_LOCALE_CONTRACT_INVALID") {
-		t.Fatalf("v2 guard should still reject unsupported locales, got %v", err)
+	if err := insert("upgraded_fr", `{"localePreference":"fr-FR"}`); err != nil {
+		t.Fatalf("current guard should accept fr-FR, got %v", err)
+	}
+	if err := insert("upgraded_de", `{"localePreference":"de-DE"}`); err == nil || !strings.Contains(err.Error(), "SETTINGS_LOCALE_CONTRACT_INVALID") {
+		t.Fatalf("current guard should still reject unsupported locales, got %v", err)
 	}
 	var stored struct {
 		Settings string `db:"settings"`
@@ -87,8 +90,11 @@ func seedSettingsLocalePreferenceGuardV1(t *testing.T, app core.App) {
 			t.Fatal(err)
 		}
 	}
-	if _, err := app.DB().NewQuery("DELETE FROM " + schemaDataMigrationsTable + " WHERE name = {:name}").
-		Bind(dbx.Params{"name": settingsLocalePreferenceGuardV2MigrationName}).
+	if _, err := app.DB().NewQuery("DELETE FROM " + schemaDataMigrationsTable + " WHERE name = {:name} OR name = {:v3}").
+		Bind(dbx.Params{
+			"name": settingsLocalePreferenceGuardV2MigrationName,
+			"v3":   settingsLocalePreferenceGuardV3MigrationName,
+		}).
 		Execute(); err != nil {
 		t.Fatal(err)
 	}
