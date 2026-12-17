@@ -101,17 +101,17 @@ msgstr "{section} mis à jour"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:228
 msgid "settings.uploadedIconsSizeBytes"
-msgstr "{size} B"
+msgstr "{size} o"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:229
 msgid "settings.uploadedIconsSizeKb"
-msgstr "{size} KB"
+msgstr "{size} Ko"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:230
 msgid "settings.uploadedIconsSizeMb"
-msgstr "{size} MB"
+msgstr "{size} Mo"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:160
@@ -205,7 +205,7 @@ msgstr "8192 jetons"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:38
 msgid "settings.cloudBackupS3AccessKey"
-msgstr "Clé d'accès"
+msgstr "Clé d'accès S3"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:27
@@ -490,12 +490,12 @@ msgstr "Manifeste"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:266
 msgid "aiRecognition.thinking.openai.max"
-msgstr "Max"
+msgstr "Maximum"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:295
 msgid "aiRecognition.thinking.anthropic.max"
-msgstr "Max"
+msgstr "Maximum"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:265
@@ -570,7 +570,7 @@ msgstr "OpenAI reasoning_effort=minimal."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:269
 msgid "aiRecognition.thinking.openai.none.description"
-msgstr "OpenAI reasoning_effort=none, affiché uniquement pour les modèles qui permettent de désactiver le raisonnement."
+msgstr "OpenAI reasoning_effort=none, affiché uniquement pour les modèles qui permettent de désactiver la réflexion."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:275
@@ -895,7 +895,7 @@ msgstr "Dernier statut"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:560
 msgid "settings.currencyPolicy.defaultTitle"
-msgstr "La devise de reporting ne peut pas être désactivée"
+msgstr "La devise de référence ne peut pas être désactivée"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:109
@@ -1254,7 +1254,7 @@ msgstr "La page publique masquera les champs de montant."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:409
 msgid "settings.publicStatusCurrency"
-msgstr "Devise de reporting de la page publique"
+msgstr "Devise de référence de la page publique"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:652
@@ -1719,7 +1719,7 @@ msgstr "Impossible d'activer l'authentificateur"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:678
 msgid "settings.smtpReplyTo"
-msgstr "Reply-To"
+msgstr "Adresse de réponse"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:133
@@ -2254,7 +2254,7 @@ msgstr "Version actuelle"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:561
 msgid "settings.currencyPolicy.defaultDescription"
-msgstr "{currency} sert à convertir les montants dans toute l'application. Changez d'abord la devise de reporting, puis désactivez-la."
+msgstr "{currency} sert à convertir les montants dans toute l'application. Changez d'abord la devise de référence, puis désactivez-la."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:29
@@ -2319,7 +2319,7 @@ msgstr "Tous les destinataires reçoivent le même texte. Laissez un champ vide 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:107
 msgid "settings.languageHelp"
-msgstr "Prévisualisez la langue ici, puis enregistrez-la pour votre compte. Avec « Suivre l'appareil », l'interface utilise la langue de votre appareil et les e-mails de rappel sont en anglais."
+msgstr "Prévisualisez la langue ici, puis enregistrez-la pour votre compte. Avec « Suivre cet appareil », l'interface utilise la langue de votre appareil et les e-mails de rappel sont en anglais."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:90
@@ -2364,7 +2364,7 @@ msgstr "Scannez le code QR ou saisissez le secret manuellement, puis entrez le c
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:501
 msgid "settings.exchangeRateReportBasis"
-msgstr "Base de reporting"
+msgstr "Base de référence"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:517
@@ -2569,7 +2569,7 @@ msgstr "Impossible d'enregistrer la source de taux. Le serveur n'est peut-être 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:553
 msgid "settings.defaultCurrencySaveFailed"
-msgstr "Impossible d'enregistrer la devise de reporting. Veuillez réessayer plus tard."
+msgstr "Impossible d'enregistrer la devise de référence. Veuillez réessayer plus tard."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:546
@@ -3244,7 +3244,7 @@ msgstr "Taux de change"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:489
 msgid "settings.exchange"
-msgstr "Taux de change et devise de reporting"
+msgstr "Taux de change et devise de référence"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:491
@@ -3614,17 +3614,17 @@ msgstr "Chat ID associé : {chatId}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:492
 msgid "settings.defaultCurrency"
-msgstr "Devise de reporting"
+msgstr "Devise de référence"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:551
 msgid "settings.defaultCurrencySaved"
-msgstr "Devise de reporting enregistrée"
+msgstr "Devise de référence enregistrée"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:411
 msgid "settings.publicStatusCurrencyInherit"
-msgstr "Hériter de la devise de reporting (actuellement {currency})"
+msgstr "Hériter de la devise de référence (actuellement {currency})"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:508
@@ -3814,7 +3814,7 @@ msgstr "Sélectionnez l'URL et copiez-la manuellement."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:115
 msgid "settings.cloudBackupInvalidDescription"
-msgstr "Vérifiez l'URL HTTPS, le bucket, le chemin et le nombre de conservations."
+msgstr "Vérifiez l'URL HTTPS, le bucket, le chemin et le nombre d'instantanés conservés."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:122
@@ -3854,7 +3854,7 @@ msgstr "Copiez-le et conservez-le maintenant. Après la fermeture, Renewlet n'af
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:559
 msgid "settings.currencyPolicy.noneDescription"
-msgstr "Conservez au moins 1 devise activée, sinon le reporting et le choix de devise des nouveaux abonnements seront indisponibles."
+msgstr "Conservez au moins 1 devise activée, sinon les rapports et le choix de devise des nouveaux abonnements seront indisponibles."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:107
@@ -3894,7 +3894,7 @@ msgstr "Devises"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:516
 msgid "settings.subscriptionPriceReferenceCurrencyDefault"
-msgstr "Suivre la devise de reporting ({currency})"
+msgstr "Suivre la devise de référence ({currency})"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:45
@@ -4004,7 +4004,7 @@ msgstr "Choisissez les sources pour la recherche de logos et d'icônes de moyen 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:686
 msgid "settings.emailLanguageAuto"
-msgstr "Avec « Suivre l'appareil », les e-mails sont en anglais."
+msgstr "Avec « Suivre cet appareil », les e-mails sont en anglais."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:645
@@ -4279,7 +4279,7 @@ msgstr "Budget"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:519
 msgid "settings.ratesInfo"
-msgstr "L'aperçu montre 1 unité de chaque devise d'abonnement convertie dans votre devise de reporting, pour estimer plus facilement les prix en devise étrangère. Les taux se mettent à jour automatiquement toutes les 24 heures, ou manuellement avec le bouton ci-dessus ; si la source sélectionnée échoue ou présente de petits écarts, d'autres sources sont essayées pour les combler."
+msgstr "L'aperçu montre 1 unité de chaque devise d'abonnement convertie dans votre devise de référence, pour estimer plus facilement les prix en devise étrangère. Les taux se mettent à jour automatiquement toutes les 24 heures, ou manuellement avec le bouton ci-dessus ; si la source sélectionnée échoue ou présente de petits écarts, d'autres sources sont essayées pour les combler."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings-cloud-backup.ts:46
@@ -4329,4 +4329,4 @@ msgstr "Équivalent par défaut"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:514
 msgid "settings.subscriptionPriceReferenceDisabledHelp"
-msgstr "Masqué par défaut. Activez-le pour suivre la devise de reporting ou épingler une devise de référence."
+msgstr "Masqué par défaut. Activez-le pour suivre la devise de référence ou en choisir une autre."

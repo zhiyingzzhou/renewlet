@@ -51,7 +51,7 @@ msgstr "(nombre d'abonnements)"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:725
 msgid "calendar.renewalCount"
-msgstr "{count, plural, =0 {0 événement} one {# événement} other {# événements}}"
+msgstr "{count, plural, =0 {0 événements} one {# événement} other {# événements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:680
@@ -61,37 +61,37 @@ msgstr "Abonnements : {count}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:760
 msgid "subscriptions.display.groupCount"
-msgstr "{count, plural, =0 {0 abonnement} one {# abonnement} other {# abonnements}}"
+msgstr "{count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:136
 msgid "subscription.costSharing.memberCount"
-msgstr "{count, plural, =0 {0 membre} one {# membre} other {# membres}}"
+msgstr "{count, plural, =0 {0 membres} one {# membre} other {# membres}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:599
 msgid "aiRecognition.draftsCount"
-msgstr "{count, plural, =0 {0 brouillon} one {# brouillon} other {# brouillons}}"
+msgstr "{count, plural, =0 {0 brouillons} one {# brouillon} other {# brouillons}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:600
 msgid "aiRecognition.draftsCountWithElapsed"
-msgstr "{count, plural, =0 {0 brouillon} one {# brouillon} other {# brouillons}} · généré en {seconds} s"
+msgstr "{count, plural, =0 {0 brouillons} one {# brouillon} other {# brouillons}} · généré en {seconds} s"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:601
 msgid "aiRecognition.draftBlockingSummary"
-msgstr "{count, plural, =0 {0 brouillon a} one {# brouillon a} other {# brouillons ont}} encore {issues} champs obligatoires à compléter avant de générer l'aperçu d'importation."
+msgstr "{count, plural, =0 {0 brouillons ont} one {# brouillon a} other {# brouillons ont}} encore {issues} champs obligatoires à compléter avant de générer l'aperçu d'importation."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:459
 msgid "import.previewCount"
-msgstr "{count, plural, =0 {0 enregistrement} one {# enregistrement} other {# enregistrements}}"
+msgstr "{count, plural, =0 {0 enregistrements} one {# enregistrement} other {# enregistrements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:361
 msgid "subscriptions.advanced.selectionCount"
-msgstr "{count, plural, =0 {0 sélectionné} one {# sélectionné} other {# sélectionnés}}"
+msgstr "{count, plural, =0 {0 sélectionnés} one {# sélectionné} other {# sélectionnés}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:568
@@ -111,7 +111,7 @@ msgstr "{date} · {event}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:735
 msgid "calendar.dayRenewalCount"
-msgstr "{date} : {count, plural, =0 {0 événement} one {# événement} other {# événements}}"
+msgstr "{date} : {count, plural, =0 {0 événements} one {# événement} other {# événements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:672
@@ -126,12 +126,12 @@ msgstr "Renouvellements et échéances du {date}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:263
 msgid "subscription.card.expiresInDays"
-msgstr "Expire dans {days, plural, =0 {0 jour} one {# jour} other {# jours}}"
+msgstr "Expire dans {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:261
 msgid "subscription.card.renewsInDays"
-msgstr "Renouvellement dans {days, plural, =0 {0 jour} one {# jour} other {# jours}}"
+msgstr "Renouvellement dans {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:709
@@ -436,7 +436,7 @@ msgstr "Le logo Wallos est une URL externe et a été conservé tel quel."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:504
 msgid "import.error.wallosTableTooLarge"
-msgstr "Une table SQLite Wallos contient plus de 1 000 lignes. Divisez la sauvegarde avant l'importation."
+msgstr "Une table SQLite Wallos contient plus de 1 000 lignes. Divisez la sauvegarde avant l'importation."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:493
@@ -486,7 +486,7 @@ msgstr "Les achats ponctuels ne calculent pas automatiquement une autre date de 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:498
 msgid "import.warning.wallosOneTime"
-msgstr "L'achat ponctuel a été importé comme un rachat et ne se renouvelle pas automatiquement."
+msgstr "L'achat ponctuel a été importé comme un achat à vie et ne se renouvelle pas automatiquement."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:105
@@ -676,7 +676,7 @@ msgstr "Le prix est amorti en dépense mensuelle moyenne et annualisée sur tout
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:561
 msgid "aiRecognition.imageOptimizingCount"
-msgstr "Optimisation de {count, plural, =0 {0 image} one {# image} other {# images}}"
+msgstr "Optimisation de {count, plural, =0 {0 images} one {# image} other {# images}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:255
@@ -721,7 +721,7 @@ msgstr "Utiliser la valeur actuelle"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:152
 msgid "subscription.placeholder.name"
-msgstr "p. ex. Netflix, Spotify"
+msgstr "p. ex. Netflix, Spotify"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:156
@@ -756,22 +756,22 @@ msgstr "Mettez à jour le nom, le prix, le cycle, les dates, le logo et les éti
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:658
 msgid "statistics.annualSavings"
-msgstr "Économie annuelle inactive"
+msgstr "Économies annuelles (abonnements inactifs)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:656
 msgid "statistics.monthlySavings"
-msgstr "Économie mensuelle inactive"
+msgstr "Économies mensuelles (abonnements inactifs)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:659
 msgid "statistics.annualSavingsDescription"
-msgstr "Économie mensuelle inactive multipliée par 12, utile pour estimer la dépense annuelle d'abonnements évitée."
+msgstr "Économies mensuelles des abonnements inactifs multipliées par 12, utiles pour estimer la dépense annuelle d'abonnements évitée."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:619
 msgid "aiRecognition.draftBlockingEditorTitle"
-msgstr "Complétez d'abord {count, plural, =0 {0 champ obligatoire} one {# champ obligatoire} other {# champs obligatoires}}"
+msgstr "Complétez d'abord {count, plural, =0 {0 champs obligatoires} one {# champ obligatoire} other {# champs obligatoires}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:286
@@ -826,12 +826,12 @@ msgstr "Masqués sur la page publique"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:276
 msgid "subscriptions.count"
-msgstr "{count, plural, =0 {0 abonnement} one {# abonnement} other {# abonnements}}"
+msgstr "{count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:696
 msgid "dashboard.totalSubscriptions"
-msgstr "{count, plural, =0 {0 abonnement au total} one {# abonnement au total} other {# abonnements au total}}"
+msgstr "{count, plural, =0 {0 abonnements au total} one {# abonnement au total} other {# abonnements au total}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:346
@@ -846,7 +846,7 @@ msgstr "Aucun rappel d'échéance ne sera envoyé, et les rappels répétés res
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:555
 msgid "aiRecognition.imageLimit"
-msgstr "Téléversez jusqu'à {count, plural, =0 {0 image} one {# image} other {# images}}."
+msgstr "Téléversez jusqu'à {count, plural, =0 {0 images} one {# image} other {# images}}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:651
@@ -1026,7 +1026,7 @@ msgstr "Échec du chargement"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:94
 msgid "subscription.validation.tagTooLong"
-msgstr "Une étiquette ne peut pas dépasser {count, plural, =0 {0 caractère} one {# caractère} other {# caractères}}."
+msgstr "Une étiquette ne peut pas dépasser {count, plural, =0 {0 caractères} one {# caractère} other {# caractères}}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:314
@@ -1281,7 +1281,7 @@ msgstr "Taux de change en direct ({currency})"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:118
 msgid "subscription.costSharing.title"
-msgstr "Partage familial"
+msgstr "Partage des frais"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:485
@@ -1331,7 +1331,7 @@ msgstr "Échec de l'analyse du fichier d'importation."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:410
 msgid "import.fileTooLarge"
-msgstr "L'importation dépasse 8 Mo ou 1 000 abonnements. Divisez-la et réessayez."
+msgstr "L'importation dépasse 8 Mo ou 1 000 abonnements. Divisez-la et réessayez."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:509
@@ -1426,7 +1426,7 @@ msgstr "Terminé"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:53
 msgid "subscription.addToCalendarOpenSystemResult"
-msgstr "Ouverture du calendrier du système tentée. S'il ne s'ouvre pas, copiez l'URL et ajoutez-la manuellement."
+msgstr "Tentative d'ouverture du calendrier du système. S'il ne s'ouvre pas, copiez l'URL et ajoutez-la manuellement."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:657
@@ -1471,12 +1471,12 @@ msgstr "Expiré"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:266
 msgid "subscription.card.expiredDays"
-msgstr "Expiré depuis {days, plural, =0 {0 jour} one {# jour} other {# jours}}"
+msgstr "Expiré depuis {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:291
 msgid "subscriptions.bulkVisibilitySelected"
-msgstr "{count, plural, =0 {0 sélectionné} one {# sélectionné} other {# sélectionnés}}"
+msgstr "{count, plural, =0 {0 sélectionnés} one {# sélectionné} other {# sélectionnés}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:256
@@ -1496,7 +1496,7 @@ msgstr "Mieux avec les tables de correspondance"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:121
 msgid "subscription.costSharing.equal"
-msgstr "Égal"
+msgstr "À parts égales"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:650
@@ -1531,7 +1531,7 @@ msgstr "Oui"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:178
 msgid "subscription.autoRenewHelp"
-msgstr "Lorsqu'il est activé, les abonnements récurrents en retard sont avancés par la tâche de fond. Lorsqu'il est désactivé, renouvelez-les manuellement."
+msgstr "Lorsqu'il est activé, les abonnements récurrents en retard sont avancés par la tâche en arrière-plan. Lorsqu'il est désactivé, renouvelez-les manuellement."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:81
@@ -1616,7 +1616,7 @@ msgstr "À vérifier"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:574
 msgid "aiRecognition.thinking"
-msgstr "Contrôle du raisonnement"
+msgstr "Contrôle de la réflexion"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:644
@@ -1811,12 +1811,12 @@ msgstr "Grouper par catégorie"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:217
 msgid "subscription.renew.modeContinueShort"
-msgstr "Avancer depuis l'ancre du cycle d'origine."
+msgstr "Avancer depuis le point de départ du cycle d'origine."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:664
 msgid "statistics.trendAmortizedHint"
-msgstr "Estime le coût mensuel attribué à chacun des 12 prochains mois selon le mix actuel d'abonnements actifs."
+msgstr "Estime le coût mensuel attribué à chacun des 12 prochains mois selon l'ensemble actuel d'abonnements actifs."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:148
@@ -1861,12 +1861,12 @@ msgstr "Avant"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:150
 msgid "subscription.costSharing.collectionReminderLeadDays"
-msgstr "{days, plural, =0 {0 jour avant} one {# jour avant} other {# jours avant}}"
+msgstr "{days, plural, =0 {0 jours avant} one {# jour avant} other {# jours avant}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:269
 msgid "subscription.card.reminderDays"
-msgstr "Rappel {days, plural, =0 {0 jour avant} one {# jour avant} other {# jours avant}}"
+msgstr "Rappel {days, plural, =0 {0 jours avant} one {# jour avant} other {# jours avant}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:252
@@ -1906,7 +1906,7 @@ msgstr "Jours de rappel"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:84
 msgid "subscription.validation.reminderInvalid"
-msgstr "Le délai de rappel doit être « Ne pas rappeler », « Valeur par défaut des paramètres », ou un entier entre 0 et 3 650."
+msgstr "Le délai de rappel doit être « Ne pas rappeler », « Valeur par défaut des paramètres », ou un entier entre 0 et 3 650."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:375
@@ -2011,7 +2011,7 @@ msgstr "Rappel de collecte : {cycle} · {anchor} · {lead}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:147
 msgid "subscription.costSharing.collectionReminderSummaryUnavailableForBuyout"
-msgstr "Rappel de collecte : les rachats ne sont pas rappelés"
+msgstr "Rappel de collecte : pas de rappel pour les achats à vie"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:146
@@ -2021,7 +2021,7 @@ msgstr "Rappel de collecte : désactivé"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:88
 msgid "subscription.validation.costSharingCollectionReminderInvalid"
-msgstr "Le délai du rappel de collecte doit hériter de la valeur par défaut ou être un entier de 0 à 3 650"
+msgstr "Le délai du rappel de collecte doit hériter de la valeur par défaut ou être un entier de 0 à 3 650"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:761
@@ -2266,7 +2266,7 @@ msgstr "Unité de la durée du service"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:86
 msgid "subscription.validation.oneTimeTermInvalid"
-msgstr "La durée du service doit être un entier de 1 à 3 650."
+msgstr "La durée du service doit être un entier de 1 à 3 650."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:29
@@ -2496,12 +2496,12 @@ msgstr "Tous les"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:164
 msgid "subscription.customCycleLabel"
-msgstr "Tous les {count} {unit}"
+msgstr "Fréquence : {count} {unit}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:93
 msgid "subscription.validation.tagsTooMany"
-msgstr "Chaque abonnement accepte au plus {count, plural, =0 {0 étiquette} one {# étiquette} other {# étiquettes}}."
+msgstr "Chaque abonnement accepte au plus {count, plural, =0 {0 étiquettes} one {# étiquette} other {# étiquettes}}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:693
@@ -2681,7 +2681,7 @@ msgstr "Effacer la date de fin d'essai"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:567
 msgid "aiRecognition.imageDropDescription"
-msgstr "Cliquez, glissez ou collez ici des images PNG, JPG ou WebP, jusqu'à {count, plural, =0 {0 fichier} one {# fichier} other {# fichiers}}."
+msgstr "Cliquez, glissez ou collez ici des images PNG, JPG ou WebP, jusqu'à {count, plural, =0 {0 fichiers} one {# fichier} other {# fichiers}}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:722
@@ -2986,7 +2986,7 @@ msgstr "Modifier les devises"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:515
 msgid "import.warning.aiGroupMissingFacts"
-msgstr "Faits de facturation manquants"
+msgstr "Informations de facturation manquantes"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:607
@@ -3096,7 +3096,7 @@ msgstr "Jours personnalisés"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:85
 msgid "subscription.validation.customCycleInvalid"
-msgstr "Le cycle de facturation personnalisé doit être un entier entre 1 et 3 650."
+msgstr "Le cycle de facturation personnalisé doit être un entier entre 1 et 3 650."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:378
@@ -3496,7 +3496,7 @@ msgstr "Retour à la saisie"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:675
 msgid "statistics.trendMoreItems"
-msgstr "{count, plural, =0 {0 abonnement de plus} one {# abonnement de plus} other {# abonnements de plus}}"
+msgstr "{count, plural, =0 {0 abonnements de plus} one {# abonnement de plus} other {# abonnements de plus}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:386
@@ -3631,12 +3631,12 @@ msgstr "Recharger"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:219
 msgid "subscription.renew.modeRestart"
-msgstr "Redémarrer l'abonnement"
+msgstr "Relancer l'abonnement"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:225
 msgid "subscription.renew.restartSubmit"
-msgstr "Redémarrer l'abonnement"
+msgstr "Relancer l'abonnement"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:576
@@ -3661,7 +3661,7 @@ msgstr "Montant : {amount}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:83
 msgid "subscription.validation.amountInvalid"
-msgstr "Le montant doit être un nombre valide compris entre 0 et 1 000 000 000."
+msgstr "Le montant doit être un nombre valide compris entre 0 et 1 000 000 000."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:465

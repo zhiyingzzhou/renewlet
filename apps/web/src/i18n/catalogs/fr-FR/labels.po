@@ -256,7 +256,7 @@ msgstr "Santé et bien-être"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/labels.ts:12
 msgid "category.utilities"
-msgstr "Utilitaires"
+msgstr "Charges"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/labels.ts:27

@@ -71,7 +71,7 @@ msgstr "La modification a échoué. Veuillez réessayer plus tard."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/auth.ts:42
 msgid "auth.heroAnalyzeSpending"
-msgstr "Analysez vos dépenses et allégez votre pile d'abonnements"
+msgstr "Analysez l'évolution de vos dépenses et optimisez vos abonnements"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/auth.ts:49
@@ -311,7 +311,7 @@ msgstr "Veuillez d'abord vous connecter"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/auth.ts:82
 msgid "passwordReset.confirmRequired"
-msgstr "Saisissez à nouveau le nouveau mot de passe"
+msgstr "Saisissez à nouveau le mot de passe"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/auth.ts:16

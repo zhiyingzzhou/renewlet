@@ -136,12 +136,12 @@ msgstr "Cela supprime toutes les clés d'accès de cet utilisateur et invalide s
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/admin.ts:43
 msgid "admin.deleteDescription"
-msgstr "Cela supprime définitivement {name} ({email}), y compris le compte, les abonnements, les paramètres et les fichiers importés. Cette action est irréversible."
+msgstr "Cela supprime définitivement {name} ({email}), y compris le compte, les abonnements, les paramètres et les fichiers téléversés. Cette action est irréversible."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/admin.ts:44
 msgid "admin.deleteFallback"
-msgstr "Cela supprime définitivement le compte de cet utilisateur, ses abonnements, ses paramètres et ses fichiers importés. Cette action est irréversible."
+msgstr "Cela supprime définitivement le compte de cet utilisateur, ses abonnements, ses paramètres et ses fichiers téléversés. Cette action est irréversible."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/admin.ts:19

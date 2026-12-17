@@ -56,12 +56,12 @@ msgstr "4. Clause de non-responsabilité"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/legal.ts:19
 msgid "legal.privacy.thirdParty.ai"
-msgstr "Reconnaissance par IA : lorsque vous utilisez activement la reconnaissance par IA pour ajouter des abonnements, le texte collé, les images importées et les noms d'étiquettes existants sont envoyés à la plateforme d'IA tierce configurée dans les Paramètres."
+msgstr "Reconnaissance par IA : lorsque vous utilisez activement la reconnaissance par IA pour ajouter des abonnements, le texte collé, les images téléversées et les noms d'étiquettes existants sont envoyés à la plateforme d'IA tierce configurée dans les Paramètres."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/legal.ts:7
 msgid "legal.privacy.intro"
-msgstr "Renewlet n'injecte pas de HTML d'en-tête personnalisé par défaut. L'opérateur d'une instance peut activer un fragment de confiance capable d'exécuter du code de même origine. Lorsque vous utilisez une instance déployée, ce fragment et tout le traitement de données qu'il effectue relèvent de la responsabilité de l'opérateur, qui peut être vous."
+msgstr "Renewlet n'injecte pas de HTML d'en-tête personnalisé par défaut. L'opérateur d'une instance peut activer un fragment de confiance capable d'exécuter du code de même origine. Lorsque vous utilisez une instance déployée, ce fragment et tout le traitement de données qu'il effectue relèvent de la responsabilité de l'opérateur, qui peut être vous-même."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/legal.ts:26
@@ -161,7 +161,7 @@ msgstr "Données de compte : gérées par l'authentification PocketBase, comme 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/legal.ts:11
 msgid "legal.privacy.data.files"
-msgstr "Fichiers de ressources : images de logo ou d'icône importées, et fichiers similaires stockés localement."
+msgstr "Fichiers de ressources : images de logo ou d'icône téléversées, et fichiers similaires stockés localement."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/legal.ts:18

@@ -43,7 +43,7 @@
     },
     "fr-FR": {
       "label": "French (français)",
-      "nativeInstruction": "Le champ notes.value (source=suggested) doit être rédigé en français ; ne repasse pas à l'anglais parce que le nom du service ou le site est dans une autre langue."
+      "nativeInstruction": "Le champ notes.value (source=suggested) doit être rédigé en français ; ne repassez pas à l'anglais parce que le nom du service ou le site est dans une autre langue."
     }
   },
   "examples": [
