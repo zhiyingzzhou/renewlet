@@ -291,7 +291,7 @@ msgstr "Cryptomonnaie"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/labels.ts:19
 msgid "category.business"
-msgstr "Affaires"
+msgstr "Professionnel"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/labels.ts:25
