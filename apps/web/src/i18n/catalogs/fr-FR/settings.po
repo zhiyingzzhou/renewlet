@@ -54,6 +54,11 @@ msgid "settings.channelConfig"
 msgstr "Configuration de {channel}"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:146
+msgid "settings.builtInIconIndexProviderIconCount"
+msgstr "{count, plural, =0 {0 icônes} one {# icône} other {# icônes}}"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:55
 msgid "settings.passkeyCount"
 msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# clés d'accès}}"
@@ -62,11 +67,6 @@ msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# cl�
 #: src/i18n/descriptors/settings.ts:56
 msgid "settings.passkeyCountStale"
 msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# clés d'accès}} · Non mis à jour"
-
-#. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:146
-msgid "settings.builtInIconIndexProviderIconCount"
-msgstr "{count, plural, =0 {0 icônes} one {# icône} other {# icônes}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:566
@@ -96,7 +96,7 @@ msgstr "{provider} · {credential} · {status}"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:544
 msgid "settings.sectionSaved"
-msgstr "{section} mis à jour"
+msgstr "Modifications enregistrées pour {section}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:228
@@ -160,7 +160,7 @@ msgstr "['{title}']\n"
 "\n"
 "'{content}'\n"
 "\n"
-"Sent at: '{timestamp}'"
+"Heure d’envoi : '{timestamp}'"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:670

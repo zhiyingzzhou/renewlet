@@ -1,4 +1,3 @@
-// fr-FR 测试保护第四种界面语言：catalog 完整、复数与日期格式、持久化 labels 契约和切换/缓存链路。
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -64,6 +63,9 @@ describe("fr-FR catalog", () => {
     expect(items(1)).toBe("1 élément");
     expect(items(2)).toBe("2 éléments");
     expect(translate("fr-FR", "reminder.days", { days: 3 })).toBe("3 jours avant");
+    expect(translate("fr-FR", "subscription.card.reminderInherit", { days: 1 })).toContain("1 jour avant");
+    expect(translate("fr-FR", "notification.content.repeatEvery", { hours: 1 })).toBe("rappel toutes les heures");
+    expect(translate("fr-FR", "notification.content.repeatEvery", { hours: 2 })).toBe("rappel toutes les 2 heures");
     expect(translate("en-US", "reminder.days", { days: 3 })).toBe("3 days before");
   });
 

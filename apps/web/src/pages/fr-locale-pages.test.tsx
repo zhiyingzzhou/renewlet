@@ -1,4 +1,3 @@
-// 法文页面冒烟测试：真实 catalog 下主要入口渲染法文，且 DOM 中不出现原始 message id。
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";

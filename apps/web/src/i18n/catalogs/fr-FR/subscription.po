@@ -81,7 +81,7 @@ msgstr "{count, plural, =0 {0 brouillons} one {# brouillon} other {# brouillons}
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:601
 msgid "aiRecognition.draftBlockingSummary"
-msgstr "{count, plural, =0 {0 brouillons ont} one {# brouillon a} other {# brouillons ont}} encore {issues} champs obligatoires à compléter avant de générer l'aperçu d'importation."
+msgstr "{count, plural, =0 {0 brouillons ont} one {# brouillon a} other {# brouillons ont}} encore {issues, plural, one {# champ obligatoire} other {# champs obligatoires}} à compléter avant de générer l'aperçu d'importation."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:459
@@ -1306,7 +1306,7 @@ msgstr "Échec de l'importation."
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:487
 msgid "import.successResult"
-msgstr "Importation terminée : {creates} créés, {replaces} remplacés, {skips} ignorés."
+msgstr "Importation terminée. Créations : {creates}. Remplacements : {replaces}. Éléments ignorés : {skips}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:283
@@ -1386,7 +1386,7 @@ msgstr "Exporter les abonnements"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:293
 msgid "subscriptions.bulkVisibilityConfirmSelected"
-msgstr "Mettre à jour la visibilité publique des {count} abonnements sélectionnés."
+msgstr "Mettre à jour la visibilité publique {count, plural, one {de l’abonnement sélectionné} other {des # abonnements sélectionnés}}."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:211
@@ -2376,7 +2376,7 @@ msgstr "Tout voir ({count})"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:703
 msgid "dashboard.viewAllSubscriptions"
-msgstr "Voir les {count} abonnements"
+msgstr "Voir {count, plural, one {l’abonnement} other {les # abonnements}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:415
@@ -3776,17 +3776,17 @@ msgstr "Valeur par défaut des paramètres"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:142
 msgid "subscription.costSharing.collectionReminderInherit"
-msgstr "Valeur par défaut des paramètres ({days} jours avant)"
+msgstr "Valeur par défaut ({days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}})"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:190
 msgid "subscription.reminderInherit"
-msgstr "Valeur par défaut des paramètres ({days} jours avant)"
+msgstr "Valeur par défaut ({days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}})"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:271
 msgid "subscription.card.reminderInherit"
-msgstr "Rappel par défaut : {days} jours avant"
+msgstr "Rappel par défaut : {days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:308

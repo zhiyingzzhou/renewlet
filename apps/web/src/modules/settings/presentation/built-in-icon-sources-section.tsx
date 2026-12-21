@@ -389,7 +389,7 @@ interface BuiltInIconProviderStatusView {
 }
 
 function BuiltInIconProviderStatusPopover({ provider, status, iconIndex, t }: BuiltInIconProviderStatusPopoverProps) {
-  const { formatDateTime, formatNumber } = useI18n();
+  const { formatDateTime } = useI18n();
   const [open, setOpen] = useState(false);
   const checking = iconIndex.checkingProviders.includes(provider);
   const jobStatus = status?.job?.status;
@@ -466,7 +466,8 @@ function BuiltInIconProviderStatusPopover({ provider, status, iconIndex, t }: Bu
                 items={[
                   {
                     label: t("settings.builtInIconIndexIconCountLabel"),
-                    value: t("settings.builtInIconIndexProviderIconCount", { count: formatNumber(status.iconCount) }),
+                    // ICU 需用原始数值判断复数，提前插入千位分隔符会让法语、俄语的 # 显示为 NaN。
+                    value: t("settings.builtInIconIndexProviderIconCount", { count: status.iconCount }),
                   },
                   {
                     label: t("settings.builtInIconIndexCurrentVersionLabel"),

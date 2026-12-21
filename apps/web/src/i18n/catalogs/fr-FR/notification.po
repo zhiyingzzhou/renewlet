@@ -36,7 +36,7 @@ msgstr "{date} · {days, plural, =0 {0 jours avant} one {# jour avant} other {# 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:126
 msgid "notification.targetRepeatReminder"
-msgstr "{date} · répétition toutes les {hours, plural, =0 {0 heures} one {# heure} other {# heures}}"
+msgstr "{date} · répétition {hours, plural, one {toutes les heures} other {toutes les # heures}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:114
@@ -731,7 +731,7 @@ msgstr "Configuration correcte"
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:113
 msgid "notification.content.repeatEvery"
-msgstr "rappel répété, toutes les {hours, plural, =0 {0 heures} one {# heure} other {# heures}}"
+msgstr "rappel {hours, plural, one {toutes les heures} other {toutes les # heures}}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/notification.ts:94
