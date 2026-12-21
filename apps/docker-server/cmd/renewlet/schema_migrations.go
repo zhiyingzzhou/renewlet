@@ -20,6 +20,8 @@ const (
 	settingsLocalePreferenceGuardV2RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v2.zip"
 	settingsLocalePreferenceGuardV3MigrationName            = "settings_locale_preference_guard_v3"
 	settingsLocalePreferenceGuardV3RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v3.zip"
+	settingsLocalePreferenceGuardV4MigrationName            = "settings_locale_preference_guard_v4"
+	settingsLocalePreferenceGuardV4RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v4.zip"
 	subscriptionCancelledNotificationSemanticsMigrationName = "subscription_cancelled_notification_semantics_v1"
 )
 
@@ -65,13 +67,22 @@ func runSettingsLocalePreferenceMigrations(app core.App) error {
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
 				InstallGuard: replaceSettingsLocalePreferenceGuardV3,
+				VerifyGuard:  verifySettingsLocalePreferenceGuardV3,
+			},
+		},
+		{
+			Name: settingsLocalePreferenceGuardV4MigrationName,
+			Run:  migrateSettingsLocaleExtension,
+			Exclusive: &exclusiveSchemaDataMigration{
+				Preflight:    verifySettingsLocalePreferenceInvariant,
+				Verify:       verifySettingsLocaleExtensionInvariant,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV4,
 				VerifyGuard:  verifySettingsLocalePreferenceGuard,
 			},
 		},
 	}
 
-	// 语言迁移共用同一份 settings 不变量，后续版本只替换同名 trigger。启动时只复核最后完成的一代，再逐个执行待迁移项。
-	// 先确认账本连续，避免 v3 已完成却因 v2 标记丢失而重装旧 guard。
+	// 新版存储可能不再满足历史不变量。先确认账本连续，再复核最后完成的一代，避免缺失标记导致重装旧 guard。
 	applied := 0
 	for i, migration := range migrations {
 		pending, err := schemaDataMigrationPendingWithoutWrites(app, migration.Name)
@@ -86,12 +97,15 @@ func runSettingsLocalePreferenceMigrations(app core.App) error {
 		}
 		applied++
 	}
-	for _, migration := range migrations[max(0, applied-1):] {
-		if err := runExclusiveSchemaDataMigration(app, migration); err != nil {
-			return err
+	// PocketBase 的嵌套事务复用 txApp。v2 直升时 v3 与 v4 必须共同提交，失败重试仍复用同一个升级前恢复点。
+	return app.RunInTransaction(func(txApp core.App) error {
+		for _, migration := range migrations[max(0, applied-1):] {
+			if err := runExclusiveSchemaDataMigration(txApp, migration); err != nil {
+				return err
+			}
 		}
-	}
-	return nil
+		return nil
+	})
 }
 
 func runSchemaDataMigrations(app core.App) error {

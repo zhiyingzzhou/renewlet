@@ -360,8 +360,8 @@ describe("Cloudflare notifications", () => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) {
         return d1All([{ user_id: "usr_due" }]);
       }
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCTsecret" })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCTsecret" })) };
       }
       if (method === "all" && sql.includes("FROM subscriptions")) {
         return d1All([subscriptionRow()]);
@@ -421,8 +421,8 @@ describe("Cloudflare notifications", () => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) {
         return d1All([{ user_id: "usr_due" }]);
       }
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: [], showExpired: true })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: [], showExpired: true })) };
       }
       if (method === "run" && sql.includes("INSERT OR IGNORE INTO notification_jobs")) {
         return d1Run(1);
@@ -485,8 +485,8 @@ describe("Cloudflare notifications", () => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) {
         return d1All([{ user_id: "usr_due" }]);
       }
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan", "telegram"], serverchanSendKey: "SCT123456" })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan", "telegram"], serverchanSendKey: "SCT123456" })) };
       }
       if (method === "all" && sql.includes("auto_renew = 1")) return d1All([]);
       if (method === "all" && sql.includes("FROM subscriptions")) return d1All([subscriptionRow()]);
@@ -531,8 +531,8 @@ describe("Cloudflare notifications", () => {
     });
     const env = fakeEnv(({ sql, params, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan", "telegram"], serverchanSendKey: "SCT123456" })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan", "telegram"], serverchanSendKey: "SCT123456" })) };
       }
       if (method === "all" && sql.includes("auto_renew = 1")) return d1All([]);
       if (method === "all" && sql.includes("FROM subscriptions")) return d1All([subscriptionRow()]);
@@ -567,8 +567,8 @@ describe("Cloudflare notifications", () => {
     const writes: string[] = [];
     const env = fakeEnv(({ sql, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCT123456" })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCT123456" })) };
       }
       if (method === "all" && sql.includes("auto_renew = 1")) return d1All([]);
       if (method === "all" && sql.includes("FROM subscriptions")) return d1All([subscriptionRow()]);
@@ -599,8 +599,8 @@ describe("Cloudflare notifications", () => {
     let finalizeParams: unknown[] | null = null;
     const env = fakeEnv(({ sql, params, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCT123456" })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["serverchan"], serverchanSendKey: "SCT123456" })) };
       }
       if (method === "all" && sql.includes("auto_renew = 1")) return d1All([]);
       if (method === "all" && sql.includes("FROM subscriptions")) return d1All([subscriptionRow()]);

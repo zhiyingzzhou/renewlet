@@ -445,7 +445,12 @@ func normalizeSettingsRecord(record *core.Record) error {
 	if err != nil {
 		return fmt.Errorf("SETTINGS_JSON_INVALID: %w", err)
 	}
-	record.Set("settings", settings)
+	// SDK 或管理后台可直接写入完整偏好；产品 API 已拆分的 auto + fr-FR 不能在校验阶段丢失。
+	if settings.LocalePreference == string(autoLocalePreference) {
+		record.Set("settings", settings)
+	} else {
+		setSettingsRecord(record, settings)
+	}
 	return nil
 }
 

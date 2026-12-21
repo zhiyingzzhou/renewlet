@@ -22,7 +22,7 @@ const (
 const (
 	settingsLocalePreferenceGuardV1AllowList = `'auto', 'zh-CN', 'en-US'`
 	settingsLocalePreferenceGuardV2AllowList = `'auto', 'zh-CN', 'en-US', 'ru-RU'`
-	settingsLocalePreferenceGuardAllowList   = `'auto', 'zh-CN', 'en-US', 'ru-RU', 'fr-FR'`
+	settingsLocalePreferenceGuardV3AllowList = `'auto', 'zh-CN', 'en-US', 'ru-RU', 'fr-FR'`
 )
 
 func settingsLocalePreferenceGuardCondition(allowList string) string {
@@ -52,7 +52,7 @@ func settingsLocalePreferenceGuardStatements(allowList string) map[string]string
 var (
 	settingsLocalePreferenceGuardV1SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV1AllowList)
 	settingsLocalePreferenceGuardV2SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV2AllowList)
-	settingsLocalePreferenceGuardSQL   = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardAllowList)
+	settingsLocalePreferenceGuardV3SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV3AllowList)
 )
 
 func preflightSettingsLocalePreferenceMigration(app core.App) error {
@@ -70,15 +70,16 @@ func migrateSettingsLocalePreference(app core.App) error {
 }
 
 type settingsLocalePreferenceRow struct {
-	ID       string `db:"id"`
-	Settings string `db:"settings"`
+	ID        string `db:"id"`
+	Settings  string `db:"settings"`
+	Extension string `db:"localeExtension"`
 }
 
 func visitSettingsLocalePreferenceRecords(app core.App, visit func(settingsLocalePreferenceRow, map[string]json.RawMessage) error) error {
 	lastID := ""
 	for {
 		rows := make([]settingsLocalePreferenceRow, 0, settingsLocalePreferenceMigrationPageSize)
-		err := app.DB().NewQuery(`SELECT id, settings FROM settings
+		err := app.DB().NewQuery(`SELECT id, settings, localeExtension FROM settings
 			WHERE id > {:lastID} ORDER BY id LIMIT {:limit}`).
 			Bind(dbx.Params{"lastID": lastID, "limit": settingsLocalePreferenceMigrationPageSize}).
 			All(&rows)
@@ -215,6 +216,16 @@ func settingsWithoutLocaleFields(fields map[string]json.RawMessage) ([]byte, err
 }
 
 func verifySettingsLocalePreferenceInvariant(app core.App) error {
+	return verifyStoredSettingsLocale(app, func(preference, extension string) bool {
+		return extension == "" && isSupportedLocalePreference(preference)
+	})
+}
+
+func verifySettingsLocaleExtensionInvariant(app core.App) error {
+	return verifyStoredSettingsLocale(app, validStoredLocalePreference)
+}
+
+func verifyStoredSettingsLocale(app core.App, valid func(string, string) bool) error {
 	exists, err := sqliteObjectExists(app, "table", "settings")
 	if err != nil || !exists {
 		return err
@@ -224,7 +235,7 @@ func verifySettingsLocalePreferenceInvariant(app core.App) error {
 			return fmt.Errorf("settings record %s still contains locale", row.ID)
 		}
 		preference, ok := migrationStringField(fields, "localePreference")
-		if !ok || !isSupportedLocalePreference(preference) {
+		if !ok || !valid(preference, row.Extension) {
 			return fmt.Errorf("settings record %s has invalid localePreference", row.ID)
 		}
 		return nil
@@ -232,8 +243,8 @@ func verifySettingsLocalePreferenceInvariant(app core.App) error {
 }
 
 func installSettingsLocalePreferenceGuardFrom(app core.App, statements map[string]string) error {
-	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
-		if _, err := app.DB().NewQuery(statements[name]).Execute(); err != nil {
+	for _, statement := range statements {
+		if _, err := app.DB().NewQuery(statement).Execute(); err != nil {
 			return err
 		}
 	}
@@ -253,8 +264,8 @@ func verifySettingsLocalePreferenceGuardV2(app core.App) error {
 	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV2SQL)
 }
 
-func verifySettingsLocalePreferenceGuard(app core.App) error {
-	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardSQL)
+func verifySettingsLocalePreferenceGuardV3(app core.App) error {
+	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV3SQL)
 }
 
 func verifySettingsLocalePreferenceGuardDefinitions(app core.App, accepted ...map[string]string) error {
@@ -263,20 +274,26 @@ func verifySettingsLocalePreferenceGuardDefinitions(app core.App, accepted ...ma
 		SQL  string `db:"sql"`
 	}
 	if err := app.DB().NewQuery(`SELECT name, sql FROM sqlite_master WHERE type = 'trigger'
-		AND name IN ({:insertGuard}, {:updateGuard})`).
-		Bind(dbx.Params{"insertGuard": settingsLocalePreferenceInsertGuardName, "updateGuard": settingsLocalePreferenceUpdateGuardName}).
+		AND name IN ({:insertGuard}, {:updateGuard}, {:insertExtension}, {:updateExtension})`).
+		Bind(dbx.Params{
+			"insertGuard": settingsLocalePreferenceInsertGuardName, "updateGuard": settingsLocalePreferenceUpdateGuardName,
+			"insertExtension": settingsLocaleExtensionInsertGuardName, "updateExtension": settingsLocaleExtensionUpdateGuardName,
+		}).
 		All(&guards); err != nil {
 		return err
 	}
-	if len(guards) != 2 {
-		return errors.New("missing settings locale insert or update trigger")
-	}
-	// 两条 trigger 在同一事务替换，跨代组合不能当作一次正常升级的中间状态。
+	// 整组 trigger 在同一事务替换，跨代组合不能当作一次正常升级的中间状态。
+checkVersion:
 	for _, statements := range accepted {
-		if normalizeLocaleGuardSQL(guards[0].SQL) == normalizeLocaleGuardSQL(statements[guards[0].Name]) &&
-			normalizeLocaleGuardSQL(guards[1].SQL) == normalizeLocaleGuardSQL(statements[guards[1].Name]) {
-			return nil
+		if len(guards) != len(statements) {
+			continue
 		}
+		for _, guard := range guards {
+			if normalizeLocaleGuardSQL(guard.SQL) != normalizeLocaleGuardSQL(statements[guard.Name]) {
+				continue checkVersion
+			}
+		}
+		return nil
 	}
 	return errors.New("settings locale trigger definitions do not match a single supported version")
 }
@@ -312,7 +329,7 @@ func replaceSettingsLocalePreferenceGuardV3(app core.App) error {
 	if err := dropSettingsLocalePreferenceGuards(app); err != nil {
 		return err
 	}
-	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardSQL)
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardV3SQL)
 }
 
 func migrationStringField(fields map[string]json.RawMessage, key string) (string, bool) {

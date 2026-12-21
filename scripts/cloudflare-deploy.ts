@@ -282,14 +282,18 @@ export function exclusiveMigrationTriggerDefinitions(names: readonly string[]): 
   return definitions;
 }
 
-// 数据校验与运行时共享语言集合；trigger 仍单独对照不可变迁移全文，新增语言不能悄悄绕过数据库升级。
+// v0.3.40 校验 JSON 里的语言白名单。法语只允许以 auto 和扩展列的组合落盘，不能直接写进 JSON。
+const jsonLocales = LOCALE_PREFERENCES.filter((locale) => locale !== "fr-FR");
 export const settingsLocaleInvariantQuery = `SELECT COUNT(*) AS count FROM settings WHERE CASE
   WHEN json_valid(settings_json) = 0 THEN 1
   WHEN json_type(settings_json) IS NOT 'object' THEN 1
   WHEN EXISTS (SELECT 1 FROM json_each(settings_json) GROUP BY key HAVING COUNT(*) > 1) THEN 1
   WHEN json_type(settings_json, '$.locale') IS NOT NULL THEN 1
   WHEN json_type(settings_json, '$.localePreference') IS NOT 'text' THEN 1
-  WHEN json_extract(settings_json, '$.localePreference') NOT IN (${LOCALE_PREFERENCES.map((locale) => `'${locale.replaceAll("'", "''")}'`).join(", ")}) THEN 1
+  WHEN json_extract(settings_json, '$.localePreference') NOT IN (${jsonLocales.map((locale) => `'${locale.replaceAll("'", "''")}'`).join(", ")}) THEN 1
+  WHEN locale_extension IS NOT NULL AND (
+    locale_extension <> 'fr-FR' OR json_extract(settings_json, '$.localePreference') <> 'auto'
+  ) THEN 1
   ELSE 0 END = 1`;
 
 /** 同名 trigger 也必须逐定义一致，marker 和对象数量都不能证明数据库 guard 未被弱化。 */

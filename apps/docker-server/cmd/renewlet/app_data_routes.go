@@ -143,7 +143,7 @@ func handleSettingsUpdate(app core.App, e *core.RequestEvent) error {
 				return err
 			}
 		} else {
-			record.Set("settings", next)
+			setSettingsRecord(record, next)
 			if err := txApp.Save(record); err != nil {
 				return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 			}

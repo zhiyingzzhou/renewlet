@@ -9,12 +9,26 @@ import (
 )
 
 func TestSettingsLocalePreferenceGuardAllowListMatchesSupportedLocales(t *testing.T) {
-	expected := []string{"'" + string(autoLocalePreference) + "'"}
-	for _, locale := range supportedAppLocales {
-		expected = append(expected, "'"+string(locale)+"'")
+	app := newSchemaTestApp(t)
+	if err := ensureSchema(app); err != nil {
+		t.Fatal(err)
 	}
-	if got, want := settingsLocalePreferenceGuardAllowList, strings.Join(expected, ", "); got != want {
-		t.Fatalf("guard allow-list = %s, want %s; add a new guard migration when supported locales change", got, want)
+	user := createSchemaTestUser(t, app, "locale-guard-supported@example.com")
+	record, err := createSettingsRecord(app, user.Id, defaultAppSettings())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, locale := range supportedAppLocales {
+		settings := defaultAppSettings()
+		settings.LocalePreference = string(locale)
+		setSettingsRecord(record, settings)
+		if err := app.Save(record); err != nil {
+			t.Fatalf("store %s: %v", locale, err)
+		}
+		got, err := currentUserSettings(app, user)
+		if err != nil || got.LocalePreference != string(locale) {
+			t.Fatalf("round-trip %s: got %q, error %v", locale, got.LocalePreference, err)
+		}
 	}
 }
 
@@ -49,8 +63,8 @@ func TestSettingsLocalePreferenceGuardUpgradesLegacyTrigger(t *testing.T) {
 	if err := insert("upgraded_ru", `{"localePreference":"ru-RU"}`); err != nil {
 		t.Fatalf("current guard should accept ru-RU, got %v", err)
 	}
-	if err := insert("upgraded_fr", `{"localePreference":"fr-FR"}`); err != nil {
-		t.Fatalf("current guard should accept fr-FR, got %v", err)
+	if err := insert("upgraded_fr", `{"localePreference":"fr-FR"}`); err == nil || !strings.Contains(err.Error(), "SETTINGS_LOCALE_CONTRACT_INVALID") {
+		t.Fatalf("current guard should reject inline fr-FR, got %v", err)
 	}
 	if err := insert("upgraded_de", `{"localePreference":"de-DE"}`); err == nil || !strings.Contains(err.Error(), "SETTINGS_LOCALE_CONTRACT_INVALID") {
 		t.Fatalf("current guard should still reject unsupported locales, got %v", err)
@@ -81,6 +95,7 @@ func seedSettingsLocalePreferenceGuardV1(t *testing.T, app core.App) {
 	if err := ensureSchema(app); err != nil {
 		t.Fatal(err)
 	}
+	removeSettingsLocaleExtensionGuards(t, app)
 	for name, statement := range settingsLocalePreferenceGuardV1SQL {
 		if _, err := app.DB().NewQuery("DROP TRIGGER IF EXISTS " + name).Execute(); err != nil {
 			t.Fatal(err)
@@ -129,6 +144,7 @@ func TestSettingsLocalePreferenceGuardV2MarkerFailureRollsBackAndRetries(t *test
 		}
 	}
 	// v2 账本一旦提交，退回完整 v1 定义也属于漂移，不能因 v1 的过渡复核被接受。
+	removeSettingsLocaleExtensionGuards(t, app)
 	if _, err := app.DB().NewQuery("DELETE FROM " + schemaDataMigrationsTable + " WHERE name = {:name}").
 		Bind(dbx.Params{"name": settingsLocalePreferenceGuardV3MigrationName}).Execute(); err != nil {
 		t.Fatal(err)

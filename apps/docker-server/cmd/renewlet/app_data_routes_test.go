@@ -140,6 +140,7 @@ func TestSettingsFrenchPreferenceRoundTrip(t *testing.T) {
 	user, token := createRouteTestUser(t, app, "settings-french-locale")
 	for _, step := range []struct{ method, locale, payload, want string }{
 		{http.MethodPut, "en-US", `{"localePreference":"fr-FR"}`, "fr-FR"},
+		{http.MethodPut, "zh-CN", `{"monthlyBudget":"55"}`, "fr-FR"},
 		{http.MethodGet, "zh-CN", "", "fr-FR"},
 		{http.MethodPut, "fr-FR", `{"localePreference":"auto"}`, "auto"},
 		{http.MethodGet, "fr-FR", "", "auto"},

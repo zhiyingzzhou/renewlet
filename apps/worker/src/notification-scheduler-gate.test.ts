@@ -88,7 +88,7 @@ describe("Cloudflare notification scheduler gate", () => {
     let finalizations = 0;
     const env = fakeEnv(({ sql, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) return { settings_json: JSON.stringify(settings({ enabledChannels: phase === "skip" ? [] : ["webhook"] })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: phase === "skip" ? [] : ["webhook"] })) };
       if (method === "first" && sql.includes("FROM subscription_scheduler_state")) return { ...schedulerState(0), auto_renew_count: 0 };
       if (method === "all" && sql.includes("FROM subscriptions")) return d1All([subscriptionRow("sub_due", { user_id: "usr_due", start_date: "2026-01-01", next_billing_date: "2026-01-10", reminder_days: 1 })]);
       if (method === "first" && sql.includes("FROM notification_jobs")) return {
@@ -118,8 +118,8 @@ describe("Cloudflare notification scheduler gate", () => {
     const subscriptionQueries: string[] = [];
     const env = fakeEnv(({ sql, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings()) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings()) };
       }
       if (method === "first" && sql.includes("FROM subscription_scheduler_state")) return schedulerState(1);
       if (method === "first" && sql.includes("SUM(CASE WHEN auto_renew")) return { auto_renew_count: 0, repeat_reminder_count: 1 };
@@ -146,8 +146,8 @@ describe("Cloudflare notification scheduler gate", () => {
     let schedulerRefreshCount = 0;
     const env = fakeEnv(({ sql, method }) => {
       if (method === "all" && sql.includes("FROM subscription_scheduler_state AS scheduler")) return d1All([{ user_id: "usr_due" }]);
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({ enabledChannels: ["webhook"] })) };
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({ enabledChannels: ["webhook"] })) };
       }
       if (method === "first" && sql.includes("FROM subscription_scheduler_state")) return schedulerState(0);
       if (method === "all" && sql.includes("UNION") && sql.includes("cost_sharing_next_collection_reminder_date")) return d1All([]);

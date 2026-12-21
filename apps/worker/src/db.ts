@@ -257,14 +257,37 @@ export async function enabledAdminCount(env: Env): Promise<number> {
   return row?.count ?? 0;
 }
 
-/** 后台读取没有设备语言；缺行只返回 auto 默认值，不替账号持久化任何请求语言。 */
-export async function getSettings(env: Env, userId: string): Promise<ApiAppSettings> {
-  return settingsFromRowJson(await getStoredSettingsJson(env, userId));
+interface StoredSettingsRow {
+  settings_json: string;
+  locale_extension: string | null;
 }
 
-export async function getStoredSettingsJson(env: Env, userId: string): Promise<string | null> {
-  const row = await env.DB.prepare("SELECT settings_json FROM settings WHERE user_id = ? LIMIT 1").bind(userId).first<{ settings_json: string }>();
-  return row?.settings_json ?? null;
+export function encodeSettingsLocale(localePreference: ApiAppSettings["localePreference"]) {
+  return localePreference === "fr-FR"
+    ? { localePreference: "auto", locale_extension: localePreference } as const
+    : { localePreference, locale_extension: null } as const;
+}
+
+export async function getStoredSettingsRow(env: Env, userId: string): Promise<StoredSettingsRow | null> {
+  return env.DB.prepare("SELECT settings_json, locale_extension FROM settings WHERE user_id = ? LIMIT 1")
+    .bind(userId).first<StoredSettingsRow>();
+}
+
+/** 0050 将法语保存在同一账号的扩展列，v0.3.40 只会读到 auto。先校验基础设置，禁止扩展掩盖损坏或冲突的偏好。 */
+export function settingsFromRow(row: StoredSettingsRow | null): ApiAppSettings {
+  if (row === null) return createDefaultAppSettings();
+  const settings = normalizeSettingsJson(row.settings_json);
+  if (settings.localePreference === "fr-FR") throw new Error("Invalid inline settings locale");
+  if (row.locale_extension === null) return settings;
+  if (settings.localePreference !== "auto" || row.locale_extension !== "fr-FR") {
+    throw new Error("Invalid settings locale extension");
+  }
+  return { ...settings, localePreference: row.locale_extension };
+}
+
+/** 后台读取没有设备语言；缺行只返回 auto 默认值，不替账号持久化任何请求语言。 */
+export async function getSettings(env: Env, userId: string): Promise<ApiAppSettings> {
+  return settingsFromRow(await getStoredSettingsRow(env, userId));
 }
 
 /** 集合只消费时区投影，不加载通知/备份凭据；每次按 owner 读取，设置修改会在下一请求生效。 */
@@ -284,8 +307,8 @@ export async function getSettingsTimezone(env: Env, userId: string): Promise<str
 
 /** 首次补建 settings 固定写 auto；ON CONFLICT 后回读可承接并发登录已经创建的账号设置。 */
 export async function ensureSettings(env: Env, userId: string): Promise<ApiAppSettings> {
-  const existing = await getStoredSettingsJson(env, userId);
-  if (existing !== null) return normalizeSettingsJson(existing);
+  const existing = await getStoredSettingsRow(env, userId);
+  if (existing !== null) return settingsFromRow(existing);
 
   const defaults = createDefaultAppSettings();
   const timestamp = nowIso();
@@ -299,21 +322,26 @@ export async function ensureSettings(env: Env, userId: string): Promise<ApiAppSe
 }
 
 export async function writeSettingsBatch(
-  env: Env, userId: string, originalJson: string | null, settings: ApiAppSettings, related: D1PreparedStatement[],
+  env: Env, userId: string, original: StoredSettingsRow | null, settings: ApiAppSettings, related: D1PreparedStatement[],
 ): Promise<boolean> {
   const timestamp = nowIso();
-  // 比较原始 JSON 可覆盖同毫秒并发和缺字段的旧记录。抢占失败须在 SQL 内中断整个 batch，避免调度镜像或导入数据单独提交。
+  const validated = appSettingsSchema.parse(settings);
+  const { localePreference, locale_extension } = encodeSettingsLocale(validated.localePreference);
+  const stored = JSON.stringify({ ...validated, localePreference });
+  // auto 与法语可能只有扩展列不同，必须在同一次写入比较两列原值。冲突中断整个 batch，避免调度镜像或导入数据单独提交。
   const write = env.DB.prepare(`
-    INSERT INTO settings (user_id, settings_json, created_at, updated_at)
-    VALUES (?1, CASE WHEN (SELECT settings_json FROM settings WHERE user_id = ?1) IS ?4
-      THEN ?2 ELSE json('SETTINGS_WRITE_CONFLICT') END, ?3, ?3)
-    ON CONFLICT(user_id) DO UPDATE SET settings_json = excluded.settings_json, updated_at = excluded.updated_at
-  `).bind(userId, JSON.stringify(appSettingsSchema.parse(settings)), timestamp, originalJson);
+    INSERT INTO settings (user_id, settings_json, created_at, updated_at, locale_extension)
+    VALUES (?1, CASE WHEN (SELECT settings_json, locale_extension FROM settings WHERE user_id = ?1) IS (?4, ?5)
+      THEN ?2 ELSE json('SETTINGS_WRITE_CONFLICT') END, ?3, ?3, ?6)
+    ON CONFLICT(user_id) DO UPDATE SET settings_json = excluded.settings_json,
+      locale_extension = excluded.locale_extension, updated_at = excluded.updated_at
+  `).bind(userId, stored, timestamp, original?.settings_json ?? null, original?.locale_extension ?? null, locale_extension);
   try {
     await env.DB.batch([write, ...related]);
     return true;
   } catch (error) {
-    if (await getStoredSettingsJson(env, userId) !== originalJson) return false;
+    const latest = await getStoredSettingsRow(env, userId);
+    if (latest?.settings_json !== original?.settings_json || latest?.locale_extension !== original?.locale_extension) return false;
     throw error;
   }
 }
@@ -323,7 +351,7 @@ export function normalizeSettingsJson(value: string): ApiAppSettings {
   return normalizeSettingsValue(JSON.parse(value) as unknown, createDefaultAppSettings());
 }
 
-/** 缺行使用 auto 默认值；只要 settings 行存在就严格解析，禁止把损坏或旧契约数据误判成缺行。 */
+/** 离线回填只消费 JSON 里的时区和调度字段。账号、通知和备份必须用 settingsFromRow 读出完整语言偏好。 */
 export function settingsFromRowJson(value: string | null | undefined): ApiAppSettings {
   return value == null ? createDefaultAppSettings() : normalizeSettingsJson(value);
 }

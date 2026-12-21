@@ -8,7 +8,7 @@ import {
   type ApiAppSettings,
 } from "@renewlet/shared/schemas/settings";
 import { mergeAppSettingsPatch } from "@renewlet/shared/settings-normalization";
-import { ensureSettings, getCustomConfig, getStoredSettingsJson, getTelegramBotBinding, putCustomConfig, settingsFromRowJson, writeSettingsBatch } from "./db";
+import { ensureSettings, getCustomConfig, getStoredSettingsRow, getTelegramBotBinding, putCustomConfig, settingsFromRow, writeSettingsBatch } from "./db";
 import { HttpError, readJson, requestLocale, successJson } from "./http";
 import { requireAuth } from "./auth";
 import { serverText } from "./server-i18n";
@@ -39,8 +39,8 @@ export async function updateSettings(request: Request, env: Env): Promise<Respon
   const { secretUpdates, ...publicPatch } = patch;
   // 两个页面同时提交时，基于最新设置重算一次 patch 和派生写；持续冲突交还表单，不能以过期快照返回保存成功。
   for (let attempt = 0; attempt < 2; attempt++) {
-    const original = await getStoredSettingsJson(env, auth.user.id);
-    const current = settingsFromRowJson(original);
+    const original = await getStoredSettingsRow(env, auth.user.id);
+    const current = settingsFromRow(original);
     const next = applySettingsSecretUpdates(mergeAppSettingsPatch(current, publicPatch), secretUpdates);
     await rejectInstalledTelegramBotSettingsChange(env, auth.user.id, current, next, locale);
     const statements: D1PreparedStatement[] = [];

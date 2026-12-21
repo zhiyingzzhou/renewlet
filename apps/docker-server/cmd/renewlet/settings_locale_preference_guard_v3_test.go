@@ -13,6 +13,7 @@ func seedSettingsLocalePreferenceGuardV2(t *testing.T, app core.App) {
 	if err := ensureSchema(app); err != nil {
 		t.Fatal(err)
 	}
+	removeSettingsLocaleExtensionGuards(t, app)
 	if err := replaceSettingsLocalePreferenceGuardV2(app); err != nil {
 		t.Fatal(err)
 	}
@@ -67,14 +68,15 @@ func TestSettingsLocalePreferenceGuardV3MarkerFailureRollsBackAndRetries(t *test
 	if err := app.DB().NewQuery("SELECT settings FROM settings WHERE id = 'existing_ru'").One(&stored); err != nil || stored.Settings != original {
 		t.Fatalf("v3 changed settings: got=%q err=%v", stored.Settings, err)
 	}
+	if err := verifySettingsLocalePreferenceGuard(app); err != nil {
+		t.Fatal(err)
+	}
+	seedSettingsLocalePreferenceGuardV3(t, app)
 	if err := update("fr-FR"); err != nil {
 		t.Fatal(err)
 	}
 	if err := update("de-DE"); err == nil || !strings.Contains(err.Error(), "SETTINGS_LOCALE_CONTRACT_INVALID") {
 		t.Fatalf("v3 guard accepted unsupported locale: %v", err)
-	}
-	if err := runSchemaDataMigrations(app); err != nil {
-		t.Fatalf("restart with fr-FR failed: %v", err)
 	}
 	if err := replaceSettingsLocalePreferenceGuardV2(app); err != nil {
 		t.Fatal(err)
@@ -113,7 +115,7 @@ func TestSettingsLocalePreferenceGuardV3ChecksCompleteDefinitions(t *testing.T) 
 			t.Fatal(err)
 		}
 	}
-	insert := settingsLocalePreferenceGuardSQL[settingsLocalePreferenceInsertGuardName]
+	insert := settingsLocalePreferenceGuardV3SQL[settingsLocalePreferenceInsertGuardName]
 	replaceInsert(insert)
 	if err := runSchemaDataMigrations(app); err == nil || !strings.Contains(err.Error(), settingsLocalePreferenceGuardV2MigrationName+" guard drift") {
 		t.Fatalf("v2 accepted mixed v2/v3 triggers: %v", err)
@@ -127,11 +129,9 @@ func TestSettingsLocalePreferenceGuardV3ChecksCompleteDefinitions(t *testing.T) 
 	if err := replaceSettingsLocalePreferenceGuardV2(app); err != nil {
 		t.Fatal(err)
 	}
-	if err := runSchemaDataMigrations(app); err != nil {
-		t.Fatal(err)
-	}
+	seedSettingsLocalePreferenceGuardV3(t, app)
 	replaceInsert(strings.Replace(insert, "BEFORE INSERT", "before   insert", 1))
-	if err := runSchemaDataMigrations(app); err != nil {
+	if err := verifySettingsLocalePreferenceGuardV3(app); err != nil {
 		t.Fatalf("formatting changed trigger comparison: %v", err)
 	}
 	for _, drift := range []string{"fr-fr", "fr-FR "} {

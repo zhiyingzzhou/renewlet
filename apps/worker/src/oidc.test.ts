@@ -20,6 +20,8 @@ describe("OIDC on D1", () => {
         ),
       );
       db.exec(readFileSync(new URL("../migrations/0048_oidc.sql", import.meta.url), "utf8"));
+      db.exec(readFileSync(new URL("../migrations/0049_exclusive_settings_locale_fr_fr.sql", import.meta.url), "utf8"));
+      db.exec(readFileSync(new URL("../migrations/0050_exclusive_settings_locale_extension.sql", import.meta.url), "utf8"));
       resetAccountSecurityKeyRingForTest();
       const bucket = {
         get: async () =>

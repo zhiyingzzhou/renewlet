@@ -16,7 +16,7 @@ import {
 import { customConfigSchema } from "@renewlet/shared/schemas/custom-config";
 import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
 import { mergeAppSettingsPatch } from "@renewlet/shared/settings-normalization";
-import { getStoredSettingsJson, listSubscriptions, newId, nowIso, parseJsonObject, settingsFromRowJson, toApiSubscription, writeSettingsBatch } from "./db";
+import { getStoredSettingsRow, listSubscriptions, newId, nowIso, parseJsonObject, settingsFromRow, toApiSubscription, writeSettingsBatch } from "./db";
 import { requestLocale, readJsonWithLimitAndSize, HttpError, successJson, type AppLocale } from "./http";
 import { serverText } from "./server-i18n";
 import { requireAuth } from "./auth";
@@ -80,8 +80,8 @@ async function applyImportRequest(request: Request, env: Env, metrics: { bodyByt
   const statements: D1PreparedStatement[] = [];
   const subscriptionMutations: SubscriptionDerivedMutation[] = [];
   const existingMatches = buildExistingImportMatches(existing);
-  const originalSettings = await getStoredSettingsJson(env, auth.user.id);
-  const settingsForRows = settingsFromRowJson(originalSettings);
+  const originalSettings = await getStoredSettingsRow(env, auth.user.id);
+  const settingsForRows = settingsFromRow(originalSettings);
   let finalSettingsForMirrors = settingsForRows;
   let scheduleSettingsChanged = false;
   if (body.payload.settings) {
