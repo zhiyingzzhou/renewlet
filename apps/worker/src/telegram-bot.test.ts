@@ -105,8 +105,8 @@ class TelegramBotTestStatement {
   }
 
   async first<T>(): Promise<T | null> {
-    if (this.sql.includes("SELECT settings_json FROM settings")) {
-      return { settings_json: this.state.settingsJson } as T;
+    if (this.sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+      return { locale_extension: null, settings_json: this.state.settingsJson } as T;
     }
     if (this.sql.includes("FROM telegram_bot_bindings") && this.sql.includes("WHERE user_id = ?")) {
       const userId = String(this.values[0]);
@@ -321,13 +321,13 @@ describe("Cloudflare Telegram Bot commands", () => {
     await telegramWebhook(webhookRequest(binding.id, SECRET_TOKEN, { update_id: 2, message: { chat: { id: 99999 }, text: "/subscriptions" } }), env, binding.id);
     expect(telegramCalls).toHaveLength(3);
     expect(binding.last_update_id).toBe(1);
-    expect(sqlSince(env, foreignQueryStart)).not.toContain("SELECT settings_json FROM settings");
+    expect(sqlSince(env, foreignQueryStart)).not.toContain("SELECT settings_json, locale_extension FROM settings");
     expect(sqlSince(env, foreignQueryStart)).not.toContain("UPDATE telegram_bot_bindings");
     const nonCommandQueryStart = env.__state.queries.length;
     await telegramWebhook(webhookRequest(binding.id, SECRET_TOKEN, { update_id: 2, message: { chat: { id: Number(CHAT_ID) }, text: "hello" } }), env, binding.id);
     expect(telegramCalls).toHaveLength(3);
     expect(binding.last_update_id).toBe(1);
-    expect(sqlSince(env, nonCommandQueryStart)).not.toContain("SELECT settings_json FROM settings");
+    expect(sqlSince(env, nonCommandQueryStart)).not.toContain("SELECT settings_json, locale_extension FROM settings");
     expect(sqlSince(env, nonCommandQueryStart)).not.toContain("UPDATE telegram_bot_bindings");
     await telegramWebhook(webhookRequest(binding.id, SECRET_TOKEN, { update_id: 3, message: { chat: { id: Number(CHAT_ID) }, text: "/subscriptions" } }), env, binding.id);
     expect(telegramCalls).toHaveLength(4);
@@ -337,7 +337,7 @@ describe("Cloudflare Telegram Bot commands", () => {
     await telegramWebhook(webhookRequest(binding.id, SECRET_TOKEN, { update_id: 4, message: { chat: { id: Number(CHAT_ID) }, text: "/due 30abc" } }), env, binding.id);
     expect(telegramCalls).toHaveLength(5);
     expect(String(telegramCalls[4]!.body["text"])).toContain("未来 30 天续费");
-    expect(countSql(sqlSince(env, dueQueryStart), "SELECT settings_json FROM settings")).toBe(1);
+    expect(countSql(sqlSince(env, dueQueryStart), "SELECT settings_json, locale_extension FROM settings")).toBe(1);
     await telegramWebhook(webhookRequest(binding.id, SECRET_TOKEN, { update_id: 5, message: { chat: { id: Number(CHAT_ID) }, text: "/due 367" } }), env, binding.id);
     expect(telegramCalls).toHaveLength(6);
     expect(String(telegramCalls[5]!.body["text"])).toContain("未来 366 天续费");

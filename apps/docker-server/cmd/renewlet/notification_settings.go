@@ -46,7 +46,7 @@ func createSettingsRecord(app core.App, userID string, settings appSettings) (*c
 	}
 	record := core.NewRecord(collection)
 	record.Set("user", userID)
-	record.Set("settings", settings)
+	setSettingsRecord(record, settings)
 	if err := app.Save(record); err != nil {
 		return nil, err
 	}
@@ -99,7 +99,41 @@ func currentUserSettingsWithPatch(app core.App, user *core.Record, patch json.Ra
 
 func settingsFromRecord(record *core.Record) (appSettings, error) {
 	// 排他迁移后，存在的 settings 记录必须满足数据库契约；静默回落会掩盖漂移并以默认值执行后台任务。
-	return settingsFromValue(record.Get("settings"))
+	settings, err := settingsFromValue(record.Get("settings"))
+	if err != nil {
+		return appSettings{}, err
+	}
+	extension := record.GetString("localeExtension")
+	if !validStoredLocalePreference(settings.LocalePreference, extension) {
+		return appSettings{}, errors.New("APP_LOCALE_PREFERENCE_UNSUPPORTED")
+	}
+	if extension != "" {
+		settings.LocalePreference = extension
+	}
+	return settings, nil
+}
+
+func validStoredLocalePreference(preference, extension string) bool {
+	if extension != "" {
+		return preference == string(autoLocalePreference) && extension == string(preferenceFrFR)
+	}
+	switch appLocalePreference(preference) {
+	case autoLocalePreference, preferenceZhCN, preferenceEnUS, preferenceRuRU:
+		return true
+	default:
+		return false
+	}
+}
+
+// 写入的是合并后的完整偏好。新端显式选择 auto 也要清空扩展，不能仅比较旧端可见的 JSON 值。
+func setSettingsRecord(record *core.Record, settings appSettings) {
+	extension := ""
+	if settings.LocalePreference == string(preferenceFrFR) {
+		extension = settings.LocalePreference
+		settings.LocalePreference = string(autoLocalePreference)
+	}
+	record.Set("localeExtension", extension)
+	record.Set("settings", settings)
 }
 
 func settingsFromValue(value interface{}) (appSettings, error) {

@@ -26,7 +26,7 @@ func seedDemoSettings(app core.App, userID string) error {
 	settings.EnabledChannels = []string{}
 	record := core.NewRecord(collection)
 	record.Set("user", userID)
-	record.Set("settings", settings)
+	setSettingsRecord(record, settings)
 	return app.Save(record)
 }
 

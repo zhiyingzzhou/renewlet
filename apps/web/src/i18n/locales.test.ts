@@ -49,7 +49,10 @@ describe("locales", () => {
     expect(normalizeLocale("zh")).toBe("zh-CN");
     expect(normalizeLocale("zh-Hant-HK")).toBe("zh-CN");
     expect(normalizeLocale("en-GB")).toBe("en-US");
-    expect(normalizeLocale("fr-FR")).toBe("en-US");
+    expect(normalizeLocale("fr")).toBe("fr-FR");
+    expect(normalizeLocale("fr-CA")).toBe("fr-FR");
+    expect(normalizeLocale("fr_BE")).toBe("fr-FR");
+    expect(normalizeLocale("de-DE")).toBe("en-US");
   });
 
   it("detects Chinese browser locale before falling back to English", () => {
@@ -67,9 +70,18 @@ describe("locales", () => {
     expect(detectBrowserLocale()).toBe("en-US");
   });
 
-  it("falls back to English when the first browser language is not Chinese", () => {
+  it("detects French browser locale before falling back to English", () => {
     localStorage.clear();
-    stubNavigatorLanguages(["fr-FR", "zh-CN"], "fr-FR");
+    stubNavigatorLanguages(["fr-CA", "zh-CN"], "zh-CN");
+
+    expect(detectBrowserLocale()).toBe("fr-FR");
+    expect(getInitialLocale()).toBe("fr-FR");
+    expect(localeForPreference("auto")).toBe("fr-FR");
+  });
+
+  it("falls back to English when the first browser language is unsupported", () => {
+    localStorage.clear();
+    stubNavigatorLanguages(["de-DE", "zh-CN"], "de-DE");
 
     expect(detectBrowserLocale()).toBe("en-US");
     expect(getInitialLocale()).toBe("en-US");

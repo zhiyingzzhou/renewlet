@@ -40,6 +40,10 @@
     "ru-RU": {
       "label": "Russian (русский язык)",
       "nativeInstruction": "Поле notes.value (source=suggested) должно быть написано на русском языке; не переходи на английский из-за названия сервиса или сайта."
+    },
+    "fr-FR": {
+      "label": "French (français)",
+      "nativeInstruction": "Le champ notes.value (source=suggested) doit être rédigé en français ; ne repassez pas à l'anglais parce que le nom du service ou le site est dans une autre langue."
     }
   },
   "examples": [

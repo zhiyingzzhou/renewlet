@@ -1,0 +1,499 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:25
+msgid "auth.mfaCodePlaceholder"
+msgstr "Code à 6 chiffres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:26
+msgid "auth.mfaRecoveryPlaceholder"
+msgstr "XXXX-XXXX-XXXX"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:83
+msgid "passwordReset.passwordMismatch"
+msgstr "Les mots de passe ne correspondent pas"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:19
+msgid "auth.turnstileFailed"
+msgstr "La vérification humaine a échoué. Veuillez réessayer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:94
+msgid "auth.oidcLogin"
+msgstr "Utiliser l'authentification unique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:21
+msgid "auth.mfaSubtitle"
+msgstr "Utilisez un code d'authentificateur ou un code de récupération pour continuer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:12
+msgid "auth.passkeyLogin"
+msgstr "Se connecter avec une clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:74
+msgid "passwordReset.newSubtitle"
+msgstr "Terminez la réinitialisation du mot de passe depuis le lien reçu par e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:92
+msgid "passwordReset.saveNew"
+msgstr "Enregistrer le nouveau mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:86
+msgid "passwordReset.changeFailed"
+msgstr "Échec de la modification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:87
+msgid "passwordReset.changeFailedDescription"
+msgstr "La modification a échoué. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:42
+msgid "auth.heroAnalyzeSpending"
+msgstr "Analysez l'évolution de vos dépenses et optimisez vos abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:49
+msgid "setup.subtitle"
+msgstr "Créez le premier compte administrateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:53
+msgid "setup.createAdmin"
+msgstr "Créer l'administrateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:48
+msgid "setup.title"
+msgstr "Initialiser Renewlet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:55
+msgid "setup.failed"
+msgstr "Échec de l'initialisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:56
+msgid "setup.failedDescription"
+msgstr "L'initialisation a échoué. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:50
+msgid "setup.completedTitle"
+msgstr "Initialisation terminée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:44
+msgid "auth.setupAdminLink"
+msgstr "initialiser l'administrateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:41
+msgid "auth.heroRenewalReminder"
+msgstr "Recevez un rappel avant chaque renouvellement, pour ne rien laisser passer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:52
+msgid "setup.goToLogin"
+msgstr "Aller à la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:71
+msgid "passwordReset.sending"
+msgstr "Envoi…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:64
+msgid "passwordReset.sendFailed"
+msgstr "Échec de l'envoi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:72
+msgid "passwordReset.sendLink"
+msgstr "Envoyer le lien de réinitialisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:45
+msgid "setup.name"
+msgstr "Nom"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:68
+msgid "passwordReset.successMessage"
+msgstr "Si cette adresse existe, un lien de réinitialisation lui sera envoyé. Consultez votre boîte de réception."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:20
+msgid "auth.mfaTitle"
+msgstr "Terminez la vérification de connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:6
+msgid "auth.password"
+msgstr "Mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:85
+msgid "passwordReset.passwordUpdatedWithNextLogin"
+msgstr "Mot de passe mis à jour. Utilisez le nouveau mot de passe lors de votre prochaine connexion."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:77
+msgid "passwordReset.updatedLogin"
+msgstr "Mot de passe mis à jour. Connectez-vous avec le nouveau mot de passe."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:31
+msgid "auth.mfaRequiredDescription"
+msgstr "Votre mot de passe a été accepté. Terminez l'étape suivante de vérification."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:89
+msgid "passwordReset.passwordMinShort"
+msgstr "Le mot de passe doit contenir au moins 8 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:59
+msgid "setup.validation.passwordLength"
+msgstr "Le mot de passe doit contenir au moins 8 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:96
+msgid "auth.oidcPasswordError"
+msgstr "Le mot de passe actuel est incorrect."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:66
+msgid "passwordReset.smtpUnavailable1"
+msgstr "La réinitialisation du mot de passe par e-mail n'est pas activée pour ce déploiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:7
+msgid "auth.forgotPassword"
+msgstr "Mot de passe oublié ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:23
+msgid "auth.mfaRecoveryCode"
+msgstr "Code de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:60
+msgid "passwordReset.forgotTitle"
+msgstr "Mot de passe oublié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:98
+msgid "auth.oidcExpired"
+msgstr "Cette demande a expiré. Veuillez recommencer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:78
+msgid "passwordReset.newPassword"
+msgstr "Nouveau mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:81
+msgid "passwordReset.passwordLength"
+msgstr "Le nouveau mot de passe doit contenir au moins 8 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:101
+msgid "auth.oidcFailed"
+msgstr "L'authentification unique n'a pas abouti. Vérifiez les paramètres du fournisseur et la connexion HTTPS publique, puis réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:47
+msgid "setup.displayName"
+msgstr "Nom affiché"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:8
+msgid "auth.showPassword"
+msgstr "Afficher le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:37
+msgid "auth.welcomeBack"
+msgstr "Bon retour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:17
+msgid "auth.turnstileLoading"
+msgstr "Chargement de la vérification humaine…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:13
+msgid "auth.passkeyLoggingIn"
+msgstr "Vérification de la clé d'accès…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:10
+msgid "auth.login"
+msgstr "Se connecter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:11
+msgid "auth.loggingIn"
+msgstr "Connexion…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:38
+msgid "auth.loginSubtitle"
+msgstr "Connectez-vous pour continuer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:14
+msgid "auth.loginFailed"
+msgstr "Échec de la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:46
+msgid "setup.loginEmail"
+msgstr "Adresse e-mail de connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:79
+msgid "passwordReset.confirmPassword"
+msgstr "Confirmer le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:54
+msgid "setup.adminCreated"
+msgstr "Administrateur créé. Connectez-vous avec votre adresse e-mail."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:84
+msgid "passwordReset.passwordHelp"
+msgstr "Au moins 8 caractères. Lettres, chiffres et symboles recommandés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:15
+msgid "auth.rememberEmail"
+msgstr "Mémoriser l'adresse e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:73
+msgid "passwordReset.newTitle"
+msgstr "Définir un nouveau mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:95
+msgid "auth.oidcUnlinked"
+msgstr "Connectez-vous comme d'habitude, puis associez cette identité dans Paramètres → Compte."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:93
+msgid "auth.loginRequired"
+msgstr "Veuillez d'abord vous connecter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:82
+msgid "passwordReset.confirmRequired"
+msgstr "Saisissez à nouveau le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:16
+msgid "auth.turnstileRequired"
+msgstr "Veuillez terminer la vérification humaine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:100
+msgid "auth.oidcInvalid"
+msgstr "Vérifiez l'URL de l'émetteur, l'identifiant client et le secret. Saisissez à nouveau le secret si vous changez l'émetteur ou le client."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:51
+msgid "setup.completedDescription"
+msgstr "Connectez-vous avec votre adresse e-mail."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:65
+msgid "passwordReset.sendFailedDescription"
+msgstr "L'envoi a échoué. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:67
+msgid "passwordReset.smtpUnavailable2"
+msgstr "Demandez à un administrateur de réinitialiser le mot de passe dans la gestion des utilisateurs."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:32
+msgid "auth.mfaInvalidTotp"
+msgstr "Saisissez un code à 6 chiffres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:36
+msgid "auth.validation.passwordRequired"
+msgstr "Saisissez votre mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:88
+msgid "passwordReset.currentRequired"
+msgstr "Saisissez le mot de passe actuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:33
+msgid "auth.mfaInvalidRecovery"
+msgstr "Saisissez un code de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:80
+msgid "passwordReset.passwordRequired"
+msgstr "Saisissez un nouveau mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:57
+msgid "setup.validation.nameRequired"
+msgstr "Saisissez un nom affiché"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:35
+msgid "auth.validation.emailInvalid"
+msgstr "Saisissez une adresse e-mail valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:58
+msgid "setup.validation.emailInvalid"
+msgstr "Saisissez une adresse e-mail valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:63
+msgid "passwordReset.emailInvalid"
+msgstr "Saisissez une adresse e-mail valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:34
+msgid "auth.validation.emailRequired"
+msgstr "Saisissez votre adresse e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:62
+msgid "passwordReset.emailRequired"
+msgstr "Saisissez votre adresse e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:99
+msgid "auth.oidcOrigin"
+msgstr "Utilisez l'adresse HTTPS du site enregistrée."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:76
+msgid "passwordReset.tokenMissing2"
+msgstr "Demandez une nouvelle réinitialisation, ou vérifiez que le lien de l'e-mail n'a pas été tronqué."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:91
+msgid "passwordReset.resetFailedDescription"
+msgstr "La réinitialisation a échoué. Veuillez demander un nouveau lien."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:22
+msgid "auth.mfaTotp"
+msgstr "Code d'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:39
+msgid "auth.heroTitle"
+msgstr "Gérez tous vos abonnements en toute simplicité"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:70
+msgid "passwordReset.emailHelp"
+msgstr "Saisissez votre adresse e-mail de connexion et nous vous enverrons un lien de réinitialisation à usage unique."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:97
+msgid "auth.oidcConflict"
+msgstr "Cette identité ou ce compte est déjà associé. Vérifiez d'abord le lien existant."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:40
+msgid "auth.heroTrackCosts"
+msgstr "Suivez le coût de chaque abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:61
+msgid "passwordReset.forgotSubtitle"
+msgstr "Recevoir un lien de réinitialisation par e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:5
+msgid "auth.email"
+msgstr "E-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:90
+msgid "passwordReset.resetFailed"
+msgstr "Échec de la réinitialisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:75
+msgid "passwordReset.tokenMissing1"
+msgstr "Le lien de réinitialisation n'a pas de jeton, le nouveau mot de passe ne peut pas être défini."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:69
+msgid "passwordReset.successHint"
+msgstr "Le lien est valable 1 heure. S'il n'arrive pas, réessayez plus tard ou consultez les courriers indésirables."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:9
+msgid "auth.hidePassword"
+msgstr "Masquer le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:30
+msgid "auth.mfaRequired"
+msgstr "Vérification de connexion requise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:43
+msgid "auth.firstDeploy"
+msgstr "Premier déploiement ? Rendez-vous sur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:28
+msgid "auth.mfaVerifying"
+msgstr "Vérification…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:29
+msgid "auth.mfaFailed"
+msgstr "Échec de la vérification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:18
+msgid "auth.turnstileExpired"
+msgstr "La vérification a expiré. Veuillez la refaire."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:27
+msgid "auth.mfaVerify"
+msgstr "Vérifier et se connecter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/auth.ts:24
+msgid "auth.mfaCode"
+msgstr "Code"

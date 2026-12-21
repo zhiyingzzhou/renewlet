@@ -10,7 +10,7 @@ export function openDerivedStateDatabase(): { db: DatabaseSync; env: Env } {
   db.exec(`
     PRAGMA foreign_keys = ON;
     CREATE TABLE users (id TEXT PRIMARY KEY);
-    CREATE TABLE settings (user_id TEXT PRIMARY KEY, settings_json TEXT NOT NULL);
+    CREATE TABLE settings (user_id TEXT PRIMARY KEY, settings_json TEXT NOT NULL, locale_extension TEXT);
     CREATE TABLE subscriptions (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

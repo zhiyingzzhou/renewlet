@@ -46,7 +46,7 @@ function envFixture(row: SubscriptionRow | null) {
                 repeat_reminder_count: subscriptionRepeatReminderContribution(row),
               };
             }
-            if (sql.includes("SELECT settings_json FROM settings")) {
+            if (sql.includes("SELECT settings_json, locale_extension FROM settings")) {
               return null;
             }
             if (sql.includes("FROM subscription_scheduler_state")) {

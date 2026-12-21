@@ -64,6 +64,7 @@ func TestCloudBackupExportSettingsMapsLocalePreferenceToV1(t *testing.T) {
 		{preference: string(preferenceZhCN), wantLocale: string(preferenceZhCN)},
 		{preference: string(preferenceEnUS), wantLocale: string(preferenceEnUS)},
 		{preference: string(preferenceRuRU), wantLocale: string(preferenceRuRU)},
+		{preference: string(preferenceFrFR), wantLocale: string(preferenceFrFR)},
 	} {
 		t.Run(test.preference, func(t *testing.T) {
 			app := newSchemaTestApp(t)

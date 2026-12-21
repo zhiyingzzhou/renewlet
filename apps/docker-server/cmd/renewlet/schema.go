@@ -397,6 +397,10 @@ func ensureSettingsCollection(app core.App, users *core.Collection) error {
 		if err := upsertField(c, &core.JSONField{Name: "settings", MaxSize: 65536}); err != nil {
 			return err
 		}
+		// v0.3.40 严格解码并整包回写 settings JSON，但会保留已注册的同表字段。扩展偏好仅通过产品 API 合并读写。
+		if err := upsertField(c, &core.SelectField{Name: "localeExtension", Hidden: true, MaxSelect: 1, Values: []string{string(preferenceFrFR)}}); err != nil {
+			return err
+		}
 		if err := ensureAutodates(c); err != nil {
 			return err
 		}

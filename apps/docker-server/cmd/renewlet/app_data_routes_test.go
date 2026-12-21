@@ -131,6 +131,33 @@ func TestSettingsUpdateCreatesAutoDefaultsRegardlessOfRequestLocale(t *testing.T
 	}
 }
 
+func TestSettingsFrenchPreferenceRoundTrip(t *testing.T) {
+	app := newSchemaTestApp(t)
+	if err := ensureSchema(app); err != nil {
+		t.Fatal(err)
+	}
+	registerRecordHooks(app)
+	user, token := createRouteTestUser(t, app, "settings-french-locale")
+	for _, step := range []struct{ method, locale, payload, want string }{
+		{http.MethodPut, "en-US", `{"localePreference":"fr-FR"}`, "fr-FR"},
+		{http.MethodPut, "zh-CN", `{"monthlyBudget":"55"}`, "fr-FR"},
+		{http.MethodGet, "zh-CN", "", "fr-FR"},
+		{http.MethodPut, "fr-FR", `{"localePreference":"auto"}`, "auto"},
+		{http.MethodGet, "fr-FR", "", "auto"},
+	} {
+		result := serveTestRequestWithHeaders(t, app, step.method, "/api/app/settings", step.payload, token, map[string]string{
+			"X-Renewlet-Locale": step.locale,
+		})
+		if result.Code != http.StatusOK {
+			t.Fatalf("%s settings: %d %s", step.method, result.Code, result.Body.String())
+		}
+		body := decodeAPISuccessDataForTest[settingsResponse](t, result.Body.Bytes())
+		if got := settingsRecordLocalePreference(t, app, user.Id); got != step.want || body.Settings.LocalePreference != step.want {
+			t.Fatalf("%s settings: persisted=%q response=%q want=%q", step.method, got, body.Settings.LocalePreference, step.want)
+		}
+	}
+}
+
 func TestSettingsUpdateRejectsUnsupportedOrLegacyLocaleWithoutCreatingRecord(t *testing.T) {
 	app := newSchemaTestApp(t)
 	if err := ensureSchema(app); err != nil {
@@ -139,7 +166,7 @@ func TestSettingsUpdateRejectsUnsupportedOrLegacyLocaleWithoutCreatingRecord(t *
 	registerRecordHooks(app)
 	user, token := createRouteTestUser(t, app, "settings-invalid-locale")
 
-	update := serveTestRequestWithHeaders(t, app, http.MethodPut, "/api/app/settings", `{"localePreference":"fr-FR"}`, token, map[string]string{
+	update := serveTestRequestWithHeaders(t, app, http.MethodPut, "/api/app/settings", `{"localePreference":"de-DE"}`, token, map[string]string{
 		"X-Renewlet-Locale": "zh-CN",
 	})
 	if update.Code != http.StatusBadRequest {

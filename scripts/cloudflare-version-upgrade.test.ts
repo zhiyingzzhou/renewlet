@@ -7,6 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { runBackfill } from "./backfill-cloudflare-subscription-derived-state";
 import { boundedSubscriptionCollectionQueryPlan, subscriptionCollectionPageQueryPlan } from "../apps/worker/src/subscription-list-filters";
+import { encodeSettingsLocale, settingsFromRow } from "../apps/worker/src/db";
 import { LOCALE_PREFERENCES } from "@renewlet/shared/i18n-config";
 import {
   assertD1TriggerDefinitions,
@@ -412,12 +413,17 @@ function assertCurrentLocaleContract(db: DatabaseSync): void {
   // 使用固定历史库的真实账号试写新语言；回滚试写，后续幂等与事实核对仍基于原数据。
   db.exec("BEGIN");
   try {
-    const update = db.prepare("UPDATE settings SET settings_json = json_set(settings_json, '$.localePreference', ?) WHERE user_id = ?");
+    const update = db.prepare(`UPDATE settings SET settings_json = json_set(settings_json, '$.localePreference', ?),
+      locale_extension = ? WHERE user_id = ? RETURNING settings_json, locale_extension`);
     for (const locale of LOCALE_PREFERENCES) {
-      update.run(locale, userId);
+      const stored = encodeSettingsLocale(locale);
+      const row = update.get(stored.localePreference, stored.locale_extension, userId) as
+        { settings_json: string; locale_extension: string | null } | undefined;
+      assert.ok(row);
+      assert.equal(settingsFromRow(row).localePreference, locale);
       assert.equal(db.prepare(settingsLocaleInvariantQuery).get()?.["count"], 0);
     }
-    assert.throws(() => update.run("fr-FR", userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+    assert.throws(() => update.get("de-DE", null, userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
     assert.throws(() => db.prepare("UPDATE settings SET settings_json = ? WHERE user_id = ?")
       .run('{"locale":"ru-RU"}', userId), /SETTINGS_LOCALE_CONTRACT_INVALID/);
   } finally {

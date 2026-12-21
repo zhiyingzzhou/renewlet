@@ -2,8 +2,8 @@ import { SUBSCRIPTION_STATUSES, type SubscriptionStatus } from "@renewlet/shared
 import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
 import { getNextRepeatScheduleOccurrence, getRepeatScheduleDecision, toRfc3339Seconds } from "./notification-schedule";
 import {
+  getSettings,
   parseStringArray,
-  settingsFromRowJson,
   SUBSCRIPTION_COLUMN_NAMES,
   SUBSCRIPTION_COLUMNS,
   subscriptionRowValues,
@@ -343,9 +343,7 @@ function subscriptionBulkRepeatInsertStatement(env: Env, rows: string[][]): D1Pr
 /** 仅供启动 backfill、离线修复和测试 oracle；产品请求不得调用用户级重建。 */
 export async function rebuildSubscriptionDerivedStateForUser(env: Env, userId: string, now = new Date()): Promise<void> {
   if (!userId) return;
-  const settingsRow = await env.DB.prepare("SELECT settings_json FROM settings WHERE user_id = ? LIMIT 1")
-    .bind(userId).first<{ settings_json: string }>();
-  const settings = settingsFromRowJson(settingsRow?.settings_json);
+  const settings = await getSettings(env, userId);
   const rows = await env.DB.prepare(`
     SELECT ${SUBSCRIPTION_COLUMNS} FROM subscriptions
     WHERE user_id = ? ORDER BY created_at DESC, id DESC

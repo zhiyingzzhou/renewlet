@@ -129,8 +129,8 @@ class PublicApiTestStatement {
         updated_at: "2026-06-01T00:00:00.000Z",
       } as T;
     }
-    if (this.sql.includes("SELECT settings_json FROM settings")) {
-      return this.state.settingsJson === null ? null : { settings_json: this.state.settingsJson } as T;
+    if (this.sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+      return this.state.settingsJson === null ? null : { locale_extension: null, settings_json: this.state.settingsJson } as T;
     }
     return null;
   }

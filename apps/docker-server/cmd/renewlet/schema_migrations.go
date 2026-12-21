@@ -18,6 +18,10 @@ const (
 
 	settingsLocalePreferenceGuardV2MigrationName            = "settings_locale_preference_guard_v2"
 	settingsLocalePreferenceGuardV2RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v2.zip"
+	settingsLocalePreferenceGuardV3MigrationName            = "settings_locale_preference_guard_v3"
+	settingsLocalePreferenceGuardV3RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v3.zip"
+	settingsLocalePreferenceGuardV4MigrationName            = "settings_locale_preference_guard_v4"
+	settingsLocalePreferenceGuardV4RecoveryPoint            = "renewlet_pre_settings_locale_preference_guard_v4.zip"
 	subscriptionCancelledNotificationSemanticsMigrationName = "subscription_cancelled_notification_semantics_v1"
 )
 
@@ -34,7 +38,7 @@ type exclusiveSchemaDataMigration struct {
 	VerifyGuard  func(core.App) error
 }
 
-func runSchemaDataMigrations(app core.App) error {
+func runSettingsLocalePreferenceMigrations(app core.App) error {
 	migrations := []schemaDataMigration{
 		{
 			Name: settingsLocalePreferenceMigrationName,
@@ -42,7 +46,7 @@ func runSchemaDataMigrations(app core.App) error {
 			Exclusive: &exclusiveSchemaDataMigration{
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
-				InstallGuard: installSettingsLocalePreferenceGuard,
+				InstallGuard: installSettingsLocalePreferenceGuardV1,
 				VerifyGuard:  verifySettingsLocalePreferenceGuardV1,
 			},
 		},
@@ -52,10 +56,63 @@ func runSchemaDataMigrations(app core.App) error {
 			Exclusive: &exclusiveSchemaDataMigration{
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
-				InstallGuard: replaceSettingsLocalePreferenceGuard,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV2,
+				VerifyGuard:  verifySettingsLocalePreferenceGuardV2,
+			},
+		},
+		{
+			Name: settingsLocalePreferenceGuardV3MigrationName,
+			Run:  func(core.App) error { return nil },
+			Exclusive: &exclusiveSchemaDataMigration{
+				Preflight:    preflightSettingsLocalePreferenceMigration,
+				Verify:       verifySettingsLocalePreferenceInvariant,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV3,
+				VerifyGuard:  verifySettingsLocalePreferenceGuardV3,
+			},
+		},
+		{
+			Name: settingsLocalePreferenceGuardV4MigrationName,
+			Run:  migrateSettingsLocaleExtension,
+			Exclusive: &exclusiveSchemaDataMigration{
+				Preflight:    verifySettingsLocalePreferenceInvariant,
+				Verify:       verifySettingsLocaleExtensionInvariant,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV4,
 				VerifyGuard:  verifySettingsLocalePreferenceGuard,
 			},
 		},
+	}
+
+	// 新版存储可能不再满足历史不变量。先确认账本连续，再复核最后完成的一代，避免缺失标记导致重装旧 guard。
+	applied := 0
+	for i, migration := range migrations {
+		pending, err := schemaDataMigrationPendingWithoutWrites(app, migration.Name)
+		if err != nil {
+			return err
+		}
+		if pending {
+			continue
+		}
+		if i != applied {
+			return fmt.Errorf("schema data migration %s is missing prerequisite %s", migration.Name, migrations[applied].Name)
+		}
+		applied++
+	}
+	// PocketBase 的嵌套事务复用 txApp。v2 直升时 v3 与 v4 必须共同提交，失败重试仍复用同一个升级前恢复点。
+	return app.RunInTransaction(func(txApp core.App) error {
+		for _, migration := range migrations[max(0, applied-1):] {
+			if err := runExclusiveSchemaDataMigration(txApp, migration); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+func runSchemaDataMigrations(app core.App) error {
+	if err := runSettingsLocalePreferenceMigrations(app); err != nil {
+		return err
+	}
+	migrations := []schemaDataMigration{
 		{Name: "legacy_cloud_backup_configs_v1", Run: migrateLegacyCloudBackupConfigs},
 		{Name: "backfill_autodates_v1", Run: func(app core.App) error { return backfillAutodates(app, schemaAutodateCollections...) }},
 		{Name: "money_strings_v1", Run: migrateMoneyStrings},

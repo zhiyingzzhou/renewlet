@@ -437,7 +437,8 @@ function openSubscriptionMigrationDatabase(): DatabaseSync {
     );
     CREATE TABLE settings (
       user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-      settings_json TEXT NOT NULL
+      settings_json TEXT NOT NULL,
+      locale_extension TEXT
     );
     CREATE TABLE subscription_list_index (
       subscription_id TEXT PRIMARY KEY REFERENCES subscriptions(id) ON DELETE CASCADE,

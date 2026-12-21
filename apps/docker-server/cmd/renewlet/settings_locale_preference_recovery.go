@@ -16,6 +16,13 @@ const sqliteDatabaseHeader = "SQLite format 3\x00"
 
 // 排他迁移的恢复点必须早于 collection 收敛和数据 backfill；否则备份可能已经包含一半新 schema。
 func prepareExclusiveSchemaDataMigrations(app core.App) error {
+	// v2 直升时 v3、v4 共享事务和 v3 前快照。只有已落盘 v3 的库才需要单独的 v4 前快照。
+	guardName, guardRecovery := settingsLocalePreferenceGuardV4MigrationName, settingsLocalePreferenceGuardV4RecoveryPoint
+	if pending, err := schemaDataMigrationPendingWithoutWrites(app, settingsLocalePreferenceGuardV3MigrationName); err != nil {
+		return err
+	} else if pending {
+		guardName, guardRecovery = settingsLocalePreferenceGuardV3MigrationName, settingsLocalePreferenceGuardV3RecoveryPoint
+	}
 	for _, migration := range []struct {
 		name          string
 		recoveryPoint string
@@ -24,6 +31,7 @@ func prepareExclusiveSchemaDataMigrations(app core.App) error {
 		{settingsLocalePreferenceMigrationName, settingsLocalePreferenceRecoveryPoint, historicalRenewletDataExists},
 		// 已完成 v1 的库也需要本次升级前的快照；旧二进制拒绝 v2 guard，仅回滚程序不能恢复旧契约。
 		{settingsLocalePreferenceGuardV2MigrationName, settingsLocalePreferenceGuardV2RecoveryPoint, historicalRenewletDataExists},
+		{guardName, guardRecovery, historicalRenewletDataExists},
 		{notificationMessageMigration, notificationMessageRecoveryPoint, notificationMessageHistoryExists},
 	} {
 		pending, err := schemaDataMigrationPendingWithoutWrites(app, migration.name)

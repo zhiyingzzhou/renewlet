@@ -139,4 +139,5 @@ export const messages = [
   msg({ id: "theme.rose.name", message: "玫瑰粉" }),
   msg({ id: "theme.rose.description", message: "精致柔和的玫瑰色" }),
   msg({ id: "locale.ruRU", message: "Русский" }),
+  msg({ id: "locale.frFR", message: "Français" }),
 ] as const;

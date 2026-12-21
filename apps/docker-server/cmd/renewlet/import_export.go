@@ -507,7 +507,7 @@ func applyImportedSettings(app core.App, user *core.Record, raw json.RawMessage)
 		record = core.NewRecord(collection)
 		record.Set("user", user.Id)
 	}
-	record.Set("settings", next)
+	setSettingsRecord(record, next)
 	if err := app.Save(record); err != nil {
 		return false, err
 	}

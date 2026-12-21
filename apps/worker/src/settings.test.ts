@@ -1,10 +1,13 @@
 // Worker settings 测试保护账号偏好与请求语言分权；缺失 settings 行只能写入 auto。
 import { createDefaultAppSettings } from "@renewlet/shared/settings-defaults";
+import { fromRenewletExportSettingsV1 } from "@renewlet/shared/schemas/import-export";
 import type { ApiAppSettings } from "@renewlet/shared/schemas/settings";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readSuccessData } from "./api-test-helpers";
-import { ensureSettings, getSettings, getStoredSettingsJson, normalizeSettingsJson, writeSettingsBatch } from "./db";
+import { ensureSettings, getSettings, getStoredSettingsRow, normalizeSettingsJson, settingsFromRow, writeSettingsBatch } from "./db";
+import { readCloudBackupExportDraft } from "./cloud-backup-export";
 import { createCronFixture } from "./cron-test-support";
+import { applyImport } from "./import-export";
 import { readSettings, updateSettings } from "./settings";
 import type { Env } from "./types";
 
@@ -20,6 +23,7 @@ vi.mock("./auth", () => ({
 
 interface SettingsTestState {
   rows: Map<string, string>;
+  extensions: Map<string, string | null>;
   inserts: string[];
 }
 
@@ -30,6 +34,7 @@ function d1Result<T = unknown>(results: T[]): D1Result<T> {
 function createEnv(initialSettings?: ApiAppSettings): { env: Env; state: SettingsTestState } {
   const state: SettingsTestState = {
     rows: new Map(initialSettings ? [[USER_ID, JSON.stringify(initialSettings)]] : []),
+    extensions: new Map(),
     inserts: [],
   };
   return {
@@ -76,10 +81,10 @@ class SettingsTestStatement {
   }
 
   async first<T>(): Promise<T | null> {
-    if (this.sql.includes("SELECT settings_json FROM settings")) {
+    if (this.sql.includes("SELECT settings_json, locale_extension FROM settings")) {
       const [userId] = this.values as [string];
       const settingsJson = this.state.rows.get(userId);
-      return settingsJson ? { settings_json: settingsJson } as T : null;
+      return settingsJson ? { locale_extension: this.state.extensions.get(userId) ?? null, settings_json: settingsJson } as T : null;
     }
     if (this.sql.includes("FROM subscription_scheduler_state")) {
       return null;
@@ -99,7 +104,7 @@ class SettingsTestStatement {
 
   async run(): Promise<D1Result> {
     if (this.sql.includes("INSERT INTO settings")) {
-      const [userId, settingsJson] = this.values as [string, string, string, string];
+      const [userId, settingsJson] = this.values as [string, string, ...unknown[]];
       if (this.sql.includes("DO NOTHING")) {
         if (!this.state.rows.has(userId)) {
           this.state.rows.set(userId, settingsJson);
@@ -107,6 +112,7 @@ class SettingsTestStatement {
         }
       } else {
         this.state.rows.set(userId, settingsJson);
+        this.state.extensions.set(userId, this.values[5] as string | null);
       }
       return d1Result([]);
     }
@@ -171,6 +177,7 @@ describe("Cloudflare settings initialization", () => {
     };
     const state: SettingsTestState = {
       rows: new Map([[USER_ID, JSON.stringify(existing)]]),
+      extensions: new Map(),
       inserts: [],
     };
     const env = {
@@ -211,6 +218,7 @@ describe("Cloudflare settings initialization", () => {
 
     const state: SettingsTestState = {
       rows: new Map([[USER_ID, JSON.stringify({ monthlyBudget: "2333" })]]),
+      extensions: new Map(),
       inserts: [],
     };
     const env = {
@@ -231,6 +239,7 @@ describe("Cloudflare settings initialization", () => {
     };
     const state: SettingsTestState = {
       rows: new Map([[USER_ID, JSON.stringify(existing)]]),
+      extensions: new Map(),
       inserts: [],
     };
     const env = {
@@ -255,6 +264,7 @@ describe("Cloudflare settings initialization", () => {
     };
     const state: SettingsTestState = {
       rows: new Map([[USER_ID, JSON.stringify(existing)]]),
+      extensions: new Map(),
       inserts: [],
     };
     const env = {
@@ -305,7 +315,7 @@ describe("Cloudflare settings initialization", () => {
     const userId = ids[0]!;
     authMocks.requireAuth.mockResolvedValue({ user: { id: userId } });
     try {
-      const original = await getStoredSettingsJson(env, userId);
+      const original = await getStoredSettingsRow(env, userId);
       const settings = await getSettings(env, userId);
       const responses = await Promise.all([
         updateSettings(settingsRequest("PUT", "en-US", { emailSubject: "Saved" }, "?include=emailCopy"), env),
@@ -316,6 +326,101 @@ describe("Cloudflare settings initialization", () => {
       expect(await writeSettingsBatch(env, userId, original, settings, [related])).toBe(false);
       expect(db.prepare("SELECT name FROM users WHERE id = ?").get(userId)).toMatchObject({ name: "Cron" });
       expect(await getSettings(env, userId)).toMatchObject({ emailSubject: "Saved", monthlyBudget: "75" });
+    } finally {
+      db.close();
+    }
+  });
+
+  it.each([
+    ["fr-FR", null], ["fr-FR", "fr-FR"], ["en-US", "fr-FR"], ["auto", "fr-fr"], ["auto", "de-DE"],
+  ] as const)("rejects invalid stored locale pairs %s / %s", (localePreference, extension) => {
+    expect(() => settingsFromRow({ settings_json: JSON.stringify({ localePreference }), locale_extension: extension })).toThrow();
+  });
+
+  it("retains French across v0.3.40 writes until the user picks another language", async () => {
+    const { env, db, ids } = createCronFixture(2);
+    const userId = ids[0]!;
+    authMocks.requireAuth.mockResolvedValue({ user: { id: userId } });
+    try {
+      db.prepare("DELETE FROM settings WHERE user_id = ?").run(userId);
+      const save = (patch: object) => updateSettings(settingsRequest("PUT", "zh-CN", patch), env).then(readSuccessData);
+      await expect(save({ localePreference: "fr-FR", monthlyBudget: "42" })).resolves.toMatchObject({
+        settings: { localePreference: "fr-FR", monthlyBudget: "42" },
+      });
+      const base = db.prepare("SELECT settings_json FROM settings WHERE user_id = ?");
+      const oldRead = () => String(base.get(userId)?.["settings_json"]);
+      expect(JSON.parse(oldRead())).toMatchObject({ localePreference: "auto", monthlyBudget: "42" });
+      expect(JSON.parse(oldRead())).not.toHaveProperty("locale_extension");
+      // v0.3.40 的 UPSERT 只更新 JSON 和时间戳；旧版保存其他设置不能清空它看不到的语言偏好。
+      const oldWrite = db.prepare(`INSERT INTO settings (user_id, settings_json, created_at, updated_at)
+        VALUES (?1, CASE WHEN (SELECT settings_json FROM settings WHERE user_id = ?1) IS ?4
+          THEN ?2 ELSE json('SETTINGS_WRITE_CONFLICT') END, ?3, ?3)
+        ON CONFLICT(user_id) DO UPDATE SET settings_json = excluded.settings_json, updated_at = excluded.updated_at`);
+      const oldSave = (patch: object) => {
+        const previous = oldRead();
+        oldWrite.run(userId, JSON.stringify({ ...JSON.parse(previous), ...patch }), "2026-12-21T00:00:00Z", previous);
+      };
+      oldSave({ monthlyBudget: "61" });
+      const response = await readSuccessData(await readSettings(settingsRequest("GET", "en-US"), env));
+      expect(response).toMatchObject({ settings: { localePreference: "fr-FR", monthlyBudget: "61" } });
+      await expect(save({ monthlyBudget: "72" })).resolves.toMatchObject({ settings: { localePreference: "fr-FR" } });
+      oldSave({ localePreference: "ru-RU" });
+      expect(await getSettings(env, userId)).toMatchObject({ localePreference: "ru-RU", monthlyBudget: "72" });
+      oldSave({ localePreference: "auto" });
+      expect((await getSettings(env, userId)).localePreference).toBe("auto");
+      expect((await getSettings(env, ids[1]!)).localePreference).toBe("auto");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("guards extension-only changes in both directions and rolls back related statements", async () => {
+    const { env, db, ids } = createCronFixture(1);
+    const userId = ids[0]!;
+    try {
+      const defaults = await getSettings(env, userId);
+      const write = (localePreference: "auto" | "fr-FR") => getStoredSettingsRow(env, userId)
+        .then((row) => writeSettingsBatch(env, userId, row, { ...defaults, localePreference }, []));
+      expect(await write("auto")).toBe(true);
+      for (const target of ["fr-FR", "auto"] as const) {
+        const stale = await getStoredSettingsRow(env, userId);
+        expect(await write(target)).toBe(true);
+        const current = await getStoredSettingsRow(env, userId);
+        expect(current?.settings_json).toBe(stale?.settings_json);
+        expect(current?.locale_extension).not.toBe(stale?.locale_extension);
+        const related = env.DB.prepare("UPDATE users SET name = 'Stale import' WHERE id = ?").bind(userId);
+        expect(await writeSettingsBatch(env, userId, stale, settingsFromRow(stale), [related])).toBe(false);
+        expect((await getSettings(env, userId)).localePreference).toBe(target);
+        expect(db.prepare("SELECT name FROM users WHERE id = ?").get(userId)).toMatchObject({ name: "Cron" });
+      }
+    } finally {
+      db.close();
+    }
+  });
+
+  it("round-trips the logical locale in v1 backups and preserves it on partial imports", async () => {
+    const { env, db, ids } = createCronFixture(1);
+    const userId = ids[0]!;
+    authMocks.requireAuth.mockResolvedValue({ user: { id: userId } });
+    try {
+      const restore = async (settings: object) => {
+        const response = await applyImport(new Request("https://renewlet.test/api/app/import/apply", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ payload: { source: "renewlet", subscriptions: [], settings }, conflictMode: "skip" }),
+        }), env);
+        expect(response.status).toBe(200);
+      };
+      await restore(fromRenewletExportSettingsV1({ locale: "fr-FR" })!);
+      await restore({ monthlyBudget: "92" });
+      const { payload } = await readCloudBackupExportDraft(env, userId, new Date());
+      expect(payload.data.settings).toMatchObject({ locale: "fr-FR", monthlyBudget: "92" });
+      expect(payload.data.settings).not.toHaveProperty("locale_extension");
+      expect(payload.data.settings).not.toHaveProperty("localePreference");
+      await restore({ localePreference: "auto" });
+      expect((await getSettings(env, userId)).localePreference).toBe("auto");
+      await restore(fromRenewletExportSettingsV1(payload.data.settings)!);
+      expect((await getSettings(env, userId)).localePreference).toBe("fr-FR");
     } finally {
       db.close();
     }
@@ -400,10 +505,25 @@ describe("Cloudflare settings initialization", () => {
     expect(JSON.parse(state.rows.get(USER_ID) ?? "{}")).toMatchObject({ localePreference: "zh-CN" });
   });
 
+  it("round-trips French and auto independently of the request locale", async () => {
+    const { env, state } = createEnv();
+    for (const [localePreference, writeLocale, readLocale] of [
+      ["fr-FR", "en-US", "zh-CN"],
+      ["auto", "fr-FR", "fr-FR"],
+    ] as const) {
+      const updated = await updateSettings(settingsRequest("PUT", writeLocale, { localePreference }), env);
+      await expect(readSuccessData(updated)).resolves.toMatchObject({ settings: { localePreference } });
+      const read = await readSettings(settingsRequest("GET", readLocale), env);
+      await expect(readSuccessData(read)).resolves.toMatchObject({ settings: { localePreference } });
+      expect(JSON.parse(state.rows.get(USER_ID) ?? "{}")).toMatchObject({ localePreference: "auto" });
+      expect(state.extensions.get(USER_ID)).toBe(localePreference === "fr-FR" ? "fr-FR" : null);
+    }
+  });
+
   it("does not create settings for invalid or legacy locale fields", async () => {
     const { env, state } = createEnv();
 
-    await expect(updateSettings(settingsRequest("PUT", "zh-CN", { localePreference: "fr-FR" }), env))
+    await expect(updateSettings(settingsRequest("PUT", "zh-CN", { localePreference: "de-DE" }), env))
       .rejects.toMatchObject({ status: 400, code: "INVALID_PAYLOAD" });
     await expect(updateSettings(settingsRequest("PUT", "zh-CN", { locale: "zh-CN" }), env))
       .rejects.toMatchObject({ status: 400, code: "INVALID_PAYLOAD" });

@@ -111,8 +111,8 @@ class PublicStatusTestStatement {
         return this.state.pages.find((page) => page.token === this.values[0]) as T | undefined ?? null;
       }
     }
-    if (this.sql.includes("SELECT settings_json FROM settings")) {
-      return this.state.settingsJson === null ? null : { settings_json: this.state.settingsJson } as T;
+    if (this.sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+      return this.state.settingsJson === null ? null : { locale_extension: null, settings_json: this.state.settingsJson } as T;
     }
     if (this.sql.includes("SELECT config_json FROM custom_configs")) {
       return this.state.customConfigJson === null ? null : { config_json: this.state.customConfigJson } as T;

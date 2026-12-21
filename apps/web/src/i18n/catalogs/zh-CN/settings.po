@@ -54,6 +54,11 @@ msgid "settings.channelConfig"
 msgstr "{channel} 配置"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:146
+msgid "settings.builtInIconIndexProviderIconCount"
+msgstr "{count, number} 个图标"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:55
 msgid "settings.passkeyCount"
 msgstr "{count} 个"
@@ -62,11 +67,6 @@ msgstr "{count} 个"
 #: src/i18n/descriptors/settings.ts:56
 msgid "settings.passkeyCountStale"
 msgstr "{count} 个 · 未更新"
-
-#. js-lingui-explicit-id
-#: src/i18n/descriptors/settings.ts:146
-msgid "settings.builtInIconIndexProviderIconCount"
-msgstr "{count} 个图标"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/settings.ts:566

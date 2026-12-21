@@ -721,6 +721,7 @@ export const MESSAGE_KEYS = [
   "legal.terms.title",
   "locale.auto",
   "locale.enUS",
+  "locale.frFR",
   "locale.ruRU",
   "locale.zhCN",
   "media.appStoreIcons",

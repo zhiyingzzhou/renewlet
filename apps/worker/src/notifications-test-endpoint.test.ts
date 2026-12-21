@@ -64,8 +64,8 @@ function settings(overrides: Partial<ApiAppSettings> = {}): ApiAppSettings {
 
 function settingsEnv(): Env {
   return fakeEnv(({ sql, method }) => {
-    if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-      return { settings_json: JSON.stringify(settings()) };
+    if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+      return { locale_extension: null, settings_json: JSON.stringify(settings()) };
     }
     throw new Error(`unexpected ${method} query: ${sql}`);
   });
@@ -103,7 +103,7 @@ describe("Cloudflare notification test endpoint upstream details", () => {
   });
 
   it.each([
-    ["auto", "en-US"], ["zh-CN", "zh-CN"], ["ru-RU", "ru-RU"], ["en-US", "en-US"],
+    ["auto", "en-US"], ["zh-CN", "zh-CN"], ["ru-RU", "ru-RU"], ["fr-FR", "fr-FR"], ["en-US", "en-US"],
   ] as const)("renders the %s email draft for both recipients without reading subscriptions", async (localePreference, locale) => {
     await notificationTest(notificationTestRequest("email", {
       localePreference, emailSubject: "{team}", emailIntro: "草稿\n引言", notifyMultipleAddresses: true,
@@ -124,7 +124,10 @@ describe("Cloudflare notification test endpoint upstream details", () => {
       .rejects.toMatchObject({ message: expect.stringContaining(serverText("zh-CN", "smtp.recipientEmpty")) });
   });
 
-  it("uses one subscription list for manual email and other channels in different languages", async () => {
+  it.each([
+    [null, "en-US", "1 subscription reminder is ready."],
+    ["fr-FR", "fr-FR", "1 rappel"],
+  ] as const)("uses one subscription list for manual email and other channels (locale extension: %s)", async (extension, locale, preheader) => {
     const { db, env, ids } = createCronFixture(1);
     try {
       vi.useFakeTimers();
@@ -134,7 +137,7 @@ describe("Cloudflare notification test endpoint upstream details", () => {
       await insertSubscriptionStatement(env, subscriptionRow("s1", { user_id: userId, next_billing_date: "2026-09-11" })).run();
       const account = settings({ localePreference: "auto", enabledChannels: ["serverchan", "email"],
         recipientEmail: "first@example.test,second@example.test", emailSubject: "Billing {team}", emailIntro: "Private" });
-      db.prepare("UPDATE settings SET settings_json = ? WHERE user_id = ?").run(JSON.stringify(account), userId);
+      db.prepare("UPDATE settings SET settings_json = ?, locale_extension = ? WHERE user_id = ?").run(JSON.stringify(account), extension, userId);
       const statements = vi.spyOn(env.DB, "prepare");
       const other = vi.spyOn(notificationSenders, "serverchan").mockResolvedValue(undefined);
       const request = new Request("https://renewlet.test/api/app/notifications/run", {
@@ -144,8 +147,9 @@ describe("Cloudflare notification test endpoint upstream details", () => {
       const [, email] = vi.mocked(sendSmtpEmail).mock.calls[0]!;
       expect(email.to).toEqual(["first@example.test"]);
       expect(email.subject).toBe("Billing {team}");
-      expect(email.html).toContain("1 subscription reminder is ready.");
-      expect(email.text).toContain(serverText("en-US", "notification.content.renewalBlock"));
+      expect(email.html).toContain(preheader);
+      expect(email.html).toContain(`<html lang="${locale}">`);
+      expect(email.text).toContain(serverText(locale, "notification.content.renewalBlock"));
       expect(email.text).toContain("Private");
       const otherMessage = other.mock.calls[0]?.[0].message;
       expect(otherMessage?.content).toContain(serverText("zh-CN", "notification.content.renewalBlock"));
@@ -163,8 +167,8 @@ describe("Cloudflare notification test endpoint upstream details", () => {
     }));
     vi.stubGlobal("fetch", fetchMock);
     const env = fakeEnv(({ sql, method }) => {
-      if (method === "first" && sql.includes("SELECT settings_json FROM settings")) {
-        return { settings_json: JSON.stringify(settings({
+      if (method === "first" && sql.includes("SELECT settings_json, locale_extension FROM settings")) {
+        return { locale_extension: null, settings_json: JSON.stringify(settings({
           localePreference: "en-US",
           serverchanSendKey: "SCT123456",
         })) };

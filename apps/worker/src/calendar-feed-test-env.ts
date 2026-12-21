@@ -257,7 +257,7 @@ class CalendarFeedTestStatement {
           && feed.scope === "subscription" && feed.subscription_id === this.values[1]) as T | undefined ?? null;
       }
     }
-    if (this.sql.includes("SELECT settings_json FROM settings")) return { settings_json: this.state.settingsJson } as T;
+    if (this.sql.includes("SELECT settings_json, locale_extension FROM settings")) return { locale_extension: null, settings_json: this.state.settingsJson } as T;
     if (this.sql.includes("SELECT config_json FROM custom_configs")) {
       return this.state.customConfigJson === null ? null : { config_json: this.state.customConfigJson } as T;
     }

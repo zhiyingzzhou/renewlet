@@ -2,7 +2,7 @@
 (function () {
   try {
     // CSP 下首屏只能使用同源外部脚本；语言和主题必须在 React/catalog 启动前同步写入 html，避免自动翻译与首帧闪烁。
-    var supportedLocales = ["zh-CN","en-US","ru-RU"];
+    var supportedLocales = ["zh-CN","en-US","ru-RU","fr-FR"];
     var fallbackLocale = "en-US";
 
     function readStorage(key) {

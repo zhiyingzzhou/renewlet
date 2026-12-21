@@ -644,7 +644,7 @@ function envFixture(updateRun: ReturnType<typeof vi.fn>, authSecurity?: AuthSecu
           if (sql.includes("FROM subscription_scheduler_state")) {
             return { first: vi.fn().mockResolvedValue(null) };
           }
-          if (sql.includes("SELECT settings_json FROM settings")) {
+          if (sql.includes("SELECT settings_json, locale_extension FROM settings")) {
             return { first: vi.fn().mockResolvedValue(null) };
           }
           if (sql.includes("FROM auth_security_settings")) {
