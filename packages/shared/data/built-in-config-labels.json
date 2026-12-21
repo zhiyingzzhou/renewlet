@@ -6,7 +6,8 @@
       "labels": {
         "zh-CN": "生产力",
         "en-US": "Productivity",
-        "ru-RU": "Продуктивность"
+        "ru-RU": "Продуктивность",
+        "fr-FR": "Productivité"
       }
     },
     {
@@ -15,7 +16,8 @@
       "labels": {
         "zh-CN": "娱乐",
         "en-US": "Entertainment",
-        "ru-RU": "Развлечения"
+        "ru-RU": "Развлечения",
+        "fr-FR": "Divertissement"
       }
     },
     {
@@ -24,7 +26,8 @@
       "labels": {
         "zh-CN": "生活",
         "en-US": "Lifestyle",
-        "ru-RU": "Образ жизни"
+        "ru-RU": "Образ жизни",
+        "fr-FR": "Style de vie"
       }
     },
     {
@@ -33,7 +36,8 @@
       "labels": {
         "zh-CN": "理财",
         "en-US": "Finance",
-        "ru-RU": "Финансы"
+        "ru-RU": "Финансы",
+        "fr-FR": "Finances"
       }
     },
     {
@@ -42,7 +46,8 @@
       "labels": {
         "zh-CN": "影音流媒体",
         "en-US": "Streaming",
-        "ru-RU": "Стриминг"
+        "ru-RU": "Стриминг",
+        "fr-FR": "Streaming"
       }
     },
     {
@@ -51,7 +56,8 @@
       "labels": {
         "zh-CN": "音乐",
         "en-US": "Music",
-        "ru-RU": "Музыка"
+        "ru-RU": "Музыка",
+        "fr-FR": "Musique"
       }
     },
     {
@@ -60,7 +66,8 @@
       "labels": {
         "zh-CN": "游戏",
         "en-US": "Gaming",
-        "ru-RU": "Игры"
+        "ru-RU": "Игры",
+        "fr-FR": "Jeux"
       }
     },
     {
@@ -69,7 +76,8 @@
       "labels": {
         "zh-CN": "公用事业",
         "en-US": "Utilities",
-        "ru-RU": "Утилиты"
+        "ru-RU": "Утилиты",
+        "fr-FR": "Charges"
       }
     },
     {
@@ -78,7 +86,8 @@
       "labels": {
         "zh-CN": "云存储",
         "en-US": "Cloud Storage",
-        "ru-RU": "Облачное хранилище"
+        "ru-RU": "Облачное хранилище",
+        "fr-FR": "Stockage cloud"
       }
     },
     {
@@ -87,7 +96,8 @@
       "labels": {
         "zh-CN": "教育",
         "en-US": "Education",
-        "ru-RU": "Образование"
+        "ru-RU": "Образование",
+        "fr-FR": "Éducation"
       }
     },
     {
@@ -96,7 +106,8 @@
       "labels": {
         "zh-CN": "健康健身",
         "en-US": "Health & Fitness",
-        "ru-RU": "Здоровье и фитнес"
+        "ru-RU": "Здоровье и фитнес",
+        "fr-FR": "Santé et forme"
       }
     },
     {
@@ -105,7 +116,8 @@
       "labels": {
         "zh-CN": "餐饮",
         "en-US": "Food & Dining",
-        "ru-RU": "Еда и рестораны"
+        "ru-RU": "Еда и рестораны",
+        "fr-FR": "Restauration"
       }
     },
     {
@@ -114,7 +126,8 @@
       "labels": {
         "zh-CN": "购物",
         "en-US": "Shopping",
-        "ru-RU": "Покупки"
+        "ru-RU": "Покупки",
+        "fr-FR": "Achats"
       }
     },
     {
@@ -123,7 +136,8 @@
       "labels": {
         "zh-CN": "旅行出行",
         "en-US": "Travel",
-        "ru-RU": "Путешествия"
+        "ru-RU": "Путешествия",
+        "fr-FR": "Voyages"
       }
     },
     {
@@ -132,7 +146,8 @@
       "labels": {
         "zh-CN": "商务",
         "en-US": "Business",
-        "ru-RU": "Бизнес"
+        "ru-RU": "Бизнес",
+        "fr-FR": "Professionnel"
       }
     },
     {
@@ -141,7 +156,8 @@
       "labels": {
         "zh-CN": "通讯与邮件",
         "en-US": "Communication & Email",
-        "ru-RU": "Связь и почта"
+        "ru-RU": "Связь и почта",
+        "fr-FR": "Communication et e-mail"
       }
     },
     {
@@ -150,7 +166,8 @@
       "labels": {
         "zh-CN": "开发工具",
         "en-US": "Developer Tools",
-        "ru-RU": "Инструменты разработчика"
+        "ru-RU": "Инструменты разработчика",
+        "fr-FR": "Outils de développement"
       }
     },
     {
@@ -159,7 +176,8 @@
       "labels": {
         "zh-CN": "设计创意",
         "en-US": "Design",
-        "ru-RU": "Дизайн"
+        "ru-RU": "Дизайн",
+        "fr-FR": "Design"
       }
     },
     {
@@ -168,7 +186,8 @@
       "labels": {
         "zh-CN": "AI 工具",
         "en-US": "AI Tools",
-        "ru-RU": "ИИ-инструменты"
+        "ru-RU": "ИИ-инструменты",
+        "fr-FR": "Outils d'IA"
       }
     },
     {
@@ -177,7 +196,8 @@
       "labels": {
         "zh-CN": "安全与 VPN",
         "en-US": "Security & VPN",
-        "ru-RU": "Безопасность и VPN"
+        "ru-RU": "Безопасность и VPN",
+        "fr-FR": "Sécurité et VPN"
       }
     },
     {
@@ -186,7 +206,8 @@
       "labels": {
         "zh-CN": "域名与托管",
         "en-US": "Domains & Hosting",
-        "ru-RU": "Домены и хостинг"
+        "ru-RU": "Домены и хостинг",
+        "fr-FR": "Domaines et hébergement"
       }
     },
     {
@@ -195,7 +216,8 @@
       "labels": {
         "zh-CN": "新闻媒体",
         "en-US": "News & Media",
-        "ru-RU": "Новости и медиа"
+        "ru-RU": "Новости и медиа",
+        "fr-FR": "Actualités et médias"
       }
     },
     {
@@ -204,7 +226,8 @@
       "labels": {
         "zh-CN": "其他",
         "en-US": "Other",
-        "ru-RU": "Другое"
+        "ru-RU": "Другое",
+        "fr-FR": "Autre"
       }
     }
   ],
@@ -215,7 +238,8 @@
       "labels": {
         "zh-CN": "支付宝",
         "en-US": "Alipay",
-        "ru-RU": "Alipay"
+        "ru-RU": "Alipay",
+        "fr-FR": "Alipay"
       }
     },
     {
@@ -224,7 +248,8 @@
       "labels": {
         "zh-CN": "微信支付",
         "en-US": "WeChat Pay",
-        "ru-RU": "WeChat Pay"
+        "ru-RU": "WeChat Pay",
+        "fr-FR": "WeChat Pay"
       }
     },
     {
@@ -233,7 +258,8 @@
       "labels": {
         "zh-CN": "信用卡",
         "en-US": "Credit card",
-        "ru-RU": "Кредитная карта"
+        "ru-RU": "Кредитная карта",
+        "fr-FR": "Carte de crédit"
       }
     },
     {
@@ -242,7 +268,8 @@
       "labels": {
         "zh-CN": "借记卡",
         "en-US": "Debit card",
-        "ru-RU": "Дебетовая карта"
+        "ru-RU": "Дебетовая карта",
+        "fr-FR": "Carte de débit"
       }
     },
     {
@@ -251,7 +278,8 @@
       "labels": {
         "zh-CN": "PayPal",
         "en-US": "PayPal",
-        "ru-RU": "PayPal"
+        "ru-RU": "PayPal",
+        "fr-FR": "PayPal"
       }
     },
     {
@@ -260,7 +288,8 @@
       "labels": {
         "zh-CN": "Apple Pay",
         "en-US": "Apple Pay",
-        "ru-RU": "Apple Pay"
+        "ru-RU": "Apple Pay",
+        "fr-FR": "Apple Pay"
       }
     },
     {
@@ -269,7 +298,8 @@
       "labels": {
         "zh-CN": "Google Pay",
         "en-US": "Google Pay",
-        "ru-RU": "Google Pay"
+        "ru-RU": "Google Pay",
+        "fr-FR": "Google Pay"
       }
     },
     {
@@ -278,7 +308,8 @@
       "labels": {
         "zh-CN": "银行转账",
         "en-US": "Bank transfer",
-        "ru-RU": "Банковский перевод"
+        "ru-RU": "Банковский перевод",
+        "fr-FR": "Virement bancaire"
       }
     },
     {
@@ -287,7 +318,8 @@
       "labels": {
         "zh-CN": "加密货币",
         "en-US": "Crypto",
-        "ru-RU": "Криптовалюта"
+        "ru-RU": "Криптовалюта",
+        "fr-FR": "Cryptomonnaie"
       }
     },
     {
@@ -296,7 +328,8 @@
       "labels": {
         "zh-CN": "直接扣款",
         "en-US": "Direct debit",
-        "ru-RU": "Прямое списание"
+        "ru-RU": "Прямое списание",
+        "fr-FR": "Prélèvement"
       }
     },
     {
@@ -305,7 +338,8 @@
       "labels": {
         "zh-CN": "现金",
         "en-US": "Money",
-        "ru-RU": "Наличные"
+        "ru-RU": "Наличные",
+        "fr-FR": "Espèces"
       }
     },
     {
@@ -314,7 +348,8 @@
       "labels": {
         "zh-CN": "Samsung Pay",
         "en-US": "Samsung Pay",
-        "ru-RU": "Samsung Pay"
+        "ru-RU": "Samsung Pay",
+        "fr-FR": "Samsung Pay"
       }
     },
     {
@@ -323,7 +358,8 @@
       "labels": {
         "zh-CN": "Klarna",
         "en-US": "Klarna",
-        "ru-RU": "Klarna"
+        "ru-RU": "Klarna",
+        "fr-FR": "Klarna"
       }
     },
     {
@@ -332,7 +368,8 @@
       "labels": {
         "zh-CN": "Amazon Pay",
         "en-US": "Amazon Pay",
-        "ru-RU": "Amazon Pay"
+        "ru-RU": "Amazon Pay",
+        "fr-FR": "Amazon Pay"
       }
     },
     {
@@ -341,7 +378,8 @@
       "labels": {
         "zh-CN": "SEPA",
         "en-US": "SEPA",
-        "ru-RU": "SEPA"
+        "ru-RU": "SEPA",
+        "fr-FR": "SEPA"
       }
     },
     {
@@ -350,7 +388,8 @@
       "labels": {
         "zh-CN": "Skrill",
         "en-US": "Skrill",
-        "ru-RU": "Skrill"
+        "ru-RU": "Skrill",
+        "fr-FR": "Skrill"
       }
     },
     {
@@ -359,7 +398,8 @@
       "labels": {
         "zh-CN": "Sofort",
         "en-US": "Sofort",
-        "ru-RU": "Sofort"
+        "ru-RU": "Sofort",
+        "fr-FR": "Sofort"
       }
     },
     {
@@ -368,7 +408,8 @@
       "labels": {
         "zh-CN": "Stripe",
         "en-US": "Stripe",
-        "ru-RU": "Stripe"
+        "ru-RU": "Stripe",
+        "fr-FR": "Stripe"
       }
     },
     {
@@ -377,7 +418,8 @@
       "labels": {
         "zh-CN": "Affirm",
         "en-US": "Affirm",
-        "ru-RU": "Affirm"
+        "ru-RU": "Affirm",
+        "fr-FR": "Affirm"
       }
     },
     {
@@ -386,7 +428,8 @@
       "labels": {
         "zh-CN": "Elo",
         "en-US": "Elo",
-        "ru-RU": "Elo"
+        "ru-RU": "Elo",
+        "fr-FR": "Elo"
       }
     },
     {
@@ -395,7 +438,8 @@
       "labels": {
         "zh-CN": "Meta Pay",
         "en-US": "Meta Pay",
-        "ru-RU": "Meta Pay"
+        "ru-RU": "Meta Pay",
+        "fr-FR": "Meta Pay"
       }
     },
     {
@@ -404,7 +448,8 @@
       "labels": {
         "zh-CN": "GiroPay",
         "en-US": "GiroPay",
-        "ru-RU": "GiroPay"
+        "ru-RU": "GiroPay",
+        "fr-FR": "GiroPay"
       }
     },
     {
@@ -413,7 +458,8 @@
       "labels": {
         "zh-CN": "iDEAL",
         "en-US": "iDEAL",
-        "ru-RU": "iDEAL"
+        "ru-RU": "iDEAL",
+        "fr-FR": "iDEAL"
       }
     },
     {
@@ -422,7 +468,8 @@
       "labels": {
         "zh-CN": "UnionPay",
         "en-US": "UnionPay",
-        "ru-RU": "UnionPay"
+        "ru-RU": "UnionPay",
+        "fr-FR": "UnionPay"
       }
     },
     {
@@ -431,7 +478,8 @@
       "labels": {
         "zh-CN": "Interac",
         "en-US": "Interac",
-        "ru-RU": "Interac"
+        "ru-RU": "Interac",
+        "fr-FR": "Interac"
       }
     },
     {
@@ -440,7 +488,8 @@
       "labels": {
         "zh-CN": "Paysafe",
         "en-US": "Paysafe",
-        "ru-RU": "Paysafe"
+        "ru-RU": "Paysafe",
+        "fr-FR": "Paysafe"
       }
     },
     {
@@ -449,7 +498,8 @@
       "labels": {
         "zh-CN": "POLi",
         "en-US": "POLi",
-        "ru-RU": "POLi"
+        "ru-RU": "POLi",
+        "fr-FR": "POLi"
       }
     },
     {
@@ -458,7 +508,8 @@
       "labels": {
         "zh-CN": "QIWI",
         "en-US": "QIWI",
-        "ru-RU": "QIWI"
+        "ru-RU": "QIWI",
+        "fr-FR": "QIWI"
       }
     },
     {
@@ -467,7 +518,8 @@
       "labels": {
         "zh-CN": "Shop Pay",
         "en-US": "Shop Pay",
-        "ru-RU": "Shop Pay"
+        "ru-RU": "Shop Pay",
+        "fr-FR": "Shop Pay"
       }
     },
     {
@@ -476,7 +528,8 @@
       "labels": {
         "zh-CN": "Venmo",
         "en-US": "Venmo",
-        "ru-RU": "Venmo"
+        "ru-RU": "Venmo",
+        "fr-FR": "Venmo"
       }
     },
     {
@@ -485,7 +538,8 @@
       "labels": {
         "zh-CN": "Verifone",
         "en-US": "Verifone",
-        "ru-RU": "Verifone"
+        "ru-RU": "Verifone",
+        "fr-FR": "Verifone"
       }
     },
     {
@@ -494,7 +548,8 @@
       "labels": {
         "zh-CN": "WebMoney",
         "en-US": "WebMoney",
-        "ru-RU": "WebMoney"
+        "ru-RU": "WebMoney",
+        "fr-FR": "WebMoney"
       }
     },
     {
@@ -503,7 +558,8 @@
       "labels": {
         "zh-CN": "其他",
         "en-US": "Other",
-        "ru-RU": "Другое"
+        "ru-RU": "Другое",
+        "fr-FR": "Autre"
       }
     }
   ]

@@ -31,8 +31,11 @@ func TestEmailCopyPatchPreservesOmittedFieldsAndCountsCodePoints(t *testing.T) {
 }
 
 func TestSettingsFromValueRejectsUnsupportedPersistedLocalePreference(t *testing.T) {
-	if _, err := settingsFromValue(json.RawMessage(`{"localePreference":"fr-FR","monthlyBudget":"2333"}`)); err == nil {
+	if _, err := settingsFromValue(json.RawMessage(`{"localePreference":"de-DE","monthlyBudget":"2333"}`)); err == nil {
 		t.Fatal("expected unsupported persisted locale preference to fail")
+	}
+	if _, err := settingsFromValue(json.RawMessage(`{"localePreference":"fr-FR","monthlyBudget":"2333"}`)); err != nil {
+		t.Fatalf("expected fr-FR persisted locale preference to be accepted, got %v", err)
 	}
 	if _, err := settingsFromValue(json.RawMessage(`{"monthlyBudget":"2333"}`)); err == nil {
 		t.Fatal("expected missing persisted locale preference to fail")
@@ -166,7 +169,7 @@ func TestSubscriptionPriceReferenceSettingsDefaultRecoverAndWriteValidation(t *t
 }
 
 func TestMergeSettingsForWriteRejectsUnsupportedOrLegacyLocale(t *testing.T) {
-	if _, err := mergeSettingsForWrite(defaultAppSettings(), json.RawMessage(`{"localePreference":"fr-FR"}`)); err == nil {
+	if _, err := mergeSettingsForWrite(defaultAppSettings(), json.RawMessage(`{"localePreference":"de-DE"}`)); err == nil {
 		t.Fatal("expected unsupported locale preference write to fail")
 	}
 	if _, err := mergeSettingsForWrite(defaultAppSettings(), json.RawMessage(`{"locale":"zh-CN"}`)); err == nil {

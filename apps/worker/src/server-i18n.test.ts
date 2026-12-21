@@ -14,7 +14,7 @@ describe("server locale resolution", () => {
     }))).toBe("en-US");
   });
 
-  it.each(["fr-FR", "zh-Hant", "zh-CN, en-US", "zh-$$$"])(
+  it.each(["de-DE", "zh-Hant", "zh-CN, en-US", "zh-$$$"])(
     "falls back to English for invalid explicit locale %j without consulting Accept-Language",
     (explicitLocale) => {
       expect(requestLocale(localeRequest({
@@ -32,6 +32,7 @@ describe("server locale resolution", () => {
     expect(accountContentLocale("zh-CN")).toBe("zh-CN");
     expect(accountContentLocale("en-US")).toBe("en-US");
     expect(accountContentLocale("ru-RU")).toBe("ru-RU");
+    expect(accountContentLocale("fr-FR")).toBe("fr-FR");
     expect(accountContentLocale("auto")).toBe("en-US");
   });
 });

@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-06-07 23:11+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:6
+msgid "publicStatus.headerMeta"
+msgstr "Renewlet · Mis à jour à {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:11
+msgid "publicStatus.moneySubtitleLocked"
+msgstr "Taux figés de {month}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:25
+msgid "publicStatus.listLabel"
+msgstr "Liste publique des abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:31
+msgid "publicStatus.notFoundTitle"
+msgstr "Page publique indisponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:15
+msgid "publicStatus.visibleMoneySubtitle"
+msgstr "{count, plural, =0 {0 pris en compte dans les totaux} one {# pris en compte dans les totaux} other {# pris en compte dans les totaux}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:28
+msgid "publicStatus.nextBillingDate"
+msgstr "Échéance ou renouvellement : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:18
+msgid "publicStatus.upcomingSubtitle"
+msgstr "Échéance ou renouvellement proche"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:14
+msgid "publicStatus.visibleCount"
+msgstr "Abonnements visibles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:9
+msgid "publicStatus.annualTotal"
+msgstr "Total annualisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:26
+msgid "publicStatus.startDate"
+msgstr "Début : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:30
+msgid "publicStatus.subscriptionDailyCostToDate"
+msgstr "Coût quotidien à ce jour {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:12
+msgid "publicStatus.moneySubtitleLive"
+msgstr "Additionné en {currency} avec les taux en direct"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:10
+msgid "publicStatus.moneySubtitle"
+msgstr "Additionné en {currency}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:33
+msgid "publicStatus.errorTitle"
+msgstr "Impossible de charger la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:29
+msgid "publicStatus.subscriptionDailyAverage"
+msgstr "Par jour {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:8
+msgid "publicStatus.monthlyTotalSubtitle"
+msgstr "Par jour {amount} · {basis}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:24
+msgid "publicStatus.emptyTitle"
+msgstr "Aucun abonnement visible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:21
+msgid "publicStatus.generatedAt"
+msgstr "Mis à jour à {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:7
+msgid "publicStatus.monthlyTotal"
+msgstr "Total mensuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:17
+msgid "publicStatus.upcomingCount"
+msgstr "7 prochains jours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:13
+msgid "publicStatus.ratesLoading"
+msgstr "Mise à jour des taux"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:16
+msgid "publicStatus.activeCount"
+msgstr "Actifs et essais"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:23
+msgid "publicStatus.truncated"
+msgstr "Il y a beaucoup d'abonnements ; seuls les 500 premiers sont affichés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:5
+msgid "publicStatus.title"
+msgstr "Statut des abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:22
+msgid "publicStatus.updatedAt"
+msgstr "Enregistrement mis à jour : {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:34
+msgid "publicStatus.errorDescription"
+msgstr "Actualisez la page et réessayez plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:27
+msgid "publicStatus.purchaseDate"
+msgstr "Acheté le {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:20
+msgid "publicStatus.inactiveSubtitle"
+msgstr "Expiré, en pause ou résilié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:32
+msgid "publicStatus.notFoundDescription"
+msgstr "Ce lien n'existe pas, a été révoqué ou a été régénéré."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/public-status.ts:19
+msgid "publicStatus.inactiveCount"
+msgstr "Inactifs"

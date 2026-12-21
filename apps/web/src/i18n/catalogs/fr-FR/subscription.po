@@ -1,0 +1,3794 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:362
+msgid "subscriptions.advanced.previewSeparator"
+msgstr ", "
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:670
+msgid "statistics.trendAccessibleItemSeparator"
+msgstr "; "
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:277
+msgid "subscriptions.filteredCount"
+msgstr "(filtré sur {count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:687
+msgid "statistics.monthlyCostHint"
+msgstr "(base mensuelle moyenne)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:689
+msgid "statistics.monthlyBudgetHint"
+msgstr "(budget mensuel : {amount})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:642
+msgid "statistics.ratesUpdatedAt"
+msgstr "(taux mis à jour le {date})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:688
+msgid "statistics.subscriptionCountHint"
+msgstr "(nombre d'abonnements)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:725
+msgid "calendar.renewalCount"
+msgstr "{count, plural, =0 {0 événements} one {# événement} other {# événements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:680
+msgid "statistics.trendDetailsCount"
+msgstr "Abonnements : {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:760
+msgid "subscriptions.display.groupCount"
+msgstr "{count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:136
+msgid "subscription.costSharing.memberCount"
+msgstr "{count, plural, =0 {0 membres} one {# membre} other {# membres}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:599
+msgid "aiRecognition.draftsCount"
+msgstr "{count, plural, =0 {0 brouillons} one {# brouillon} other {# brouillons}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:600
+msgid "aiRecognition.draftsCountWithElapsed"
+msgstr "{count, plural, =0 {0 brouillons} one {# brouillon} other {# brouillons}} · généré en {seconds} s"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:601
+msgid "aiRecognition.draftBlockingSummary"
+msgstr "{count, plural, =0 {0 brouillons ont} one {# brouillon a} other {# brouillons ont}} encore {issues, plural, one {# champ obligatoire} other {# champs obligatoires}} à compléter avant de générer l'aperçu d'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:459
+msgid "import.previewCount"
+msgstr "{count, plural, =0 {0 enregistrements} one {# enregistrement} other {# enregistrements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:361
+msgid "subscriptions.advanced.selectionCount"
+msgstr "{count, plural, =0 {0 sélectionnés} one {# sélectionné} other {# sélectionnés}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:568
+msgid "aiRecognition.imageCount"
+msgstr "{count}/{max} images"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:671
+msgid "statistics.trendItemSingleDate"
+msgstr "{date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:710
+msgid "upcoming.eventOn"
+msgstr "{date} · {event}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:735
+msgid "calendar.dayRenewalCount"
+msgstr "{date} : {count, plural, =0 {0 événements} one {# événement} other {# événements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:672
+msgid "statistics.trendItemSingleDateCount"
+msgstr "{date} ×{count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:734
+msgid "calendar.dayRenewals"
+msgstr "Renouvellements et échéances du {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:263
+msgid "subscription.card.expiresInDays"
+msgstr "Expire dans {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:261
+msgid "subscription.card.renewsInDays"
+msgstr "Renouvellement dans {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:709
+msgid "upcoming.daysShort"
+msgstr "{days} j"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:494
+msgid "import.warning.dateInvalid"
+msgstr "{field} est absent ou non valide. Renewlet a utilisé {fallback}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:367
+msgid "subscriptions.advanced.rangeSummary"
+msgstr "Du {from} au {to}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:677
+msgid "statistics.trendDetailsTitle"
+msgstr "Détail de {month}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:668
+msgid "statistics.trendAccessibleItem"
+msgstr "{month} : charges à venir {cashflow}, éléments {cashflowItems} ; coût mensuel amorti {amortized}, éléments {amortizedItems}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:669
+msgid "statistics.trendAccessibleItemDetail"
+msgstr "{name} {amount}, {meta}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:490
+msgid "import.warning.forSubscription"
+msgstr "{name} : {warning}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:230
+msgid "subscription.renew.memberDates.label"
+msgstr "Date d'arrivée de {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:563
+msgid "aiRecognition.imageSizeBytes"
+msgstr "{size} o"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:564
+msgid "aiRecognition.imageSizeKb"
+msgstr "{size} Ko"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:565
+msgid "aiRecognition.imageSizeMb"
+msgstr "{size} Mo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:673
+msgid "statistics.trendItemDateRange"
+msgstr "{start} - {end} ×{count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:665
+msgid "statistics.trendMonthLabel"
+msgstr "{year}-{month}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:637
+msgid "statistics.perMonth"
+msgstr "/ mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:363
+msgid "subscriptions.advanced.previewOverflow"
+msgstr "+{count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:723
+msgid "calendar.more"
+msgstr "+{count} de plus"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:97
+msgid "subscription.priceReference"
+msgstr "≈ {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:532
+msgid "import.warning.aiLowConfidence"
+msgstr "L'IA a une faible confiance pour cet abonnement. Confirmez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:524
+msgid "import.warning.aiConfigSuggested"
+msgstr "L'IA a suggéré une nouvelle catégorie ou un nouveau moyen de paiement. Confirmez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:516
+msgid "import.warning.aiGroupSuggestions"
+msgstr "Valeurs suggérées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:618
+msgid "aiRecognition.suggestedMetadata"
+msgstr "Champs suggérés par l'IA : {fields}. Confirmez-les avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:535
+msgid "import.warning.aiPriceUncertain"
+msgstr "L'IA n'a pas pu confirmer le prix. Vérifiez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:523
+msgid "import.warning.aiCategoryUncertain"
+msgstr "L'IA n'a pas pu confirmer la catégorie. Vérifiez-la avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:522
+msgid "import.warning.aiBillingCycleUncertain"
+msgstr "L'IA n'a pas pu confirmer le cycle de facturation. Vérifiez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:536
+msgid "import.warning.aiPaymentMethodUncertain"
+msgstr "L'IA n'a pas pu confirmer le moyen de paiement. Vérifiez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:529
+msgid "import.warning.aiDateUncertain"
+msgstr "L'IA n'a pas pu confirmer la date. Vérifiez-la avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:541
+msgid "import.warning.aiStatusUncertain"
+msgstr "L'IA n'a pas pu confirmer le statut de l'abonnement. Vérifiez-le avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:526
+msgid "import.warning.aiCurrencyUncertain"
+msgstr "L'IA n'a pas pu confirmer la devise. Vérifiez-la avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:543
+msgid "import.warning.aiWebsiteUncertain"
+msgstr "L'IA n'a pas pu confirmer le site officiel avec une confiance élevée. Vérifiez le champ du site."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:581
+msgid "aiRecognition.recognizeFailedDescription"
+msgstr "La reconnaissance par IA a échoué. Vérifiez la saisie et la configuration du modèle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:284
+msgid "subscriptions.aiRecognizeAdd"
+msgstr "Ajouter avec la reconnaissance par IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:544
+msgid "aiRecognition.dialogTitle"
+msgstr "Reconnaissance d'abonnements par IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:530
+msgid "import.warning.aiEmptySubscriptionSkipped"
+msgstr "L'IA a renvoyé un abonnement vide, il a donc été ignoré."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:531
+msgid "import.warning.aiGeneric"
+msgstr "L'IA a renvoyé une note à vérifier. Contrôlez ce brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:533
+msgid "import.warning.aiOneTimeTermInvalid"
+msgstr "L'IA a renvoyé une durée de service ponctuel non valide. Corrigez-la dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:534
+msgid "import.warning.aiPriceInvalid"
+msgstr "L'IA a renvoyé un prix non valide. Corrigez-le dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:521
+msgid "import.warning.aiBillingCycleInvalid"
+msgstr "L'IA a renvoyé un cycle de facturation non valide. Corrigez-le dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:537
+msgid "import.warning.aiReminderInvalid"
+msgstr "L'IA a renvoyé des paramètres de rappel non valides. Corrigez-les dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:528
+msgid "import.warning.aiDateInvalid"
+msgstr "L'IA a renvoyé une date non valide. Corrigez-la dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:527
+msgid "import.warning.aiCustomCycleInvalid"
+msgstr "L'IA a renvoyé un cycle personnalisé non valide. Corrigez-le dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:542
+msgid "import.warning.aiTooManySubscriptionsTruncated"
+msgstr "L'IA a renvoyé plus d'abonnements que la limite. Renewlet a conservé les 100 premiers."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:540
+msgid "import.warning.aiStatusInvalid"
+msgstr "L'IA a renvoyé un statut d'abonnement non valide. Corrigez-le dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:525
+msgid "import.warning.aiCurrencyInvalid"
+msgstr "L'IA a renvoyé une devise non valide. Corrigez-la dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:538
+msgid "import.warning.aiRepeatReminderInvalid"
+msgstr "L'IA a renvoyé des paramètres de rappel répété non valides. Corrigez-les dans le brouillon."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:431
+msgid "import.wallosGuideApiTitle"
+msgstr "JSON d'API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:438
+msgid "import.wallosGuideZipTitle"
+msgstr "backup.zip"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:414
+msgid "import.wallosGuideDescription"
+msgstr "backup.zip conserve la base et les logos. Le JSON de l'interface sert seulement aux transferts légers."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:440
+msgid "import.wallosGuideValueCode"
+msgstr "code"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:434
+msgid "import.wallosGuideValueCodeOrId"
+msgstr "code / id"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:439
+msgid "import.wallosGuideZipNote"
+msgstr "Base + logos locaux"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:63
+msgid "subscription.addToCalendarDownloaded"
+msgstr "Fichier ICS généré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:64
+msgid "subscription.addToCalendarDownloadFailed"
+msgstr "Échec de la génération du fichier ICS"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:421
+msgid "import.wallosGuideColumnLogo"
+msgstr "Logo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:484
+msgid "import.assetProgress"
+msgstr "Logo {done}/{total}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:450
+msgid "import.assetUploadFailed"
+msgstr "Échec du téléversement du logo. Retirez le logo problématique et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:65
+msgid "subscription.addToCalendarCalendarName"
+msgstr "Renewlet - {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:424
+msgid "import.wallosGuideJsonTitle"
+msgstr "JSON de l'interface"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:501
+msgid "import.warning.wallosCurrencyIdOnly"
+msgstr "Le contenu de l'API Wallos n'a que currency_id, sans currencies.code. Renewlet a utilisé la devise par défaut actuelle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:497
+msgid "import.warning.wallosMissingLogoFile"
+msgstr "Le fichier de logo Wallos n'est pas inclus dans ce paquet d'importation. Il a été ignoré et peut être modifié dans l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:496
+msgid "import.warning.wallosExternalLogo"
+msgstr "Le logo Wallos est une URL externe et a été conservé tel quel."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:504
+msgid "import.error.wallosTableTooLarge"
+msgstr "Une table SQLite Wallos contient plus de 1 000 lignes. Divisez la sauvegarde avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:493
+msgid "import.warning.wallosDisplayLowConfidence"
+msgstr "Le JSON de l'interface Wallos ne contient pas les identifiants d'origine. Les importations suivantes correspondent par nom, site, catégorie et cycle de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:502
+msgid "import.warning.currencySymbolAmbiguous"
+msgstr "Le symbole de prix Wallos {symbol} peut désigner plusieurs devises. Importé en {currency}. Vous pouvez le modifier dans l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:488
+msgid "import.field.wallosDueDate"
+msgstr "Date d'échéance Wallos"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:489
+msgid "import.field.wallosStartDate"
+msgstr "Date de début Wallos"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:413
+msgid "import.wallosGuideTitle"
+msgstr "Note sur la source Wallos"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:452
+msgid "import.wallosUser"
+msgstr "Utilisateur Wallos"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:500
+msgid "import.warning.wallosNotifyDisabled"
+msgstr "Les notifications de cet abonnement Wallos étaient désactivées, il a donc été importé comme « Ne pas rappeler ». Vous pouvez le modifier dans l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:443
+msgid "import.wallosGuideDbTitle"
+msgstr "wallos.db"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:181
+msgid "subscription.oneTimeDateHelp"
+msgstr "Les achats ponctuels ne calculent pas automatiquement une autre date de renouvellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:498
+msgid "import.warning.wallosOneTime"
+msgstr "L'achat ponctuel a été importé comme un achat à vie et ne se renouvelle pas automatiquement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:105
+msgid "subscription.field.oneTimeMode"
+msgstr "Type d'achat ponctuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:720
+msgid "calendar.previousMonth"
+msgstr "Mois précédent"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:127
+msgid "subscription.costSharing.memberJoinedDate"
+msgstr "Date d'arrivée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:721
+msgid "calendar.nextMonth"
+msgstr "Mois suivant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:247
+msgid "subscription.detail.nextBilling"
+msgstr "Prochaine facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:730
+msgid "calendar.nextBilling"
+msgstr "Prochaine facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:32
+msgid "subscription.addToCalendarOneTimeIndependentNotice"
+msgstr "Le téléchargement ICS et les services de calendrier en ligne sont des actions ponctuelles indépendantes et n'exigent pas de lien d'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:36
+msgid "subscription.addToCalendarDownloadIcs"
+msgstr "Télécharger le fichier ICS"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:187
+msgid "subscription.reminderDisabledStatus"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:191
+msgid "subscription.reminderDisabledCsv"
+msgstr "Aucun rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:270
+msgid "subscription.card.reminderDisabled"
+msgstr "Aucun rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:376
+msgid "subscriptions.advanced.reminderDisabled"
+msgstr "Aucun rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:186
+msgid "subscription.reminderDisabled"
+msgstr "Ne pas rappeler"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:344
+msgid "subscriptions.advanced.any"
+msgstr "Tous"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:425
+msgid "import.wallosGuideJsonNote"
+msgstr "Export du profil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:18
+msgid "subscription.addToCalendarDescription"
+msgstr "Choisissez la synchronisation continue pour « {name} », ou ajoutez-le une fois à un calendrier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:20
+msgid "subscription.addToCalendarExpiryDescription"
+msgstr "Choisissez la synchronisation continue pour « {name} », ou ajoutez une fois cette échéance de service à un calendrier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:21
+msgid "subscription.addToCalendarEventDate"
+msgstr "Date de l'événement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:22
+msgid "subscription.addToCalendarEventType"
+msgstr "Type d'événement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:556
+msgid "aiRecognition.imageInvalid"
+msgstr "Seules les images PNG, JPG ou WebP jusqu'à 5 Mo sont acceptées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:445
+msgid "import.wallosGuideValueFilenameOnly"
+msgstr "Nom de fichier seulement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:371
+msgid "subscriptions.advanced.unpinnedOnly"
+msgstr "Non épinglés seulement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:427
+msgid "import.wallosGuideValueDefaultCurrency"
+msgstr "Symbole seulement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:370
+msgid "subscriptions.advanced.pinnedOnly"
+msgstr "Épinglés seulement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:708
+msgid "upcoming.todayShort"
+msgstr "Aujourd'hui"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:262
+msgid "subscription.card.expiresToday"
+msgstr "Expire aujourd'hui"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:260
+msgid "subscription.card.renewsToday"
+msgstr "Se renouvelle aujourd'hui"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:382
+msgid "subscriptions.advanced.chipFrom"
+msgstr "À partir du {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:663
+msgid "statistics.trendCashflowHint"
+msgstr "Projette les charges des 12 prochains mois à partir d'aujourd'hui, selon les cycles et les prix actuels."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:199
+msgid "subscription.publicHidden"
+msgstr "Masquer de la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:237
+msgid "subscription.publicHide"
+msgstr "Masquer de la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:705
+msgid "dashboard.emptyTitle"
+msgstr "Commencez par votre premier abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:253
+msgid "subscription.detail.paymentType"
+msgstr "Type de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:301
+msgid "subscriptions.paymentTypeFilter.label"
+msgstr "Type de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:96
+msgid "subscription.field.price"
+msgstr "Prix"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:391
+msgid "subscriptions.csv.price"
+msgstr "Prix"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:173
+msgid "subscription.oneTimeTermHelp"
+msgstr "Le prix est amorti en dépense mensuelle moyenne et annualisée sur toute la durée du service. L'échéance peut faire l'objet d'un rappel, mais n'est pas traitée comme un renouvellement automatique."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:561
+msgid "aiRecognition.imageOptimizingCount"
+msgstr "Optimisation de {count, plural, =0 {0 images} one {# image} other {# images}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:255
+msgid "subscription.publicVisibilityVisible"
+msgstr "Visible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:606
+msgid "aiRecognition.confidenceLowShort"
+msgstr "Faible confiance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:611
+msgid "aiRecognition.draftFilterLowConfidence"
+msgstr "Faible confiance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:605
+msgid "aiRecognition.confidenceLow"
+msgstr "Faible confiance, à vérifier avec soin"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:9
+msgid "subscription.field.balanceCurrency"
+msgstr "Devise du solde"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:138
+msgid "subscription.costSharing.yourShare"
+msgstr "Votre part"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:545
+msgid "aiRecognition.dialogDescription"
+msgstr "Utilisez le modèle d'IA configuré pour générer des brouillons d'abonnements modifiables, puis vérifiez-les avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:631
+msgid "aiRecognition.useCurrentDraftValue"
+msgstr "Utiliser la valeur actuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:152
+msgid "subscription.placeholder.name"
+msgstr "p. ex. Netflix, Spotify"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:156
+msgid "subscription.placeholder.notes"
+msgstr "Par exemple : une description du service issue du site officiel ou du produit"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:76
+msgid "subscription.dialogEditSubmit"
+msgstr "Enregistrer les modifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:7
+msgid "subscription.balanceRemoveHint"
+msgstr "L'enregistrement supprimera le solde enregistré."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:477
+msgid "import.logoEdit"
+msgstr "Modifier le logo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:480
+msgid "import.logoEditTitle"
+msgstr "Modifier le logo d'importation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:74
+msgid "subscription.dialogEditDescription"
+msgstr "Mettez à jour le nom, le prix, le cycle, les dates, le logo et les étiquettes de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:658
+msgid "statistics.annualSavings"
+msgstr "Économies annuelles (abonnements inactifs)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:656
+msgid "statistics.monthlySavings"
+msgstr "Économies mensuelles (abonnements inactifs)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:659
+msgid "statistics.annualSavingsDescription"
+msgstr "Économies mensuelles des abonnements inactifs multipliées par 12, utiles pour estimer la dépense annuelle d'abonnements évitée."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:619
+msgid "aiRecognition.draftBlockingEditorTitle"
+msgstr "Complétez d'abord {count, plural, =0 {0 champs obligatoires} one {# champ obligatoire} other {# champs obligatoires}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:286
+msgid "subscriptions.bulkVisibilitySelectPage"
+msgstr "Tout sélectionner"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:287
+msgid "subscriptions.bulkVisibilitySelectLoaded"
+msgstr "Tout sélectionner sur cette page"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:470
+msgid "import.filter.all"
+msgstr "Tous"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:609
+msgid "aiRecognition.draftFilterAll"
+msgstr "Tous"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:353
+msgid "subscriptions.advanced.allPaymentMethods"
+msgstr "Tous les moyens de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:358
+msgid "subscriptions.advanced.allCurrencies"
+msgstr "Toutes les devises"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:254
+msgid "subscription.detail.publicVisibility"
+msgstr "Statut public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:374
+msgid "subscriptions.advanced.publicVisibleOnly"
+msgstr "Visibles sur la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:372
+msgid "subscriptions.advanced.publicHidden"
+msgstr "Visibilité sur la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:373
+msgid "subscriptions.advanced.publicHiddenOnly"
+msgstr "Masqués sur la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:276
+msgid "subscriptions.count"
+msgstr "{count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:696
+msgid "dashboard.totalSubscriptions"
+msgstr "{count, plural, =0 {0 abonnements au total} one {# abonnement au total} other {# abonnements au total}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:346
+msgid "subscriptions.advanced.no"
+msgstr "Non"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:188
+msgid "subscription.reminderDisabledHelp"
+msgstr "Aucun rappel d'échéance ne sera envoyé, et les rappels répétés restent désactivés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:555
+msgid "aiRecognition.imageLimit"
+msgstr "Téléversez jusqu'à {count, plural, =0 {0 images} one {# image} other {# images}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:651
+msgid "statistics.mostExpensive"
+msgstr "Abonnement le plus cher"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:652
+msgid "statistics.mostExpensiveNamed"
+msgstr "Le plus cher : {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:455
+msgid "import.conflictMode"
+msgstr "Gestion des conflits"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:589
+msgid "aiRecognition.streamStatus.error"
+msgstr "Erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:120
+msgid "subscription.costSharing.splitMode"
+msgstr "Répartition"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:100
+msgid "subscription.field.category"
+msgstr "Catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:246
+msgid "subscription.detail.category"
+msgstr "Catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:318
+msgid "subscriptions.category.open"
+msgstr "Catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:394
+msgid "subscriptions.csv.category"
+msgstr "Catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:729
+msgid "calendar.category"
+msgstr "Catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:68
+msgid "subscription.addToCalendar.description.category"
+msgstr "Catégorie : {category}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:319
+msgid "subscriptions.category.selectedCount"
+msgstr "Catégories ({count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:684
+msgid "statistics.categoryView"
+msgstr "Vue par catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:758
+msgid "subscriptions.display.switchToList"
+msgstr "Passer à la vue liste"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:757
+msgid "subscriptions.display.switchToGrid"
+msgstr "Passer à la vue grille"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:205
+msgid "subscription.cloneSubmit"
+msgstr "Créer une copie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:158
+msgid "subscription.tags.create"
+msgstr "Créer l'étiquette « {tag} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:383
+msgid "subscriptions.advanced.chipTo"
+msgstr "Jusqu'au {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:264
+msgid "subscription.card.expiresPrefix"
+msgstr "Expire : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:267
+msgid "subscription.card.duePrefix"
+msgstr "Échéance : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:24
+msgid "subscription.addToCalendarExpiryEvent"
+msgstr "Événement d'échéance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:309
+msgid "subscriptions.sort.renewalAsc"
+msgstr "Renouvellement le plus proche"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:310
+msgid "subscriptions.sort.renewalDesc"
+msgstr "Renouvellement le plus lointain"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:114
+msgid "subscription.field.reminder"
+msgstr "Rappel de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:112
+msgid "subscription.field.expiryDate"
+msgstr "Date d'échéance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:113
+msgid "subscription.field.nextBillingDate"
+msgstr "Date de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:248
+msgid "subscription.detail.expiryDate"
+msgstr "Date d'échéance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:397
+msgid "subscriptions.csv.nextBillingDate"
+msgstr "Date de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:82
+msgid "subscription.validation.dateOrderInvalid"
+msgstr "La date de renouvellement ne peut pas être antérieure à la date de début."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:182
+msgid "subscription.oneTimeTermDateHelp"
+msgstr "La date d'échéance est calculée à partir de la date d'achat et de la durée du service."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:643
+msgid "statistics.refreshRates"
+msgstr "Actualiser les taux"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:209
+msgid "subscription.renew.refresh"
+msgstr "Actualiser le détail du renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:640
+msgid "statistics.budgetRemaining"
+msgstr "Budget restant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:26
+msgid "subscription.addToCalendarSyncLoading"
+msgstr "Chargement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:27
+msgid "subscription.addToCalendarSyncFailed"
+msgstr "Échec du chargement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:94
+msgid "subscription.validation.tagTooLong"
+msgstr "Une étiquette ne peut pas dépasser {count, plural, =0 {0 caractères} one {# caractère} other {# caractères}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:314
+msgid "subscriptions.sort.priceAsc"
+msgstr "Paiement unitaire le plus bas"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:313
+msgid "subscriptions.sort.priceDesc"
+msgstr "Paiement unitaire le plus élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:31
+msgid "subscription.addToCalendarOneTimeAdd"
+msgstr "Ajouter une fois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:681
+msgid "statistics.trendDetailsShareLabel"
+msgstr "{percent} du total"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:697
+msgid "dashboard.upcomingRenewals"
+msgstr "Renouvellements à venir"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:433
+msgid "import.wallosGuideValueOriginalId"
+msgstr "Identifiant d'origine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:562
+msgid "aiRecognition.imageOptimizedFrom"
+msgstr "Original {size}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:419
+msgid "import.wallosGuideColumnId"
+msgstr "Identifiant d'origine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:231
+msgid "subscription.renew.memberDates.original"
+msgstr "Date précédente : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:548
+msgid "aiRecognition.openSettings"
+msgstr "Ouvrir les paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:236
+msgid "subscription.unpin"
+msgstr "Désépingler"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:183
+msgid "subscription.oneTimeBuyoutDateHelp"
+msgstr "Conserve seulement la date d'achat et reste hors des calendriers de renouvellement ou d'échéance."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:481
+msgid "import.logoPreviewHint"
+msgstr "N'affecte que cette importation. L'aperçu ne téléverse pas les fichiers."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:139
+msgid "subscription.costSharing.recoverableAmount"
+msgstr "À récupérer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:460
+msgid "import.ready"
+msgstr "Prêt"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:586
+msgid "aiRecognition.streamTextPreview"
+msgstr "Sortie visible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:436
+msgid "import.wallosGuideValueOptional"
+msgstr "Facultatif"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:506
+msgid "import.error.sourceIdDuplicate"
+msgstr "Ce fichier d'importation contient des identifiants source en double. Supprimez les doublons ou ignorez-en un."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:25
+msgid "subscription.addToCalendarSyncStatus"
+msgstr "Statut de synchronisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:390
+msgid "subscriptions.csv.name"
+msgstr "Nom"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:315
+msgid "subscriptions.sort.nameAsc"
+msgstr "Nom A-Z"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:316
+msgid "subscriptions.sort.nameDesc"
+msgstr "Nom Z-A"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:200
+msgid "subscription.publicHiddenHelp"
+msgstr "Lorsque l'affichage public est activé, cet abonnement n'apparaîtra pas sur le panneau de statut public."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:166
+msgid "subscription.customCycleUnit.week"
+msgstr "semaines"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:454
+msgid "import.conflictDescription"
+msgstr "Lorsque la même source et le même identifiant source existent déjà, remplacez l'enregistrement actuel ou ignorez-le. Le remplacement écrase tout l'enregistrement. Si la source n'a pas de solde, le solde existant est supprimé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:170
+msgid "subscription.oneTimeMode.term"
+msgstr "Durée de service fixe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:306
+msgid "subscriptions.paymentTypeFilter.fixedTerm"
+msgstr "Durée de service fixe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:559
+msgid "aiRecognition.imageLargeAfterOptimization"
+msgstr "L'image a été optimisée autant que possible, mais elle reste volumineuse. La reconnaissance peut être plus lente."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:557
+msgid "aiRecognition.imageTooLarge"
+msgstr "L'image dépasse 5 Mo. Choisissez une capture plus petite et nette."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:572
+msgid "aiRecognition.imagePreviewTitle"
+msgstr "Aperçu de l'image"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:238
+msgid "subscription.publicShow"
+msgstr "Afficher sur la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:33
+msgid "subscription.addToCalendarSubscribeSystem"
+msgstr "S'abonner dans le calendrier du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:58
+msgid "subscription.addToCalendarOnlineServices"
+msgstr "Services de calendrier en ligne"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:204
+msgid "subscription.cloneDialogDescription"
+msgstr "Créez un nouvel abonnement à partir de « {name} ». Vous pouvez ajuster chaque champ avant d'enregistrer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:632
+msgid "aiRecognition.editorSectionBasic"
+msgstr "Informations de base et de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:73
+msgid "subscription.dialogCreateDescription"
+msgstr "Créez un abonnement après avoir renseigné son nom, son prix, son cycle, ses dates, son logo et ses étiquettes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:116
+msgid "subscription.field.notes"
+msgstr "Notes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:126
+msgid "subscription.costSharing.memberNotePlaceholder"
+msgstr "Note"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:70
+msgid "subscription.addToCalendar.description.notes"
+msgstr "Notes : {notes}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:202
+msgid "subscription.copy"
+msgstr "Copier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:39
+msgid "subscription.addToCalendarCopyFeedUrl"
+msgstr "Copier l'URL"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:203
+msgid "subscription.cloneDialogTitle"
+msgstr "Dupliquer l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:435
+msgid "import.wallosGuideValueExternalOrAutoLogo"
+msgstr "Externe ou correspondance auto"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:422
+msgid "import.wallosGuideColumnUsers"
+msgstr "Utilisateurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:165
+msgid "subscription.customCycleUnit.day"
+msgstr "jours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:174
+msgid "subscription.daysUnit"
+msgstr "jours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:175
+msgid "subscription.daysPlaceholder"
+msgstr "Jours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:135
+msgid "subscription.costSharing.doneManagingMembers"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:343
+msgid "subscriptions.advanced.done"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:694
+msgid "dashboard.realTimeRates"
+msgstr "Taux de change en direct ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:118
+msgid "subscription.costSharing.title"
+msgstr "Partage des frais"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:485
+msgid "import.applyProgress"
+msgstr "Importation {done}/{total}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:401
+msgid "import.description"
+msgstr "Importez une sauvegarde Renewlet, ou migrez un JSON Wallos, un backup.zip et des bases SQLite."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:510
+msgid "import.error.confidenceInvalid"
+msgstr "Les informations de correspondance de l'importation ne sont pas valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:449
+msgid "import.applyFailed"
+msgstr "Échec de l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:487
+msgid "import.successResult"
+msgstr "Importation terminée. Créations : {creates}. Remplacements : {replaces}. Éléments ignorés : {skips}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:283
+msgid "subscriptions.importData"
+msgstr "Importer des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:400
+msgid "import.title"
+msgstr "Importer des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:505
+msgid "import.error.workerParseFailed"
+msgstr "L'analyse d'importation en arrière-plan a échoué."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:448
+msgid "import.parseFailed"
+msgstr "Échec de l'analyse du fichier d'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:410
+msgid "import.fileTooLarge"
+msgstr "L'importation dépasse 8 Mo ou 1 000 abonnements. Divisez-la et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:509
+msgid "import.error.sourceIdInvalid"
+msgstr "L'identifiant source de l'importation n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:508
+msgid "import.error.sourceInvalid"
+msgstr "La source d'importation n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:412
+msgid "import.optionsTitle"
+msgstr "Paramètres d'importation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:507
+msgid "import.error.keyRequired"
+msgstr "Un élément d'importation n'a pas d'informations de correspondance de source."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:447
+msgid "import.previewFailed"
+msgstr "Échec de l'aperçu d'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:281
+msgid "subscriptions.exportCsv"
+msgstr "Exporter en CSV"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:279
+msgid "subscriptions.exportJson"
+msgstr "Exporter la sauvegarde ZIP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:280
+msgid "subscriptions.exportJsonWithSecrets"
+msgstr "Exporter la sauvegarde ZIP avec les paramètres sensibles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:282
+msgid "subscriptions.exportFailed"
+msgstr "Échec de l'exportation. Veuillez réessayer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:278
+msgid "subscriptions.exportMenu"
+msgstr "Exporter les abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:293
+msgid "subscriptions.bulkVisibilityConfirmSelected"
+msgstr "Mettre à jour la visibilité publique {count, plural, one {de l’abonnement sélectionné} other {des # abonnements sélectionnés}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:211
+msgid "subscription.renew.resultUnknown"
+msgstr "Le résultat de l'enregistrement est inconnu. Actualisez le détail avant de réessayer, pour éviter de renouveler deux fois."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:407
+msgid "import.fileEmpty"
+msgstr "Aucun fichier sélectionné"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:639
+msgid "statistics.budgetUsed"
+msgstr "Utilisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:297
+msgid "subscriptions.bulkVisibilityPartial"
+msgstr "{changed} mis à jour ; {failed} en échec. Les éléments en échec restent sélectionnés pour réessayer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:590
+msgid "aiRecognition.streamStatus.stopped"
+msgstr "Arrêté"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:28
+msgid "subscription.addToCalendarSyncEnabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:588
+msgid "aiRecognition.streamStatus.complete"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:53
+msgid "subscription.addToCalendarOpenSystemResult"
+msgstr "Tentative d'ouverture du calendrier du système. S'il ne s'ouvre pas, copiez l'URL et ajoutez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:657
+msgid "statistics.monthlySavingsDescription"
+msgstr "Équivalent mensuel des abonnements en pause, résiliés et expirés. Cela exclut les abonnements actifs et en essai, et ce n'est pas le budget restant."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:749
+msgid "subscription.pauseSuccess"
+msgstr "{name} mis en pause"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:453
+msgid "import.conflictTitle"
+msgstr "Abonnements existants de la même source"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:596
+msgid "aiRecognition.elapsedRunning"
+msgstr "Écoulé {seconds} s"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:584
+msgid "aiRecognition.streamDraftsSeen"
+msgstr "Brouillons vus"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:210
+msgid "subscription.renew.refreshed"
+msgstr "Dernier enregistrement : {amount}, prochaine date de facturation {date}. Vos saisies sont conservées. Vérifiez si le renouvellement a déjà été enregistré avant d'en confirmer un autre."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:569
+msgid "aiRecognition.imageMaxReached"
+msgstr "Limite atteinte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:265
+msgid "subscription.card.expired"
+msgstr "Expiré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:266
+msgid "subscription.card.expiredDays"
+msgstr "Expiré depuis {days, plural, =0 {0 jours} one {# jour} other {# jours}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:291
+msgid "subscriptions.bulkVisibilitySelected"
+msgstr "{count, plural, =0 {0 sélectionnés} one {# sélectionné} other {# sélectionnés}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:256
+msgid "subscription.publicVisibilityHidden"
+msgstr "Masqué"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:420
+msgid "import.wallosGuideColumnCurrency"
+msgstr "Devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:432
+msgid "import.wallosGuideApiNote"
+msgstr "Mieux avec les tables de correspondance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:121
+msgid "subscription.costSharing.equal"
+msgstr "À parts égales"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:650
+msgid "statistics.avgMonthly"
+msgstr "Coût mensuel moyen des abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:168
+msgid "subscription.customCycleUnit.year"
+msgstr "ans"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:649
+msgid "statistics.annualCost"
+msgstr "Coût annuel ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:129
+msgid "subscription.costSharing.customAmount"
+msgstr "Montant à récupérer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:216
+msgid "subscription.renew.modeContinue"
+msgstr "Poursuivre le cycle de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:345
+msgid "subscriptions.advanced.yes"
+msgstr "Oui"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:178
+msgid "subscription.autoRenewHelp"
+msgstr "Lorsqu'il est activé, les abonnements récurrents en retard sont avancés par la tâche en arrière-plan. Lorsqu'il est désactivé, renouvelez-les manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:81
+msgid "subscription.validation.startDateRequiredForAutoCalculate"
+msgstr "La date de début est obligatoire lorsque le calcul automatique est activé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:257
+msgid "subscription.card.startPrefix"
+msgstr "Début :"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:109
+msgid "subscription.field.startDate"
+msgstr "Date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:250
+msgid "subscription.detail.startDate"
+msgstr "Date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:365
+msgid "subscriptions.advanced.nextBillingFrom"
+msgstr "À partir de"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:396
+msgid "subscriptions.csv.startDate"
+msgstr "Date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:731
+msgid "calendar.startDate"
+msgstr "Date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:110
+msgid "subscription.field.startDateOptional"
+msgstr "Date de début (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:740
+msgid "subscription.addToCalendarFeedUrlCopyFailedDescription"
+msgstr "La copie en un clic n'est pas disponible. Sélectionnez cette URL et copiez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:222
+msgid "subscription.renew.currentNextBillingDate"
+msgstr "Prochaine date de facturation actuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:573
+msgid "aiRecognition.imagePreviewUnavailable"
+msgstr "Cette image ne peut pas être prévisualisée dans l'environnement actuel."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:476
+msgid "import.previewFilterEmpty"
+msgstr "Aucun enregistrement ne correspond à ce filtre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:119
+msgid "subscription.costSharing.help"
+msgstr "Le compte actuel paie par défaut. Les membres partagés sont d'autres personnes, et les montants sont ce que vous voulez récupérer auprès d'eux."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:133
+msgid "subscription.costSharing.manageMembersDescription"
+msgstr "Le compte actuel paie par défaut. Gérez les montants à récupérer, les notes et les devises des autres membres partagés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:151
+msgid "subscription.costSharing.collectionReminderLeadToday"
+msgstr "Le jour même"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:613
+msgid "aiRecognition.draftUnknownValue"
+msgstr "À vérifier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:574
+msgid "aiRecognition.thinking"
+msgstr "Contrôle de la réflexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:644
+msgid "statistics.overview"
+msgstr "Vue d'ensemble"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:479
+msgid "import.restoreItem"
+msgstr "Restaurer la ligne"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:295
+msgid "subscriptions.bulkVisibilityConfirmShowTitle"
+msgstr "Rétablir les abonnements sélectionnés sur la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:751
+msgid "subscription.resumeTitle"
+msgstr "Reprendre l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:752
+msgid "subscription.resumeMenu"
+msgstr "Reprendre l'abonnement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:755
+msgid "subscription.resumeDateError"
+msgstr "Pour reprendre, définissez les dates de facturation et de fin d'essai applicables à aujourd'hui ou plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:123
+msgid "subscription.costSharing.memberDefault"
+msgstr "Membre {index}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:91
+msgid "subscription.validation.costSharingMemberJoinedDateRangeInvalid"
+msgstr "Les dates d'arrivée des membres doivent rester dans la période de l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:137
+msgid "subscription.costSharing.memberTotal"
+msgstr "Total des membres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:124
+msgid "subscription.costSharing.memberName"
+msgstr "Nom du membre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:125
+msgid "subscription.costSharing.memberNote"
+msgstr "Note du membre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:140
+msgid "subscription.costSharing.customTotalMismatchHint"
+msgstr "Les montants des membres sont ce que vous voulez récupérer. Ils n'ont pas à égaler le prix de l'abonnement, et la synthèse est convertie dans la devise de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:128
+msgid "subscription.costSharing.memberCurrency"
+msgstr "Devise du montant du membre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:302
+msgid "subscriptions.paymentTypeFilter.all"
+msgstr "Tous les types de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:299
+msgid "subscriptions.allCategories"
+msgstr "Toutes les catégories"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:300
+msgid "subscriptions.allStatuses"
+msgstr "Tous les statuts"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:296
+msgid "subscriptions.bulkVisibilityUnchanged"
+msgstr "Les abonnements sélectionnés ont déjà cette visibilité. Aucun changement n'est nécessaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:234
+msgid "subscription.renewal.manual"
+msgstr "Renouvellement manuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:304
+msgid "subscriptions.paymentTypeFilter.manual"
+msgstr "Renouvellement manuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:6
+msgid "subscription.balanceDescription"
+msgstr "Fonds prépayés saisis manuellement. Ils ne sont ni déduits automatiquement ni inclus dans les dépenses."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:101
+msgid "subscription.field.billingCycle"
+msgstr "Cycle de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:347
+msgid "subscriptions.advanced.billingCycle"
+msgstr "Cycle de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:393
+msgid "subscriptions.csv.billingCycle"
+msgstr "Cycle de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:67
+msgid "subscription.addToCalendar.description.billingCycle"
+msgstr "Cycle de facturation : {cycle}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:513
+msgid "import.error.billingCycleInvalid"
+msgstr "Le cycle de facturation n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:404
+msgid "import.stepApply"
+msgstr "Appliquer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:486
+msgid "import.apply"
+msgstr "Importer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:285
+msgid "subscriptions.bulkPublicVisibility"
+msgstr "Visibilité publique groupée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:517
+msgid "import.warning.aiGroupBatch"
+msgstr "Résultat du lot"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:220
+msgid "subscription.renew.modeRestartShort"
+msgstr "Enregistrer une nouvelle date comme date de début."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:683
+msgid "statistics.breakdown"
+msgstr "Répartition"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:245
+msgid "subscription.detail.dailyCostToDate"
+msgstr "Coût quotidien à ce jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:259
+msgid "subscription.card.dailyCostToDate"
+msgstr "Coût quotidien à ce jour {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:172
+msgid "subscription.oneTimeTermFor"
+msgstr "Pendant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:30
+msgid "subscription.addToCalendarContinuousSync"
+msgstr "Synchronisation continue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:430
+msgid "import.wallosGuideValueLowConfidence"
+msgstr "Correspondance par les détails"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:747
+msgid "dashboard.builtinRates"
+msgstr "Converti aux taux de référence intégrés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:759
+msgid "subscriptions.display.groupByCategory"
+msgstr "Grouper par catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:217
+msgid "subscription.renew.modeContinueShort"
+msgstr "Avancer depuis le point de départ du cycle d'origine."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:664
+msgid "statistics.trendAmortizedHint"
+msgstr "Estime le coût mensuel attribué à chacun des 12 prochains mois selon l'ensemble actuel d'abonnements actifs."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:148
+msgid "subscription.costSharing.collectionReminderAnchorMemberJoined"
+msgstr "Selon la date d'arrivée du membre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:645
+msgid "statistics.personalCostBasis"
+msgstr "Utiliser ma part"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:189
+msgid "subscription.reminderEnabledHelp"
+msgstr "Envoyer des rappels selon la date d'échéance ou de renouvellement de cet abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:307
+msgid "subscriptions.sort.label"
+msgstr "Trier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:417
+msgid "import.wallosGuideBest"
+msgstr "Meilleur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:416
+msgid "import.wallosGuidePreferred"
+msgstr "Recommandé : backup.zip"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:144
+msgid "subscription.costSharing.collectionReminderBefore"
+msgstr "Avant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:193
+msgid "subscription.reminderBefore"
+msgstr "Avant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:150
+msgid "subscription.costSharing.collectionReminderLeadDays"
+msgstr "{days, plural, =0 {0 jours avant} one {# jour avant} other {# jours avant}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:269
+msgid "subscription.card.reminderDays"
+msgstr "Rappel {days, plural, =0 {0 jours avant} one {# jour avant} other {# jours avant}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:252
+msgid "subscription.detail.reminder"
+msgstr "Rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:732
+msgid "calendar.reminder"
+msgstr "Rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:218
+msgid "subscription.renew.modeContinueHelp"
+msgstr "Un renouvellement anticipé conserve le cycle d'origine. Les abonnements en retard avancent à la prochaine date de cycle après aujourd'hui."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:464
+msgid "import.summaryWarning"
+msgstr "Avertissements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:474
+msgid "import.filter.warning"
+msgstr "Avertissements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:585
+msgid "aiRecognition.streamWarningsSeen"
+msgstr "Avertissements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:398
+msgid "subscriptions.csv.reminderDays"
+msgstr "Jours de rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:84
+msgid "subscription.validation.reminderInvalid"
+msgstr "Le délai de rappel doit être « Ne pas rappeler », « Valeur par défaut des paramètres », ou un entier entre 0 et 3 650."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:375
+msgid "subscriptions.advanced.reminderMode"
+msgstr "Statut du rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:698
+msgid "dashboard.next7Days"
+msgstr "Fenêtre de rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:321
+msgid "subscriptions.category.searchPlaceholder"
+msgstr "Rechercher des catégories…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:608
+msgid "aiRecognition.draftSearchPlaceholder"
+msgstr "Rechercher un nom, des notes, un site ou des étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:328
+msgid "subscriptions.tags.searchPlaceholder"
+msgstr "Rechercher des étiquettes…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:359
+msgid "subscriptions.advanced.searchResults"
+msgstr "Résultats de recherche"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:298
+msgid "subscriptions.searchPlaceholder"
+msgstr "Rechercher des abonnements, des étiquettes ou des notes…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:161
+msgid "subscription.search.currency"
+msgstr "Rechercher une devise, un code ou un symbole…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:47
+msgid "subscription.addToCalendarRevoke"
+msgstr "Révoquer le lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:48
+msgid "subscription.addToCalendarRevokeTitle"
+msgstr "Révoquer ce lien d'abonnement ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:108
+msgid "subscription.field.paymentMethod"
+msgstr "Moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:348
+msgid "subscriptions.advanced.paymentMethod"
+msgstr "Moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:69
+msgid "subscription.addToCalendar.description.paymentMethod"
+msgstr "Moyen de paiement : {paymentMethod}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:685
+msgid "statistics.paymentView"
+msgstr "Vue par moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:704
+msgid "dashboard.spendingDistribution"
+msgstr "Répartition des dépenses"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:442
+msgid "import.wallosGuideValueSupported"
+msgstr "Pris en charge"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:408
+msgid "import.fileHint"
+msgstr "Prend en charge les ZIP et JSON Renewlet, le JSON Wallos, backup.zip et wallos.db."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:551
+msgid "aiRecognition.inputHint"
+msgstr "Prend en charge le texte brut, le CSV/TSV et le texte de tableau copié. Pour les fichiers .xlsx, copiez d'abord le contenu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:141
+msgid "subscription.costSharing.collectionReminder"
+msgstr "Rappel de collecte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:145
+msgid "subscription.costSharing.collectionReminderSummary"
+msgstr "Rappel de collecte : {cycle} · {anchor} · {lead}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:147
+msgid "subscription.costSharing.collectionReminderSummaryUnavailableForBuyout"
+msgstr "Rappel de collecte : pas de rappel pour les achats à vie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:146
+msgid "subscription.costSharing.collectionReminderSummaryDisabled"
+msgstr "Rappel de collecte : désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:88
+msgid "subscription.validation.costSharingCollectionReminderInvalid"
+msgstr "Le délai du rappel de collecte doit hériter de la valeur par défaut ou être un entier de 0 à 3 650"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:761
+msgid "subscriptions.category.countScope"
+msgstr "Les nombres indiquent le total d'abonnements de chaque catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:169
+msgid "subscription.customCycleCountPlaceholder"
+msgstr "Nombre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:549
+msgid "aiRecognition.inputText"
+msgstr "Contenu textuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:461
+msgid "import.summaryCreate"
+msgstr "Créer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:466
+msgid "import.action.create"
+msgstr "Créer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:471
+msgid "import.filter.create"
+msgstr "Créer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:429
+msgid "import.wallosGuideValueNone"
+msgstr "Aucun"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:426
+msgid "import.wallosGuideValueHash"
+msgstr "Pas d'identifiant d'origine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:558
+msgid "aiRecognition.imageOptimizeFailed"
+msgstr "Cette image n'a pas pu être optimisée. Choisissez une capture plus petite et nette."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:213
+msgid "subscription.renew.invalidDate"
+msgstr "Impossible de calculer la date de renouvellement. Vérifiez le statut, les dates et le cycle de facturation de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:503
+msgid "import.error.unrecognizedFile"
+msgstr "Le fichier d'importation n'est pas reconnu. Choisissez un export Renewlet v1 ou un export ou une sauvegarde Wallos."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:214
+msgid "subscription.renew.loadFailed"
+msgstr "Impossible de charger l'abonnement. Veuillez réessayer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:676
+msgid "statistics.trendNoItems"
+msgstr "Aucun détail d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:258
+msgid "subscription.card.dailyAverage"
+msgstr "Par jour {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:692
+msgid "dashboard.monthlySpendSubtitle"
+msgstr "Par jour {amount} · {rates}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:244
+msgid "subscription.detail.dailyAverage"
+msgstr "Coût quotidien"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:648
+msgid "statistics.dailyCost"
+msgstr "Coût quotidien ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:176
+msgid "subscription.section.dates"
+msgstr "Paramètres de dates"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:49
+msgid "subscription.addToCalendarRevokeDescription"
+msgstr "L'ancienne URL cessera de fonctionner immédiatement, et cet abonnement ne se mettra plus à jour dans les applications de calendrier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:42
+msgid "subscription.addToCalendarRegenerateDescription"
+msgstr "L'ancienne URL cessera de fonctionner immédiatement. Les applications de calendrier qui utilisent déjà cet abonnement doivent être ajoutées à nouveau."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:750
+msgid "subscription.pauseTitle"
+msgstr "Mettre l'abonnement en pause"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:160
+msgid "subscription.tags.empty"
+msgstr "Aucune étiquette réutilisable pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:666
+msgid "statistics.trendEmpty"
+msgstr "Aucune tendance de dépense prévisible pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:570
+msgid "aiRecognition.imageEmpty"
+msgstr "Aucune image pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:707
+msgid "upcoming.noneNextTwoWeeks"
+msgstr "Aucun renouvellement ni échéance à venir"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:638
+msgid "statistics.noSubscriptionData"
+msgstr "Aucune donnée d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:201
+msgid "subscription.moreActions"
+msgstr "Plus d'actions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:368
+msgid "subscriptions.advanced.moreState"
+msgstr "Plus d'états"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:332
+msgid "subscriptions.advanced.open"
+msgstr "Plus de filtres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:334
+msgid "subscriptions.advanced.drawerTitle"
+msgstr "Plus de filtres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:462
+msgid "import.summaryReplace"
+msgstr "Remplacer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:467
+msgid "import.action.replace"
+msgstr "Remplacer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:472
+msgid "import.filter.replace"
+msgstr "Remplacer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:457
+msgid "import.conflictReplace"
+msgstr "Remplacer les enregistrements existants"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:167
+msgid "subscription.customCycleUnit.month"
+msgstr "mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:678
+msgid "statistics.trendDetailsMonthLabel"
+msgstr "Mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:679
+msgid "statistics.trendDetailsMonthlyBadge"
+msgstr "Mensuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:674
+msgid "statistics.trendItemMonthlyShare"
+msgstr "Part mensuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:662
+msgid "statistics.trendAmortized"
+msgstr "Amorti"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:691
+msgid "dashboard.monthlySpend"
+msgstr "Dépense mensuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:647
+msgid "statistics.monthlyCost"
+msgstr "Coût mensuel ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:312
+msgid "subscriptions.sort.monthlyCostAsc"
+msgstr "Coût mensuel le plus bas"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:311
+msgid "subscriptions.sort.monthlyCostDesc"
+msgstr "Coût mensuel le plus élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:610
+msgid "aiRecognition.draftFilterWarning"
+msgstr "Avec avertissements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:716
+msgid "upcoming.expiry"
+msgstr "Le service expire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:95
+msgid "subscription.field.name"
+msgstr "Nom du service"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:106
+msgid "subscription.field.oneTimeTerm"
+msgstr "Durée du service"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:107
+msgid "subscription.field.oneTimeTermUnit"
+msgstr "Unité de la durée du service"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:86
+msgid "subscription.validation.oneTimeTermInvalid"
+msgstr "La durée du service doit être un entier de 1 à 3 650."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:29
+msgid "subscription.addToCalendarSyncDisabled"
+msgstr "Non activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:162
+msgid "subscription.empty.currency"
+msgstr "Aucune devise trouvée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:667
+msgid "statistics.trendTableLabel"
+msgstr "Détail de la tendance des dépenses pour les 12 prochains mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:661
+msgid "statistics.trendCashflow"
+msgstr "Charges à venir"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:499
+msgid "import.warning.wallosUnknownCycle"
+msgstr "Cycle Wallos inconnu. Importé comme un abonnement mensuel."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:13
+msgid "subscription.saveError"
+msgstr "Impossible de confirmer si les modifications ont été enregistrées. Votre saisie est conservée. Vérifiez votre connexion et l'abonnement avant de réessayer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:349
+msgid "subscriptions.advanced.paymentMethodNone"
+msgstr "Aucun moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:441
+msgid "import.wallosGuideValueLocalLogo"
+msgstr "Fichier local"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:724
+msgid "calendar.monthlyRenewals"
+msgstr "Événements ce mois-ci"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:737
+msgid "calendar.mobileAgendaEmpty"
+msgstr "Aucun renouvellement ni échéance ce mois-ci"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:736
+msgid "calendar.mobileAgendaTitle"
+msgstr "Renouvellements et échéances de ce mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:653
+msgid "statistics.thisMonthDue"
+msgstr "Charges prévues ce mois-ci"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:38
+msgid "subscription.addToCalendarFeedUrl"
+msgstr "URL de cet abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:333
+msgid "subscriptions.advanced.selectedCount"
+msgstr "Conditions ({count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:418
+msgid "import.wallosGuideColumnSource"
+msgstr "Source"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:491
+msgid "import.warning.lowConfidenceKey"
+msgstr "La source n'a pas d'identifiant d'origine. Renewlet cherchera les enregistrements existants par nom, site, catégorie et cycle de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:492
+msgid "import.warning.lowConfidenceNameMatched"
+msgstr "La source n'a pas d'identifiant d'origine. Renewlet a trouvé un enregistrement Wallos existant par le nom. Confirmez avant de le remplacer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:242
+msgid "subscription.detailDescription"
+msgstr "Voir le prix, le cycle, les dates, les étiquettes, le site et les notes de {name}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:727
+msgid "calendar.detailDescription"
+msgstr "Voir le prix, le cycle, les dates, les étiquettes, le site et les notes de {name}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:239
+msgid "subscription.viewDetailsLabel"
+msgstr "Voir le détail de {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:702
+msgid "dashboard.viewAll"
+msgstr "Tout voir ({count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:703
+msgid "dashboard.viewAllSubscriptions"
+msgstr "Voir {count, plural, one {l’abonnement} other {les # abonnements}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:415
+msgid "import.wallosGuideExpand"
+msgstr "Comparer les formats"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:717
+msgid "upcoming.viewCalendar"
+msgstr "Voir le calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:719
+msgid "calendar.pageSubtitle"
+msgstr "Voir les renouvellements, les échéances à durée fixe et la dépense mensuelle estimée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:243
+msgid "subscription.detailFallbackDescription"
+msgstr "Voir le détail de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:728
+msgid "calendar.detailFallbackDescription"
+msgstr "Voir le détail de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:240
+msgid "subscription.viewDetailsMenuLabel"
+msgstr "Voir le détail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:117
+msgid "subscription.field.tags"
+msgstr "Étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:325
+msgid "subscriptions.tags.open"
+msgstr "Étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:399
+msgid "subscriptions.csv.tags"
+msgstr "Étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:326
+msgid "subscriptions.tags.selectedCount"
+msgstr "Étiquettes ({count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:594
+msgid "aiRecognition.streamStage.validating"
+msgstr "Validation des brouillons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:180
+msgid "subscription.autoCalculateHelp"
+msgstr "Calculé à partir de la date de début et du cycle de facturation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:518
+msgid "import.warning.aiGroupFormat"
+msgstr "Problèmes de format"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:593
+msgid "aiRecognition.streamStage.modelStream"
+msgstr "Le modèle diffuse la réponse"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:560
+msgid "aiRecognition.imageOptimizing"
+msgstr "Optimisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:741
+msgid "subscription.addToCalendarFeedStatusLoading"
+msgstr "Chargement du statut du lien d'abonnement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:745
+msgid "subscription.addToCalendarOpenSystemLoading"
+msgstr "Ouverture du calendrier du système…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:50
+msgid "subscription.addToCalendarRevokeLoading"
+msgstr "Révocation…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:35
+msgid "subscription.addToCalendarGenerateFeedLoading"
+msgstr "Génération du lien d'abonnement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:451
+msgid "import.loading"
+msgstr "Analyse et construction de l'aperçu…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:744
+msgid "subscription.addToCalendarFeedStatusRetrying"
+msgstr "Rechargement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:746
+msgid "subscription.addToCalendarRegenerateLoading"
+msgstr "Régénération…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:163
+msgid "subscription.customCycleEvery"
+msgstr "Tous les"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:164
+msgid "subscription.customCycleLabel"
+msgstr "Fréquence : {count} {unit}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:93
+msgid "subscription.validation.tagsTooMany"
+msgstr "Chaque abonnement accepte au plus {count, plural, =0 {0 étiquettes} one {# étiquette} other {# étiquettes}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:693
+msgid "dashboard.ratesLoading"
+msgstr "Chargement des taux…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:444
+msgid "import.wallosGuideDbNote"
+msgstr "Aucun fichier de logo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:322
+msgid "subscriptions.category.emptyMatch"
+msgstr "Aucune catégorie correspondante"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:352
+msgid "subscriptions.advanced.emptyPaymentMethod"
+msgstr "Aucun moyen de paiement correspondant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:329
+msgid "subscriptions.tags.emptyMatch"
+msgstr "Aucune étiquette correspondante"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:614
+msgid "aiRecognition.draftNoMatches"
+msgstr "Aucun brouillon ne correspond."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:357
+msgid "subscriptions.advanced.emptyCurrency"
+msgstr "Aucune devise correspondante"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:385
+msgid "subscriptions.emptyFilteredTitle"
+msgstr "Aucun résultat correspondant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:646
+msgid "statistics.activeSubscriptions"
+msgstr "Abonnements actifs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:695
+msgid "dashboard.activeSubscriptions"
+msgstr "Abonnements actifs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:629
+msgid "aiRecognition.addAsNewConfig"
+msgstr "Ajouter comme nouvelle configuration"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:16
+msgid "subscription.addToCalendar"
+msgstr "Ajouter au calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:17
+msgid "subscription.addToCalendarTitle"
+msgstr "Ajouter au calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:19
+msgid "subscription.addToCalendarExpiryTitle"
+msgstr "Ajouter l'échéance au calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:37
+msgid "subscription.addToCalendarAndroidSingleEvent"
+msgstr "Ajouter un événement ponctuel au calendrier Android"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:552
+msgid "aiRecognition.addImages"
+msgstr "Ajouter des images"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:130
+msgid "subscription.costSharing.addMember"
+msgstr "Ajouter un membre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:71
+msgid "subscription.dialogCreateTitle"
+msgstr "Ajouter un abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:389
+msgid "subscriptions.addFirst"
+msgstr "Ajouter le premier abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:388
+msgid "subscriptions.emptyNoData"
+msgstr "Ajoutez votre premier abonnement pour suivre les renouvellements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:15
+msgid "subscription.add"
+msgstr "Ajouter un abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:75
+msgid "subscription.dialogCreateSubmit"
+msgstr "Ajouter l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:706
+msgid "dashboard.emptyDescription"
+msgstr "Ajoutez un abonnement pour voir ici les dépenses, les renouvellements et les rappels."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:566
+msgid "aiRecognition.imageFileInput"
+msgstr "Ajouter des images d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:323
+msgid "subscriptions.category.clearSelection"
+msgstr "Effacer les catégories"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:341
+msgid "subscriptions.advanced.clearNextBillingFrom"
+msgstr "Effacer la date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:360
+msgid "subscriptions.advanced.clearSearch"
+msgstr "Effacer la recherche"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:340
+msgid "subscriptions.advanced.clearGroup"
+msgstr "Effacer ce groupe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:339
+msgid "subscriptions.advanced.clear"
+msgstr "Effacer les conditions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:330
+msgid "subscriptions.tags.clearSelection"
+msgstr "Effacer les étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:342
+msgid "subscriptions.advanced.clearNextBillingTo"
+msgstr "Effacer la date de fin"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:292
+msgid "subscriptions.bulkVisibilityClear"
+msgstr "Effacer la sélection"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:482
+msgid "import.logoClear"
+msgstr "Effacer le logo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:317
+msgid "subscriptions.clearFilters"
+msgstr "Effacer les filtres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:756
+msgid "subscription.clearTrialEndDate"
+msgstr "Effacer la date de fin d'essai"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:567
+msgid "aiRecognition.imageDropDescription"
+msgstr "Cliquez, glissez ou collez ici des images PNG, JPG ou WebP, jusqu'à {count, plural, =0 {0 fichiers} one {# fichier} other {# fichiers}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:722
+msgid "calendar.viewDetails"
+msgstr "Cliquer pour voir le détail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:99
+msgid "subscription.field.status"
+msgstr "Statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:395
+msgid "subscriptions.csv.status"
+msgstr "Statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:624
+msgid "aiRecognition.statusPending"
+msgstr "Statut à confirmer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:587
+msgid "aiRecognition.streamStatus.running"
+msgstr "Génération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:595
+msgid "aiRecognition.streamStage.finalizing"
+msgstr "Finalisation des brouillons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:635
+msgid "aiRecognition.previewDrafts"
+msgstr "Générer l'aperçu d'importation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:575
+msgid "aiRecognition.generateDrafts"
+msgstr "Générer les brouillons d'abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:34
+msgid "subscription.addToCalendarGenerateFeed"
+msgstr "Générer le lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:446
+msgid "import.preview"
+msgstr "Aperçu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:59
+msgid "subscription.addToCalendarGoogle"
+msgstr "Ouvrir avec Google Calendar"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:61
+msgid "subscription.addToCalendarOffice365"
+msgstr "Ouvrir avec Office 365"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:60
+msgid "subscription.addToCalendarOutlook"
+msgstr "Ouvrir avec Outlook.com"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:62
+msgid "subscription.addToCalendarYahoo"
+msgstr "Ouvrir avec Yahoo Calendar"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:597
+msgid "aiRecognition.elapsedFinal"
+msgstr "Durée {seconds} s"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:324
+msgid "subscriptions.category.apply"
+msgstr "Appliquer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:331
+msgid "subscriptions.tags.apply"
+msgstr "Appliquer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:338
+msgid "subscriptions.advanced.apply"
+msgstr "Appliquer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:274
+msgid "subscription.deleteDescription"
+msgstr "Supprimer « {name} » ? Cette action est irréversible."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:617
+msgid "aiRecognition.selectedDraftDescription"
+msgstr "Vérifiez le montant, le cycle, les dates et les informations de base générés par l'IA avant de créer un aperçu d'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:273
+msgid "subscription.deleteTitle"
+msgstr "Supprimer l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:625
+msgid "aiRecognition.confirmStatus"
+msgstr "Confirmer le statut actuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:602
+msgid "aiRecognition.confirmDefaults"
+msgstr "Confirmer les valeurs actuelles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:228
+msgid "subscription.renew.memberDates.title"
+msgstr "Confirmer les dates d'arrivée des membres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:636
+msgid "aiRecognition.confirmImport"
+msgstr "Confirmer l'ajout"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:224
+msgid "subscription.renew.submit"
+msgstr "Confirmer le renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:384
+msgid "subscriptions.advanced.removeChip"
+msgstr "Retirer {label}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:554
+msgid "aiRecognition.removeImage"
+msgstr "Retirer l'image"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:159
+msgid "subscription.tags.remove"
+msgstr "Retirer l'étiquette {tag}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:634
+msgid "aiRecognition.removeDraft"
+msgstr "Retirer le brouillon"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:437
+msgid "import.wallosGuideValueStable"
+msgstr "Stable"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:583
+msgid "aiRecognition.streamWaiting"
+msgstr "En attente du modèle…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:320
+msgid "subscriptions.category.drawerTitle"
+msgstr "Filtrer la catégorie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:336
+msgid "subscriptions.advanced.sectionListLabel"
+msgstr "Groupes de filtres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:351
+msgid "subscriptions.advanced.filterPaymentMethod"
+msgstr "Filtrer les moyens de paiement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:327
+msgid "subscriptions.tags.drawerTitle"
+msgstr "Filtrer par étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:356
+msgid "subscriptions.advanced.filterCurrency"
+msgstr "Filtrer les devises…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:289
+msgid "subscriptions.publicVisibilityManagementDescription"
+msgstr "Gérer la visibilité publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:132
+msgid "subscription.costSharing.manageMembersTitle"
+msgstr "Gérer les membres partagés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:131
+msgid "subscription.costSharing.manageMembers"
+msgstr "Gérer les membres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:406
+msgid "import.tabPaste"
+msgstr "Coller du JSON"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:411
+msgid "import.pastePlaceholder"
+msgstr "Collez du JSON Renewlet ou Wallos…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:550
+msgid "aiRecognition.inputPlaceholder"
+msgstr "Collez des abonnements depuis un bloc-notes, une note ou un tableau Excel copié…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:54
+msgid "subscription.addToCalendarOpenSystemFailed"
+msgstr "Échec de l'ouverture de l'abonnement au calendrier du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:335
+msgid "subscriptions.advanced.panelDescription"
+msgstr "Choisissez des filtres d'abonnement avancés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:366
+msgid "subscriptions.advanced.nextBillingTo"
+msgstr "Jusqu'au"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:641
+msgid "statistics.title"
+msgstr "Statistiques"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:377
+msgid "subscriptions.advanced.reminderInherit"
+msgstr "Utiliser le rappel par défaut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:553
+msgid "aiRecognition.addMoreImages"
+msgstr "Ajouter d'autres images"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:206
+msgid "subscription.renew"
+msgstr "Renouveler"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:207
+msgid "subscription.renew.title"
+msgstr "Renouveler « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:223
+msgid "subscription.renew.continueNextBillingDate"
+msgstr "Prochaine date de facturation après renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:215
+msgid "subscription.renew.mode"
+msgstr "Mode de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:711
+msgid "upcoming.renewal"
+msgstr "Renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:718
+msgid "calendar.title"
+msgstr "Calendrier des renouvellements et échéances"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:364
+msgid "subscriptions.advanced.nextBilling"
+msgstr "Date de renouvellement ou d'échéance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:23
+msgid "subscription.addToCalendarRenewalEvent"
+msgstr "Événement de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:350
+msgid "subscriptions.advanced.editPaymentMethod"
+msgstr "Modifier les moyens de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:72
+msgid "subscription.dialogEditTitle"
+msgstr "Modifier l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:355
+msgid "subscriptions.advanced.editCurrency"
+msgstr "Modifier les devises"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:515
+msgid "import.warning.aiGroupMissingFacts"
+msgstr "Informations de facturation manquantes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:607
+msgid "aiRecognition.missingCoreShort"
+msgstr "Champs essentiels manquants"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:612
+msgid "aiRecognition.draftFilterMissingCore"
+msgstr "Champs essentiels manquants"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:115
+msgid "subscription.field.website"
+msgstr "Site web"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:633
+msgid "aiRecognition.editorSectionMetadata"
+msgstr "Site, notes et rappels"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:92
+msgid "subscription.validation.websiteInvalid"
+msgstr "L'URL du site doit utiliser http:// ou https://."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:495
+msgid "import.warning.invalidWebsite"
+msgstr "L'URL du site n'est pas valide et a été ignorée. Vous pouvez la modifier dans l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:520
+msgid "import.warning.aiWebsiteSuggested"
+msgstr "Le site a été suggéré par l'IA. Confirmez qu'il est correct."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:235
+msgid "subscription.pin"
+msgstr "Épingler"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:369
+msgid "subscriptions.advanced.pinned"
+msgstr "Épinglé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:428
+msgid "import.wallosGuideValueAutoLogo"
+msgstr "Correspondance automatique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:483
+msgid "import.logoAutoMatched"
+msgstr "Correspondance automatique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:177
+msgid "subscription.autoRenew"
+msgstr "Renouvellement automatique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:233
+msgid "subscription.renewal.auto"
+msgstr "Renouvellement automatique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:303
+msgid "subscriptions.paymentTypeFilter.auto"
+msgstr "Renouvellement automatique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:179
+msgid "subscription.autoCalculate"
+msgstr "Calculer automatiquement la date de renouvellement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:122
+msgid "subscription.costSharing.custom"
+msgstr "Personnalisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:103
+msgid "subscription.field.customCycle"
+msgstr "Cycle personnalisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:104
+msgid "subscription.field.customCycleUnit"
+msgstr "Unité du cycle personnalisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:102
+msgid "subscription.field.customDays"
+msgstr "Jours personnalisés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:143
+msgid "subscription.costSharing.collectionReminderCustom"
+msgstr "Jours personnalisés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:185
+msgid "subscription.reminderCustom"
+msgstr "Jours personnalisés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:85
+msgid "subscription.validation.customCycleInvalid"
+msgstr "Le cycle de facturation personnalisé doit être un entier entre 1 et 3 650."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:378
+msgid "subscriptions.advanced.reminderCustom"
+msgstr "Rappel personnalisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:547
+msgid "aiRecognition.stepDraft"
+msgstr "Brouillons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:603
+msgid "aiRecognition.draftTitle"
+msgstr "Brouillon {index}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:616
+msgid "aiRecognition.selectedDraftTitle"
+msgstr "Brouillon {index}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:57
+msgid "subscription.addToCalendarFeedUrlCopyFailed"
+msgstr "Échec de la copie de l'URL d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:56
+msgid "subscription.addToCalendarFeedUrlCopied"
+msgstr "URL d'abonnement copiée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:55
+msgid "subscription.addToCalendarOpenSystemFailedDescription"
+msgstr "L'URL d'abonnement ne renvoie pas de contenu ICS utilisable pour le moment. Copiez l'URL pour ajouter l'abonnement manuellement, ou téléchargez le fichier ICS pour une importation ponctuelle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:212
+msgid "subscription.renew.missingVersion"
+msgstr "Le détail de l'abonnement est incomplet. Actualisez avant de renouveler."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:77
+msgid "subscription.formIncomplete"
+msgstr "Le détail de l'abonnement est incomplet. Vérifiez et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:748
+msgid "subscription.reviewAgain"
+msgstr "Cet abonnement a changé. Rouvrez-le pour vérifier le détail."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:275
+msgid "subscriptions.title"
+msgstr "Abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:512
+msgid "import.error.subscriptionInvalid"
+msgstr "Les champs de l'abonnement ne respectent pas les règles d'écriture de Renewlet. Vérifiez les dates, le logo, le site ou les notes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:514
+msgid "import.error.statusInvalid"
+msgstr "Le statut de l'abonnement n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:241
+msgid "subscription.detailFallbackTitle"
+msgstr "Détail de l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:51
+msgid "subscription.addToCalendarRevoked"
+msgstr "Lien d'abonnement révoqué"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:45
+msgid "subscription.addToCalendarFeedGenerated"
+msgstr "Lien d'abonnement généré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:43
+msgid "subscription.addToCalendarRegenerated"
+msgstr "Lien d'abonnement régénéré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:52
+msgid "subscription.addToCalendarRevokeFailed"
+msgstr "Échec de la révocation du lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:742
+msgid "subscription.addToCalendarFeedStatusFailed"
+msgstr "Échec du chargement du statut du lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:46
+msgid "subscription.addToCalendarFeedGenerateFailed"
+msgstr "Échec de la génération du lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:44
+msgid "subscription.addToCalendarRegenerateFailed"
+msgstr "Échec de la régénération du lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:5
+msgid "subscription.balanceEnabled"
+msgstr "Suivre le solde du compte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:733
+msgid "calendar.visit"
+msgstr "Visiter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:580
+msgid "aiRecognition.recognizing"
+msgstr "Reconnaissance…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:598
+msgid "aiRecognition.draftsTitle"
+msgstr "Brouillons de reconnaissance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:582
+msgid "aiRecognition.streamTitle"
+msgstr "Progression de la reconnaissance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:699
+msgid "dashboard.trials"
+msgstr "Essais"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:272
+msgid "subscription.card.trialEnds"
+msgstr "L'essai se termine le {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:251
+msgid "subscription.detail.trialEndDate"
+msgstr "Fin de l'essai"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:714
+msgid "upcoming.trial"
+msgstr "Fin de l'essai"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:715
+msgid "upcoming.trialCharge"
+msgstr "L'essai se termine et se renouvelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:690
+msgid "statistics.explain"
+msgstr "Explication : {label}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:89
+msgid "subscription.validation.costSharingCollectionReminderAnchorRequired"
+msgstr "Indiquez une date d'arrivée pour chaque membre, ou renseignez d'abord la date de début de l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:87
+msgid "subscription.validation.costSharingInvalid"
+msgstr "Vérifiez les membres partagés et les montants à récupérer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:627
+msgid "aiRecognition.draftIssueCategoryRequired"
+msgstr "Confirmez la catégorie."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:622
+msgid "aiRecognition.draftIssueBillingCycleRequired"
+msgstr "Confirmez le cycle de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:628
+msgid "aiRecognition.draftIssuePaymentMethodRequired"
+msgstr "Confirmez le moyen de paiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:623
+msgid "aiRecognition.draftIssueStatusRequired"
+msgstr "Confirmez le statut de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:621
+msgid "aiRecognition.draftIssueCurrencyRequired"
+msgstr "Confirmez la devise."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:11
+msgid "subscription.validation.balanceInvalid"
+msgstr "Saisissez un montant de 0 à 1 milliard, avec au plus six décimales."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:620
+msgid "aiRecognition.draftIssuePriceRequired"
+msgstr "Saisissez un prix."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:630
+msgid "aiRecognition.draftIssueCustomCycleRequired"
+msgstr "Saisissez le cycle personnalisé complet."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:78
+msgid "subscription.validation.nameRequired"
+msgstr "Saisissez un nom de service."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:10
+msgid "subscription.validation.balanceRequired"
+msgstr "Saisissez le solde du compte. Saisissez 0 pour un solde nul."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:232
+msgid "subscription.renew.memberDates.invalid"
+msgstr "Choisissez une date entre {start} et {end}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:12
+msgid "subscription.validation.balanceCurrencyInvalid"
+msgstr "Sélectionnez la devise du solde."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:80
+msgid "subscription.validation.nextBillingDateRequired"
+msgstr "Veuillez sélectionner une date d'échéance."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:226
+msgid "subscription.renew.validation.currencyRequired"
+msgstr "Choisissez une devise activée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:753
+msgid "subscription.resumeHelp"
+msgstr "Choisissez un statut et vérifiez la date de facturation et l'éventuelle date de fin d'essai."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:227
+msgid "subscription.renew.validation.startDateRequired"
+msgstr "Choisissez une nouvelle date de début"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:79
+msgid "subscription.validation.purchaseDateRequired"
+msgstr "Sélectionnez la date d'achat"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:591
+msgid "aiRecognition.streamStage.inputRead"
+msgstr "Lecture de la saisie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:387
+msgid "subscriptions.emptyFiltered"
+msgstr "Ajustez votre recherche ou vos filtres et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:626
+msgid "aiRecognition.statusPendingDescription"
+msgstr "Une facture payée ne prouve pas que l'abonnement est encore actif. Choisissez le statut réel du service."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:8
+msgid "subscription.field.balance"
+msgstr "Solde du compte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:98
+msgid "subscription.field.currency"
+msgstr "Devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:354
+msgid "subscriptions.advanced.currency"
+msgstr "Devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:392
+msgid "subscriptions.csv.currency"
+msgstr "Devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:111
+msgid "subscription.field.purchaseDate"
+msgstr "Date d'achat"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:249
+msgid "subscription.detail.purchaseDate"
+msgstr "Date d'achat"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:268
+msgid "subscription.card.oneTimeDate"
+msgstr "Acheté : {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:686
+msgid "statistics.costBudget"
+msgstr "Coût et budget"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:660
+msgid "statistics.trendTitle"
+msgstr "Tendance des dépenses"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:229
+msgid "subscription.renew.memberDates.help"
+msgstr "Les dates hors de la nouvelle période de l'abonnement prennent par défaut la nouvelle date de début. Vérifiez chaque date avant de confirmer. Les changements sont enregistrés avec le renouvellement et servent aux rappels de collecte. Les autres membres restent inchangés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:149
+msgid "subscription.costSharing.collectionReminderInheritedCycle"
+msgstr "Suit le cycle de facturation : {cycle}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:463
+msgid "import.summarySkip"
+msgstr "Ignorer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:468
+msgid "import.action.skip"
+msgstr "Ignorer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:473
+msgid "import.filter.skip"
+msgstr "Ignorer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:456
+msgid "import.conflictSkip"
+msgstr "Ignorer les enregistrements existants"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:478
+msgid "import.skipItem"
+msgstr "Ignorer la ligne"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:511
+msgid "import.error.skipIndexInvalid"
+msgstr "L'index de l'élément ignoré n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:546
+msgid "aiRecognition.stepInput"
+msgstr "Saisie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:579
+msgid "aiRecognition.draftsStale"
+msgstr "La saisie a changé. Régénérez les brouillons avant l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:539
+msgid "import.warning.aiServiceUnspecified"
+msgstr "La saisie ne précisait pas le service exact. L'IA a généré des détails au niveau de la marque. Confirmez-les avant l'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:701
+msgid "dashboard.recentSubscriptions"
+msgstr "Abonnements récents"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:337
+msgid "subscriptions.advanced.backToSections"
+msgstr "Retour aux groupes de filtres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:578
+msgid "aiRecognition.backToDraft"
+msgstr "Retour aux brouillons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:134
+msgid "subscription.costSharing.backToForm"
+msgstr "Retour au formulaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:577
+msgid "aiRecognition.backToInput"
+msgstr "Retour à la saisie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:675
+msgid "statistics.trendMoreItems"
+msgstr "{count, plural, =0 {0 abonnements de plus} one {# abonnement de plus} other {# abonnements de plus}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:386
+msgid "subscriptions.emptyNoDataTitle"
+msgstr "Aucun abonnement pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:682
+msgid "statistics.trendDetailsEmpty"
+msgstr "Aucun détail d'abonnement pour ce mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:592
+msgid "aiRecognition.streamStage.modelStart"
+msgstr "Connexion au modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:290
+msgid "subscriptions.publicVisibilityExit"
+msgstr "Quitter la gestion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:221
+msgid "subscription.renew.modeRestartHelp"
+msgstr "Utilisez ceci après une période d'inactivité. Vous pouvez définir une nouvelle date de début et une prochaine date de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:402
+msgid "import.stepSelect"
+msgstr "Sélectionner"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:738
+msgid "calendar.dayListDescription"
+msgstr "Choisissez un abonnement à consulter pour le {date}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:288
+msgid "subscriptions.bulkVisibilitySelectSubscription"
+msgstr "Sélectionner {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:615
+msgid "aiRecognition.noSelectedDraft"
+msgstr "Sélectionnez un brouillon pour modifier tous les champs."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:739
+msgid "calendar.dayListFallbackDescription"
+msgstr "Choisissez un abonnement à consulter pour ce jour."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:157
+msgid "subscription.placeholder.tags"
+msgstr "Sélectionnez ou saisissez des étiquettes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:154
+msgid "subscription.placeholder.paymentMethod"
+msgstr "Sélectionner un moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:405
+msgid "import.tabFile"
+msgstr "Choisir un fichier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:409
+msgid "import.chooseFile"
+msgstr "Choisir un fichier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:155
+msgid "subscription.placeholder.date"
+msgstr "Sélectionner une date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:754
+msgid "subscription.chooseStatus"
+msgstr "Choisir un statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:208
+msgid "subscription.renew.description"
+msgstr "Choisissez comment renouveler cet abonnement, puis confirmez le prix, la devise et les dates de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:153
+msgid "subscription.placeholder.currency"
+msgstr "Sélectionner une devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:519
+msgid "import.warning.aiBatchPartial"
+msgstr "Certains éléments du lot n'ont pas été reconnus. Vous pouvez tout de même confirmer ceux qui ont réussi."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:423
+msgid "import.wallosGuideColumnMatch"
+msgstr "Importation suivante"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:194
+msgid "subscription.repeatReminder"
+msgstr "Répéter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:379
+msgid "subscriptions.advanced.repeatReminder"
+msgstr "Rappel répété"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:381
+msgid "subscriptions.advanced.repeatDisabled"
+msgstr "Rappel répété désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:380
+msgid "subscriptions.advanced.repeatEnabled"
+msgstr "Rappel répété activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:196
+msgid "subscription.repeatReminderWindow"
+msgstr "Plage de répétition"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:743
+msgid "subscription.addToCalendarFeedStatusRetry"
+msgstr "Recharger"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:219
+msgid "subscription.renew.modeRestart"
+msgstr "Relancer l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:225
+msgid "subscription.renew.restartSubmit"
+msgstr "Relancer l'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:576
+msgid "aiRecognition.regenerateDrafts"
+msgstr "Régénérer les brouillons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:40
+msgid "subscription.addToCalendarRegenerate"
+msgstr "Régénérer le lien d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:41
+msgid "subscription.addToCalendarRegenerateTitle"
+msgstr "Régénérer ce lien d'abonnement ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:66
+msgid "subscription.addToCalendar.description.amount"
+msgstr "Montant : {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:83
+msgid "subscription.validation.amountInvalid"
+msgstr "Le montant doit être un nombre valide compris entre 0 et 1 000 000 000."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:465
+msgid "import.summaryError"
+msgstr "Erreurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:469
+msgid "import.action.error"
+msgstr "Erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:475
+msgid "import.filter.error"
+msgstr "Erreurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:171
+msgid "subscription.oneTimeMode.buyout"
+msgstr "À vie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:305
+msgid "subscriptions.paymentTypeFilter.buyout"
+msgstr "À vie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:184
+msgid "subscription.oneTimeBuyoutReminderHelp"
+msgstr "Les achats à vie n'ont pas de date d'échéance, aucun rappel d'échéance ne sera donc envoyé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:90
+msgid "subscription.validation.costSharingCollectionReminderOneTimeBuyoutInvalid"
+msgstr "Les achats ponctuels à vie ne prennent pas en charge les rappels de collecte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:195
+msgid "subscription.repeatReminderInterval"
+msgstr "Intervalle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:294
+msgid "subscriptions.bulkVisibilityConfirmHideTitle"
+msgstr "Masquer les abonnements sélectionnés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:700
+msgid "dashboard.trialsNeedAttention"
+msgstr "Surveiller le passage au payant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:655
+msgid "statistics.inactiveSubscriptions"
+msgstr "Abonnements inactifs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:654
+msgid "statistics.budgetPercent"
+msgstr "Utilisation du budget"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:403
+msgid "import.stepPreview"
+msgstr "Aperçu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:571
+msgid "aiRecognition.previewImage"
+msgstr "Aperçu de l'image {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:458
+msgid "import.previewTitle"
+msgstr "Résultat de l'aperçu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:712
+msgid "upcoming.projected"
+msgstr "Estimé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:726
+msgid "calendar.estimatedSpend"
+msgstr "Dépense estimée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:713
+msgid "upcoming.projectedRenewal"
+msgstr "Renouvellement estimé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:197
+msgid "subscription.repeatReminderPreview.afterFirst"
+msgstr "Après le premier rappel, répéter {interval} jusqu'à l'heure de notification du renouvellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:198
+msgid "subscription.repeatReminderPreview.finalWindow"
+msgstr "Le premier rappel est toujours envoyé comme prévu. Les répétitions n'ont lieu que pendant les {hours} dernières heures avant le renouvellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:604
+msgid "aiRecognition.confidenceHigh"
+msgstr "Confiance élevée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:192
+msgid "subscription.reminderInheritCsv"
+msgstr "Valeur par défaut des paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:142
+msgid "subscription.costSharing.collectionReminderInherit"
+msgstr "Valeur par défaut ({days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:190
+msgid "subscription.reminderInherit"
+msgstr "Valeur par défaut ({days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:271
+msgid "subscription.card.reminderInherit"
+msgstr "Rappel par défaut : {days, plural, =0 {le jour même} one {# jour avant} other {# jours avant}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:308
+msgid "subscriptions.sort.default"
+msgstr "Ordre par défaut"

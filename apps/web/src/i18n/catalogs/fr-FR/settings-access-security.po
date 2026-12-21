@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-08-09 10:47+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:11
+msgid "settings.turnstileSiteKeyPlaceholder"
+msgstr "0x4AAAA..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:6
+msgid "settings.turnstileTitle"
+msgstr "Cloudflare Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:13
+msgid "settings.turnstileSecret"
+msgstr "Clé secrète"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:10
+msgid "settings.turnstileSiteKey"
+msgstr "Clé de site"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:36
+msgid "settings.turnstileSecretClearedDescription"
+msgstr "La vérification Turnstile a été désactivée. Enregistrez une nouvelle clé secrète avant de la réactiver."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:35
+msgid "settings.turnstileSecretCleared"
+msgstr "Clé secrète Turnstile effacée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:32
+msgid "settings.turnstileSaveFailed"
+msgstr "Échec de l'enregistrement de la configuration Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:31
+msgid "settings.turnstileSaved"
+msgstr "Configuration Turnstile enregistrée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:26
+msgid "settings.turnstileTestFailed"
+msgstr "Échec du test de configuration Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:25
+msgid "settings.turnstileTestPassed"
+msgstr "Test de configuration Turnstile réussi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:19
+msgid "settings.turnstileSave"
+msgstr "Enregistrer la configuration Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:20
+msgid "settings.turnstileSaving"
+msgstr "Enregistrement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:56
+msgid "settings.oidcEnable"
+msgstr "Enregistrer et activer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:61
+msgid "settings.oidcDisable"
+msgstr "Désactiver l'authentification unique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:12
+msgid "settings.turnstileSiteKeyHelp"
+msgstr "Affichée sur la page de connexion pour rendre le widget Turnstile."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:60
+msgid "settings.oidcBind"
+msgstr "Associer avec le fournisseur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:38
+msgid "settings.oidcTitle"
+msgstr "Authentification unique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:16
+msgid "settings.turnstileSecretHelp"
+msgstr "Conservée uniquement sur le serveur pour Cloudflare Siteverify."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:34
+msgid "settings.turnstileIncomplete"
+msgstr "La clé de site et la clé secrète sont toutes deux requises pour activer Turnstile."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:7
+msgid "settings.turnstileHelp"
+msgstr "Lorsqu'elle est activée, Renewlet vérifie Turnstile avant la connexion par e-mail et mot de passe, afin de réduire le risque de force brute et de bourrage d'identifiants. Les clés d'accès, la seconde étape de l'authentificateur et la première initialisation ne sont pas concernées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:9
+msgid "settings.turnstileEnableHelp"
+msgstr "Lorsqu'elle est activée, la clé de site et la clé secrète doivent être renseignées, sinon la vérification humaine ne s'applique pas."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:45
+msgid "settings.oidcCallback"
+msgstr "URI de redirection"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:52
+msgid "settings.oidcCopy"
+msgstr "Copier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:46
+msgid "settings.oidcCallbackHelp"
+msgstr "Enregistrez cette URI de redirection exacte auprès de votre fournisseur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:24
+msgid "settings.turnstileTestDialogDescription"
+msgstr "Terminez la vérification ci-dessous. Renewlet vérifiera ensuite que la clé de site et la clé secrète actuelles fonctionnent."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:48
+msgid "settings.oidcClient"
+msgstr "Identifiant client"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:49
+msgid "settings.oidcSecret"
+msgstr "Secret client"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:18
+msgid "settings.turnstileSecretConfigured"
+msgstr "Clé configurée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:40
+msgid "settings.oidcAccountHelp"
+msgstr "Associez votre identité externe pour vous connecter à ce compte sur d'autres appareils."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:54
+msgid "settings.oidcNotLinked"
+msgstr "Aucun fournisseur associé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:15
+msgid "settings.turnstileSecretConfiguredPlaceholder"
+msgstr "Enregistrée ; laissez vide pour la conserver"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:51
+msgid "settings.oidcCopied"
+msgstr "Copié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:55
+msgid "settings.oidcLinked"
+msgstr "Fournisseur associé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:50
+msgid "settings.oidcSavedSecret"
+msgstr "Configuré. Laissez vide pour le conserver."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:47
+msgid "settings.oidcIssuer"
+msgstr "URL de l'émetteur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:28
+msgid "settings.turnstileDiscard"
+msgstr "Abandonner les modifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:33
+msgid "settings.turnstileSaveFailedDescription"
+msgstr "Impossible d'enregistrer la configuration Turnstile. Réessayez plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:27
+msgid "settings.turnstileTestFailedDescription"
+msgstr "Impossible de terminer le test de configuration Turnstile. Vérifiez la clé de site et la clé secrète, puis réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:21
+msgid "settings.turnstileTest"
+msgstr "Tester la configuration Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:23
+msgid "settings.turnstileTestDialogTitle"
+msgstr "Tester la configuration Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:22
+msgid "settings.turnstileTesting"
+msgstr "Test…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:58
+msgid "settings.oidcTest"
+msgstr "Tester la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:43
+msgid "settings.oidcTestPassed"
+msgstr "Le test de connexion a réussi. Confirmez pour utiliser ces paramètres sur ce site."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:30
+msgid "settings.turnstileClearing"
+msgstr "Effacement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:29
+msgid "settings.turnstileClearSecret"
+msgstr "Effacer la clé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:17
+msgid "settings.turnstileSecretKeepHelp"
+msgstr "Laissez vide pour conserver la clé actuelle ; saisissez une nouvelle valeur pour la remplacer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:57
+msgid "settings.oidcConfirm"
+msgstr "Confirmer l'association"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:37
+msgid "settings.oidcAccessHelp"
+msgstr "Gérez les modes de connexion et la protection anti-robots de ce site."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:42
+msgid "settings.oidcManage"
+msgstr "Gérer l'association d'identité"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:8
+msgid "settings.turnstileEnable"
+msgstr "Exiger une vérification humaine pour la connexion par e-mail et mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:59
+msgid "settings.oidcUnlink"
+msgstr "Dissocier l'identité"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:4
+msgid "settings.sectionNav.accessSecurity"
+msgstr "Sécurité d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:5
+msgid "settings.accessSecurity"
+msgstr "Sécurité d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:44
+msgid "settings.oidcConfirmHelp"
+msgstr "Vérifiez le fournisseur et l'identité externe avant de confirmer l'association."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:53
+msgid "settings.oidcCopyFailed"
+msgstr "Sélectionnez l'adresse et copiez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:14
+msgid "settings.turnstileSecretPlaceholder"
+msgstr "Saisissez la clé secrète Cloudflare Turnstile"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:39
+msgid "settings.oidcSiteHelp"
+msgstr "Connectez un fournisseur OpenID Connect pour que les utilisateurs existants puissent associer leur compte."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-access-security.ts:41
+msgid "settings.oidcConfigure"
+msgstr "Configurer l'authentification unique"

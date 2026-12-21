@@ -3,6 +3,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { BuiltInIconProvider } from "@renewlet/shared/built-in-icons";
+import { loadLocaleCatalog, translate } from "@/i18n/messages";
 import type {
   BuiltInIconIndexProviderStatus,
   BuiltInIconIndexStatus,
@@ -97,6 +98,25 @@ function setElementSize(element: Element, data: { scrollWidth: number; clientWid
 }
 
 describe("SettingsScreen built-in icon index controls", () => {
+  it.each([
+    ["fr-FR", "icônes"],
+    ["ru-RU", "значков"],
+    ["en-US", "icons"],
+    ["zh-CN", "个图标"],
+  ] as const)("renders grouped provider counts with the correct plural form in %s", async (locale, unit) => {
+    await loadLocaleCatalog(locale);
+    Object.defineProperty(globalThis.navigator, "languages", { configurable: true, value: [locale] });
+    const user = userEvent.setup();
+    mocks.useSettingsFormController.mockReturnValue(createControllerState());
+    renderSettingsScreen();
+    await user.click(screen.getByRole("button", { name: translate(locale, "settings.builtInIconSourcesConfigure") }));
+    const dialog = await screen.findByRole("dialog", { name: translate(locale, "settings.builtInIconSourcesDialogTitle") });
+    await user.click(within(dialog).getByRole("button", { name: /TheSVG/ }));
+
+    const expected = `${new Intl.NumberFormat(locale).format(6047)} ${unit}`;
+    expect(await screen.findByText(expected, { normalizer: (text) => text })).toBeInTheDocument();
+  });
+
   it("does not report an unavailable icon index when the first status read fails", async () => {
     const user = userEvent.setup();
     const retry = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);

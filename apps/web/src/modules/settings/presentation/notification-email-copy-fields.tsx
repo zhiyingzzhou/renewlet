@@ -12,7 +12,7 @@ import type { AppSettings } from "@/types/subscription";
 import type { SettingsFormController } from "../application/settings-form-controller-types";
 import type { UpdateSetting } from "./settings-shared-controls";
 
-const languageKeys = { "en-US": "locale.enUS", "zh-CN": "locale.zhCN", "ru-RU": "locale.ruRU" } satisfies Record<Locale, MessageKey>;
+const languageKeys = { "en-US": "locale.enUS", "zh-CN": "locale.zhCN", "ru-RU": "locale.ruRU", "fr-FR": "locale.frFR" } satisfies Record<Locale, MessageKey>;
 
 export function NotificationEmailCopyFields({ settings, savedLocalePreference, errors, disabled, updateSetting }: {
   settings: AppSettings;

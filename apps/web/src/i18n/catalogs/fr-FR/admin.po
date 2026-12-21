@@ -1,0 +1,354 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:24
+msgid "admin.passkeyCount"
+msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# clés d'accès}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:21
+msgid "admin.mfaMethodCount"
+msgstr "{count, plural, =0 {0 méthodes} one {# méthode} other {# méthodes}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:67
+msgid "admin.currentUserProtected"
+msgstr "Vous ne pouvez pas désactiver, rétrograder ou supprimer le compte actuellement connecté"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:64
+msgid "admin.resetDescription"
+msgstr "Définissez un nouveau mot de passe pour {name} ({email})."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:65
+msgid "admin.resetFallback"
+msgstr "Définissez un nouveau mot de passe pour l'utilisateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:8
+msgid "admin.createDescription"
+msgstr "Créez un compte qui peut se connecter. Le mot de passe initial ne sera plus affiché, vérifiez-le avant de valider."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:7
+msgid "admin.createUser"
+msgstr "Créer un utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:50
+msgid "admin.createFailed"
+msgstr "Échec de la création de l'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:51
+msgid "admin.createFailedDescription"
+msgstr "Impossible de créer l'utilisateur. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:6
+msgid "admin.subtitle"
+msgstr "Créez des comptes, désactivez des comptes et réinitialisez les mots de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:47
+msgid "admin.initialPassword"
+msgstr "Mot de passe initial"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:71
+msgid "admin.validation.initialPasswordLength"
+msgstr "Le mot de passe initial doit contenir au moins 8 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:46
+msgid "admin.deleting"
+msgstr "Suppression…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:42
+msgid "admin.deleteUser"
+msgstr "Supprimer l'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:59
+msgid "admin.deleteFailed"
+msgstr "Échec de la suppression de l'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:60
+msgid "admin.deleteFailedDescription"
+msgstr "Impossible de supprimer l'utilisateur. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:52
+msgid "admin.loadFailed"
+msgstr "Échec du chargement des utilisateurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:53
+msgid "admin.loadFailedDescription"
+msgstr "Impossible de charger les utilisateurs. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:17
+msgid "admin.enabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:61
+msgid "admin.resetSuccess"
+msgstr "Mot de passe réinitialisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:28
+msgid "admin.resetMfaDescription"
+msgstr "Cela désactive l'authentificateur de {name} ({email}) et supprime les codes de récupération. Les clés d'accès ne seront pas supprimées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:29
+msgid "admin.resetMfaFallback"
+msgstr "Cela désactive l'authentificateur de cet utilisateur et supprime les codes de récupération. Les clés d'accès ne seront pas supprimées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:36
+msgid "admin.resetPasskeysDescription"
+msgstr "Cela supprime toutes les clés d'accès de {name} ({email}) et invalide ses sessions en cours."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:37
+msgid "admin.resetPasskeysFallback"
+msgstr "Cela supprime toutes les clés d'accès de cet utilisateur et invalide ses sessions en cours."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:43
+msgid "admin.deleteDescription"
+msgstr "Cela supprime définitivement {name} ({email}), y compris le compte, les abonnements, les paramètres et les fichiers téléversés. Cette action est irréversible."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:44
+msgid "admin.deleteFallback"
+msgstr "Cela supprime définitivement le compte de cet utilisateur, ses abonnements, ses paramètres et ses fichiers téléversés. Cette action est irréversible."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:19
+msgid "admin.mfaEnabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:22
+msgid "admin.passkeysEnabled"
+msgstr "Ajoutées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:14
+msgid "admin.actions"
+msgstr "Actions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:56
+msgid "admin.updateStatusFailed"
+msgstr "Échec de la mise à jour du statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:57
+msgid "admin.updateStatusFailedDescription"
+msgstr "Impossible de mettre à jour le statut. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:54
+msgid "admin.updateRoleFailed"
+msgstr "Échec de la mise à jour du rôle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:55
+msgid "admin.updateRoleFailedDescription"
+msgstr "Impossible de mettre à jour le rôle. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:20
+msgid "admin.mfaDisabled"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:23
+msgid "admin.passkeysDisabled"
+msgstr "Aucune"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:11
+msgid "admin.status"
+msgstr "Statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:9
+msgid "admin.user"
+msgstr "Utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:15
+msgid "admin.roleUser"
+msgstr "Utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:49
+msgid "admin.createSuccess"
+msgstr "Utilisateur créé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:58
+msgid "admin.deleteSuccess"
+msgstr "Utilisateur supprimé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:5
+msgid "admin.title"
+msgstr "Gestion des utilisateurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:45
+msgid "admin.confirmDelete"
+msgstr "Confirmer la suppression"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:48
+msgid "admin.confirmInitialPassword"
+msgstr "Confirmer le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:30
+msgid "admin.confirmResetMfa"
+msgstr "Confirmer la réinitialisation de l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:38
+msgid "admin.confirmResetPasskeys"
+msgstr "Confirmer la réinitialisation des clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:18
+msgid "admin.banned"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:16
+msgid "admin.roleAdmin"
+msgstr "Administrateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:66
+msgid "admin.lastAdmin"
+msgstr "Au moins un administrateur activé doit rester"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:10
+msgid "admin.role"
+msgstr "Rôle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:72
+msgid "admin.validation.confirmInitial"
+msgstr "Saisissez à nouveau le mot de passe initial"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:70
+msgid "admin.validation.emailInvalid"
+msgstr "Saisissez une adresse e-mail valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:68
+msgid "admin.validation.nameRequired"
+msgstr "Saisissez un nom d'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:69
+msgid "admin.validation.emailRequired"
+msgstr "Saisissez une adresse e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:12
+msgid "admin.mfa"
+msgstr "Authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:31
+msgid "admin.resetMfaSuccess"
+msgstr "Authentificateur réinitialisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:13
+msgid "admin.passkeys"
+msgstr "Clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:39
+msgid "admin.resetPasskeysSuccess"
+msgstr "Clés d'accès réinitialisées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:33
+msgid "admin.resetMfaFailedDescription"
+msgstr "La réinitialisation a échoué. Réessayez plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:41
+msgid "admin.resetPasskeysFailedDescription"
+msgstr "La réinitialisation a échoué. Réessayez plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:25
+msgid "admin.resetPassword"
+msgstr "Réinitialiser le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:62
+msgid "admin.resetFailed"
+msgstr "Échec de la réinitialisation du mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:63
+msgid "admin.resetFailedDescription"
+msgstr "Impossible de réinitialiser le mot de passe. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:26
+msgid "admin.resetMfa"
+msgstr "Réinitialiser l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:27
+msgid "admin.resetMfaTitle"
+msgstr "Réinitialiser l'authentificateur ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:32
+msgid "admin.resetMfaFailed"
+msgstr "Impossible de réinitialiser l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:34
+msgid "admin.resetPasskeys"
+msgstr "Réinitialiser les clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:35
+msgid "admin.resetPasskeysTitle"
+msgstr "Réinitialiser les clés d'accès ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/admin.ts:40
+msgid "admin.resetPasskeysFailed"
+msgstr "Impossible de réinitialiser les clés d'accès"

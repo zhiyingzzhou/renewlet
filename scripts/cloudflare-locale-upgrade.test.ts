@@ -13,8 +13,9 @@ import {
 } from "./cloudflare-deploy";
 
 const migrationsDir = new URL("../apps/worker/migrations/", import.meta.url);
-const localeGuardMigration = "0044_exclusive_settings_locale_guard.sql";
 const russianMigration = "0043_settings_locale_preference_ru_ru.sql";
+const russianGuardMigration = "0044_exclusive_settings_locale_guard.sql";
+const frenchGuardMigration = "0049_exclusive_settings_locale_fr_fr.sql";
 const migrationSQL = (name: string) => readFileSync(new URL(name, migrationsDir), "utf8");
 const migrationNames = readdirSync(migrationsDir).filter((name) => name.endsWith(".sql")).sort();
 
@@ -43,7 +44,20 @@ function applyMigration(database: DatabaseSync, name: string): void {
   }
 }
 
-function deploymentFixture(database: DatabaseSync) {
+function markDerivedBackfillComplete(database: DatabaseSync): void {
+  database.prepare(`INSERT INTO subscription_derived_backfills (name, completed_at)
+    VALUES ('subscription-derived-state-v5', '2026-08-25T00:00:00.000Z')
+    ON CONFLICT(name) DO UPDATE SET completed_at = excluded.completed_at`).run();
+}
+
+function failGuardMarker(database: DatabaseSync, migration: typeof russianGuardMigration | typeof frenchGuardMigration): void {
+  // 在最后写账本时中断，验证同一事务内的 DROP 和 CREATE 也已回滚。
+  database.exec(`CREATE TRIGGER fail_locale_marker BEFORE INSERT ON d1_migrations
+    WHEN NEW.name = '${migration}'
+    BEGIN SELECT RAISE(ABORT, 'injected marker failure'); END`);
+}
+
+function deploymentFixture(database: DatabaseSync, availableMigrations = migrationNames) {
   const events: string[] = [];
   let active = "old-worker";
   let maintenance: Parameters<DeploymentOperations["deployMaintenance"]>[0] | undefined;
@@ -65,12 +79,10 @@ function deploymentFixture(database: DatabaseSync) {
     async applyMigrations() {
       events.push("migrate");
       const applied = appliedMigrations(database);
-      for (const name of migrationNames) {
+      for (const name of availableMigrations) {
         if (!applied.has(name)) applyMigration(database, name);
       }
-      database.prepare(`INSERT INTO subscription_derived_backfills (name, completed_at)
-        VALUES ('subscription-derived-state-v5', '2026-08-25T00:00:00.000Z')
-        ON CONFLICT(name) DO UPDATE SET completed_at = excluded.completed_at`).run();
+      markDerivedBackfillComplete(database);
     },
     async verifyDatabase(expectedNames) { events.push("verify"); verifyDatabase(database, expectedNames); },
     async deployNormal() { maintenance = undefined; events.push("normal"); active = "new-worker"; return { versionId: active }; },
@@ -97,10 +109,11 @@ function insertSettings(database: DatabaseSync, preference: string): string {
 }
 
 test("fresh migrations satisfy current locale and full trigger invariants", (context) => {
-  const database = openDatabaseThrough(localeGuardMigration);
+  const database = openDatabaseThrough(frenchGuardMigration);
   context.after(() => database.close());
   const names = exclusiveMigrationNames();
-  assert.ok(names.includes(localeGuardMigration));
+  assert.ok(names.includes(russianGuardMigration));
+  assert.ok(names.includes(frenchGuardMigration));
   insertSettings(database, "auto");
   for (const localePreference of LOCALE_PREFERENCES) {
     database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'ru'")
@@ -108,13 +121,13 @@ test("fresh migrations satisfy current locale and full trigger invariants", (con
     verifyDatabase(database, names);
   }
   assert.throws(() => database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'ru'")
-    .run('{"localePreference":"fr-FR"}'), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+    .run('{"localePreference":"de-DE"}'), /SETTINGS_LOCALE_CONTRACT_INVALID/);
 
   database.exec("DROP TRIGGER renewlet_settings_locale_contract_update");
   assert.throws(() => verifyDatabase(database, names), /is missing/);
   const guardedSQL = exclusiveMigrationTriggerDefinitions(names).get("renewlet_settings_locale_contract_update");
   assert.ok(guardedSQL);
-  database.exec(guardedSQL.replace("'en-US', 'ru-RU'", "'en-US', 'ru-RU', 'fr-FR'"));
+  database.exec(guardedSQL.replace("'ru-RU', 'fr-FR'", "'ru-RU', 'fr-FR', 'de-DE'"));
   assert.throws(() => verifyDatabase(database, names), /definition drifted/);
 });
 
@@ -150,10 +163,7 @@ for (const failure of ["after-0043", "0044-marker", "normal-deploy"] as const) {
         throw new Error("injected after 0043");
       };
     } else if (failure === "0044-marker") {
-      // SQL 与账本同事务；在最后写标记处失败，不能把未提交的 0044 当作完成。
-      database.exec(`CREATE TRIGGER fail_locale_marker BEFORE INSERT ON d1_migrations
-        WHEN NEW.name = '${localeGuardMigration}'
-        BEGIN SELECT RAISE(ABORT, 'injected marker failure'); END`);
+      failGuardMarker(database, russianGuardMigration);
     } else {
       operations.deployNormal = async () => { events.push("normal"); throw new Error("injected deploy failure"); };
     }
@@ -162,7 +172,8 @@ for (const failure of ["after-0043", "0044-marker", "normal-deploy"] as const) {
     assert.deepEqual(events.slice(-2), ["recovery-hint", "maintenance"]);
     assert.ok(!events.includes("restore-worker"));
     assert.ok(appliedMigrations(database).has(russianMigration));
-    assert.equal(appliedMigrations(database).has(localeGuardMigration), failure === "normal-deploy");
+    assert.equal(appliedMigrations(database).has(russianGuardMigration), failure === "normal-deploy");
+    assert.equal(appliedMigrations(database).has(frenchGuardMigration), failure === "normal-deploy");
     assert.equal(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'ru'").get()?.["settings_json"], original);
     if (failure === "0044-marker") database.exec("DROP TRIGGER fail_locale_marker");
     operations.applyMigrations = apply;
@@ -177,23 +188,72 @@ for (const failure of ["after-0043", "0044-marker", "normal-deploy"] as const) {
   });
 }
 
-test("locale invariant rejects malformed or unsupported settings without losing ru-RU", (context) => {
+for (const failMarker of [false, true]) {
+  test(`0049 alone requires maintenance and preserves 0048 settings (retry: ${failMarker})`, async (context) => {
+    const database = openDatabaseThrough("0048_oidc.sql");
+    context.after(() => database.close());
+    // 已完成 v5 回填的库只能由 0049 触发维护，不能让其他待办替它兜底。
+    markDerivedBackfillComplete(database);
+    const available = migrationNames.filter((name) => name <= frenchGuardMigration);
+    const names = exclusiveMigrationNames().filter((name) => name <= frenchGuardMigration);
+    const before = appliedMigrations(database);
+    assert.deepEqual(names.filter((name) => !before.has(name)), [frenchGuardMigration]);
+    const { operations, events } = deploymentFixture(database, available);
+    const original = insertSettings(database, "ru-RU");
+    const read = database.prepare("SELECT settings_json FROM settings WHERE user_id = 'ru'");
+    const update = database.prepare("UPDATE settings SET settings_json = json_set(settings_json, '$.localePreference', ?) WHERE user_id = 'ru'");
+    const start = ["maintenance", "drain", "checkpoint", "maintenance", "migrate"];
+    if (failMarker) {
+      failGuardMarker(database, frenchGuardMigration);
+      await assert.rejects(runCloudflareDeployment(operations, names), /injected marker failure/);
+      assert.deepEqual(events, [...start, "recovery-hint", "maintenance"]);
+      assert.deepEqual(appliedMigrations(database), before);
+      verifyDatabase(database, names.filter((name) => name !== frenchGuardMigration));
+      assert.throws(() => update.run("fr-FR"), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+      assert.equal(read.get()?.["settings_json"], original);
+      database.exec("DROP TRIGGER fail_locale_marker");
+      events.length = 0;
+    }
+
+    await runCloudflareDeployment(operations, names);
+    const expectedStart = failMarker ? ["maintenance", "drain", "migrate"] : start;
+    assert.deepEqual(events, [...expectedStart, "verify", "normal", "verify"]);
+    assert.deepEqual([...appliedMigrations(database)].sort(), available);
+    assert.equal(read.get()?.["settings_json"], original);
+    assert.equal(update.run("fr-FR").changes, 1);
+    assert.throws(() => update.run("de-DE"), /SETTINGS_LOCALE_CONTRACT_INVALID/);
+    assert.equal(read.get()?.["settings_json"], original.replace("ru-RU", "fr-FR"));
+    verifyDatabase(database, names);
+  });
+}
+
+test("0044 and 0049 preflights reject invalid settings under their own locale contracts", (context) => {
   const database = new DatabaseSync(":memory:");
   context.after(() => database.close());
   database.exec("CREATE TABLE settings (settings_json TEXT NOT NULL)");
+  database.exec("CREATE TABLE d1_migrations (name TEXT PRIMARY KEY)");
   const insert = database.prepare("INSERT INTO settings VALUES (?)");
   for (const settings of [
-    "not-json", "[]", "null", "{}", '{"localePreference":"fr-FR"}',
+    "not-json", "[]", "null", "{}", '{"localePreference":"de-DE"}',
     '{"localePreference":"ru-RU","locale":"ru-RU"}',
     '{"localePreference":"ru-RU","localePreference":"en-US"}',
   ]) {
     database.exec("DELETE FROM settings");
     insert.run(settings);
     assert.equal(database.prepare(settingsLocaleInvariantQuery).get()?.["count"], 1, settings);
-    assert.throws(() => database.exec(`BEGIN;\n${migrationSQL(localeGuardMigration)}\nCOMMIT;`));
-    database.exec("ROLLBACK");
+    assert.throws(() => applyMigration(database, russianGuardMigration), /CHECK constraint failed/);
+    assert.throws(() => applyMigration(database, frenchGuardMigration), /CHECK constraint failed/);
+    assert.equal(appliedMigrations(database).size, 0);
     assert.equal(database.prepare("SELECT settings_json FROM settings").get()?.["settings_json"], settings);
   }
+
+  database.exec("DELETE FROM settings");
+  const french = '{"localePreference":"fr-FR"}';
+  insert.run(french);
+  assert.throws(() => applyMigration(database, russianGuardMigration), /CHECK constraint failed/);
+  applyMigration(database, frenchGuardMigration);
+  assert.equal(database.prepare(settingsLocaleInvariantQuery).get()?.["count"], 0);
+  assert.equal(database.prepare("SELECT settings_json FROM settings").get()?.["settings_json"], french);
 });
 
 test("undeclared duplicate trigger definitions remain rejected", () => {

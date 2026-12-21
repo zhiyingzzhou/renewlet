@@ -19,6 +19,7 @@ const catalogLoaders = {
   "zh-CN": () => import("@/i18n/catalog-loaders/zh-CN"),
   "en-US": () => import("@/i18n/catalog-loaders/en-US"),
   "ru-RU": () => import("@/i18n/catalog-loaders/ru-RU"),
+  "fr-FR": () => import("@/i18n/catalog-loaders/fr-FR"),
 } satisfies Record<Locale, () => Promise<CatalogModule>>;
 
 const loadedCatalogs = new Map<Locale, Messages>();

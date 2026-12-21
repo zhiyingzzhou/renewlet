@@ -42,6 +42,7 @@ const DAY_PICKER_LOCALES = {
   "zh-CN": zhCN,
   "en-US": enUS,
   "ru-RU": () => import("date-fns/locale/ru").then((module) => module.ru),
+  "fr-FR": () => import("date-fns/locale/fr").then((module) => module.fr),
 } satisfies Record<Locale, DateFnsLocale | (() => Promise<DateFnsLocale>)>;
 
 const loadedDayPickerLocales = new Map<Locale, DateFnsLocale>();
