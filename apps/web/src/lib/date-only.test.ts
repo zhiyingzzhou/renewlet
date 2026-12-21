@@ -28,6 +28,7 @@ describe("date-only", () => {
       const plain = Temporal.PlainDate.from(date);
       expect(dateOnlyMessageParams(date, "zh-CN", "monthDay")).toEqual({ year: plain.year, month: String(plain.month), day: String(plain.day) });
       expect(dateOnlyMessageParams(date, "ru-RU", "full")).toEqual({ year: plain.year, month: String(plain.month).padStart(2, "0"), day: String(plain.day).padStart(2, "0") });
+      expect(dateOnlyMessageParams(date, "fr-FR", "short")).toEqual({ year: plain.year, month: String(plain.month).padStart(2, "0"), day: String(plain.day).padStart(2, "0") });
       for (const other of dates) {
         expect(compareDateOnly(date, other)).toBe(Temporal.PlainDate.compare(date, other));
         const otherPlain = Temporal.PlainDate.from(other);

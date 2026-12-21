@@ -1,0 +1,4332 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:656
+msgid "settings.dingtalkTemplateExampleCountTitle"
+msgstr "'{brand}' · '{itemCount}' rappels"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:653
+msgid "settings.dingtalkTemplateExampleKeywordTitle"
+msgstr "'{brand}' · '{title}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:650
+msgid "settings.dingtalkTemplateExampleDefaultTitle"
+msgstr "'{title}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:651
+msgid "settings.dingtalkTemplateExampleDefaultContent"
+msgstr "'{title}'\n"
+"\n"
+"'{content}'\n"
+"\n"
+"'{timestamp}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:654
+msgid "settings.dingtalkTemplateExampleKeywordContent"
+msgstr "'{title}'\n"
+"\n"
+"'{content}'\n"
+"\n"
+"'{timestamp}'\n"
+"\n"
+"'{brand}' · '{keyword}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:528
+msgid "settings.channelConfig"
+msgstr "Configuration de {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:146
+msgid "settings.builtInIconIndexProviderIconCount"
+msgstr "{count, plural, =0 {0 icônes} one {# icône} other {# icônes}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:55
+msgid "settings.passkeyCount"
+msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# clés d'accès}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:56
+msgid "settings.passkeyCountStale"
+msgstr "{count, plural, =0 {0 clés d'accès} one {# clé d'accès} other {# clés d'accès}} · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:566
+msgid "settings.channel.webhookReady"
+msgstr "URL de webhook {method} renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:227
+msgid "settings.uploadedIconsMeta"
+msgstr "{mimeType} · {size} · mis à jour {updated}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:502
+msgid "settings.exchangeRateReportBasisLocked"
+msgstr "{month} verrouillé (date source {date})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:503
+msgid "settings.exchangeRateReportBasisLive"
+msgstr "{month} n'est pas encore verrouillé ; taux en temps réel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:7
+msgid "settings.cloudBackupSummary"
+msgstr "{provider} · {credential} · {status}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:544
+msgid "settings.sectionSaved"
+msgstr "Modifications enregistrées pour {section}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:228
+msgid "settings.uploadedIconsSizeBytes"
+msgstr "{size} o"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:229
+msgid "settings.uploadedIconsSizeKb"
+msgstr "{size} Ko"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:230
+msgid "settings.uploadedIconsSizeMb"
+msgstr "{size} Mo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:160
+msgid "settings.builtInIconIndexUpdateQueued"
+msgstr "{source} sera mis à jour en arrière-plan ; l'interrogation du statut s'arrête automatiquement en cas de réussite ou d'échec."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:159
+msgid "settings.builtInIconIndexUpdated"
+msgstr "{source} mis à jour ; {count, plural, =0 {0 icônes sont disponibles} one {# icône est disponible} other {# icônes sont disponibles}} pour la recherche de logos et d'icônes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:374
+msgid "settings.calendarFeedSubscriptionMeta"
+msgstr "{status} · {date}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:143
+msgid "settings.builtInIconIndexJobStatusValue"
+msgstr "{status} · {attempts, plural, =0 {0 tentatives} one {# tentative} other {# tentatives}} · {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:149
+msgid "settings.builtInIconIndexVersionWithTime"
+msgstr "{time} · {version}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:465
+msgid "settings.publicApiDeleteDescription"
+msgstr "« {name} » sera définitivement supprimé. Les intégrations externes recevront des réponses non autorisées lors des prochaines requêtes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:217
+msgid "settings.uploadedIconsDeleted"
+msgstr "{name} a été retiré des icônes téléversées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:376
+msgid "settings.calendarFeedUrlFor"
+msgstr "URL d'abonnement au calendrier pour « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:657
+msgid "settings.dingtalkTemplateExampleCountContent"
+msgstr "['{title}']\n"
+"\n"
+"'{content}'\n"
+"\n"
+"Heure d’envoi : '{timestamp}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:670
+msgid "settings.wechatAtAll"
+msgstr "@ tous les membres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:668
+msgid "settings.wechatPhones"
+msgstr "@ numéros de téléphone (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:317
+msgid "settings.perMonth"
+msgstr "/ mois"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:288
+msgid "aiRecognition.thinking.budget.1024"
+msgstr "1024 jetons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:509
+msgid "settings.cachePolicyValue"
+msgstr "Cache local de 24 heures"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:289
+msgid "aiRecognition.thinking.budget.4096"
+msgstr "4096 jetons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:674
+msgid "settings.smtpSecureHelp"
+msgstr "Le port 465 est en général activé ; 587 et 2525 sont en général désactivés et utilisent STARTTLS. Cloudflare Workers ne prend pas en charge le port 25."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:290
+msgid "aiRecognition.thinking.budget.8192"
+msgstr "8192 jetons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:38
+msgid "settings.cloudBackupS3AccessKey"
+msgstr "Clé d'accès S3"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:27
+msgid "settings.sectionNav.aiRecognition"
+msgstr "Reconnaissance par IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:231
+msgid "aiRecognition.settingsTitle"
+msgstr "Reconnaissance par IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:305
+msgid "aiRecognition.testSucceeded"
+msgstr "La connexion à l'IA est disponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:306
+msgid "aiRecognition.testFailed"
+msgstr "Échec de la connexion à l'IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:304
+msgid "aiRecognition.testBlockedTitle"
+msgstr "Configuration de l'IA incomplète"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:308
+msgid "aiRecognition.errorDetailsTitle"
+msgstr "Détails de l'erreur d'IA"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:252
+msgid "aiRecognition.apiKey"
+msgstr "Clé API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:564
+msgid "settings.channel.notifyxReady"
+msgstr "Clé API renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:467
+msgid "settings.publicApiCreateFailed"
+msgstr "Échec de la création du jeton d'API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:473
+msgid "settings.publicApiDeleteFailed"
+msgstr "Échec de la suppression du jeton d'API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:466
+msgid "settings.publicApiCreated"
+msgstr "Jeton d'API créé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:472
+msgid "settings.publicApiDeleted"
+msgstr "Jeton d'API supprimé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:628
+msgid "settings.apiKeyLabel"
+msgstr "Clé API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:167
+msgid "settings.onlineIconSource.appStore"
+msgstr "App Store"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:169
+msgid "settings.onlineIconSource.appStore.storefronts"
+msgstr "Régions de l'App Store"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:35
+msgid "settings.cloudBackupS3AddressingStyleAuto"
+msgstr "Auto"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:586
+msgid "settings.help.bark"
+msgstr "Application iOS Bark"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:249
+msgid "aiRecognition.baseUrl"
+msgstr "URL de base"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:562
+msgid "settings.channel.telegramReady"
+msgstr "Jeton du bot et Chat ID renseignés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:599
+msgid "settings.telegramBotCommands"
+msgstr "Commandes d'interrogation du bot"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:30
+msgid "settings.cloudBackupS3Bucket"
+msgstr "Bucket"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:97
+msgid "settings.cloudBackupError.capability.bucketList"
+msgstr "Droit de listage du bucket"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:236
+msgid "aiRecognition.providerType.anthropic"
+msgstr "Claude"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:298
+msgid "aiRecognition.thinking.anthropic.high.description"
+msgstr "Claude effort=high."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:296
+msgid "aiRecognition.thinking.anthropic.low.description"
+msgstr "Claude effort=low."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:300
+msgid "aiRecognition.thinking.anthropic.max.description"
+msgstr "Claude effort=max."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:297
+msgid "aiRecognition.thinking.anthropic.medium.description"
+msgstr "Claude effort=medium."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:299
+msgid "aiRecognition.thinking.anthropic.xhigh.description"
+msgstr "Claude effort=xhigh."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:173
+msgid "settings.onlineIconSource.appStore.storefront.cn"
+msgstr "CN"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:186
+msgid "settings.builtInIconSourceShort.dashboardIcons"
+msgstr "Dashboard"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:185
+msgid "settings.builtInIconSource.dashboardIcons"
+msgstr "Dashboard Icons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:589
+msgid "settings.help.discord"
+msgstr "Documentation des webhooks Discord"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:27
+msgid "settings.cloudBackupS3Endpoint"
+msgstr "Point de terminaison"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:110
+msgid "settings.cloudBackupError.operation.endpoint"
+msgstr "Point de terminaison"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:497
+msgid "settings.exchangeRateProvider.exchangeApi"
+msgstr "Exchange API"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:498
+msgid "settings.exchangeRateProvider.floatrates"
+msgstr "FloatRates JSON Feeds"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:496
+msgid "settings.exchangeRateProvider.frankfurter"
+msgstr "Frankfurter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:235
+msgid "aiRecognition.providerType.gemini"
+msgstr "Gemini"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:287
+msgid "aiRecognition.thinking.gemini.budget.description"
+msgstr "thinkingBudget Gemini fixe."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:286
+msgid "aiRecognition.thinking.gemini.dynamic.description"
+msgstr "Gemini thinkingBudget=-1, le modèle choisit le budget dynamiquement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:284
+msgid "aiRecognition.thinking.gemini.off.description"
+msgstr "Gemini thinkingBudget=0, désactive la réflexion pour les modèles qui prennent en charge le contrôle du budget."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:283
+msgid "aiRecognition.thinking.gemini.level.high.description"
+msgstr "Gemini thinkingLevel=high."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:281
+msgid "aiRecognition.thinking.gemini.level.low.description"
+msgstr "Gemini thinkingLevel=low."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:282
+msgid "aiRecognition.thinking.gemini.level.medium.description"
+msgstr "Gemini thinkingLevel=medium."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:280
+msgid "aiRecognition.thinking.gemini.level.minimal.description"
+msgstr "Gemini thinkingLevel=minimal."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:631
+msgid "settings.webhookGetPostHelp"
+msgstr "GET envoie title/content/timestamp en paramètres de requête. POST envoie du JSON par défaut, ou utilise le modèle ci-dessous."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:267
+msgid "aiRecognition.thinking.openai.high"
+msgstr "Élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:279
+msgid "aiRecognition.thinking.gemini.level.high"
+msgstr "Élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:293
+msgid "aiRecognition.thinking.anthropic.high"
+msgstr "Élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:87
+msgid "settings.cloudBackupError.httpStatus"
+msgstr "Statut HTTP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:633
+msgid "settings.webhookHeadersHelp"
+msgstr "En-têtes personnalisés au format JSON. Laissez vide pour utiliser les valeurs par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:210
+msgid "settings.uploadedIconsKindLogo"
+msgstr "Logo"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:264
+msgid "aiRecognition.thinking.openai.low"
+msgstr "Faible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:277
+msgid "aiRecognition.thinking.gemini.level.low"
+msgstr "Faible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:291
+msgid "aiRecognition.thinking.anthropic.low"
+msgstr "Faible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:109
+msgid "settings.cloudBackupError.operation.manifest"
+msgstr "Manifeste"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:266
+msgid "aiRecognition.thinking.openai.max"
+msgstr "Maximum"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:295
+msgid "aiRecognition.thinking.anthropic.max"
+msgstr "Maximum"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:265
+msgid "aiRecognition.thinking.openai.medium"
+msgstr "Moyen"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:278
+msgid "aiRecognition.thinking.gemini.level.medium"
+msgstr "Moyen"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:292
+msgid "aiRecognition.thinking.anthropic.medium"
+msgstr "Moyen"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:263
+msgid "aiRecognition.thinking.openai.minimal"
+msgstr "Minimal"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:276
+msgid "aiRecognition.thinking.gemini.level.minimal"
+msgstr "Minimal"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:587
+msgid "settings.help.notifyx"
+msgstr "Aide Notifyx"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:234
+msgid "aiRecognition.providerType.openai"
+msgstr "OpenAI"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:237
+msgid "aiRecognition.providerType.openaiCompatible"
+msgstr "OpenAI Compatible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:258
+msgid "aiRecognition.thinkingUnsupportedCompatible"
+msgstr "OpenAI Compatible n'a pas de norme unifiée pour la réflexion, Renewlet ne transmet donc aucun réglage de réflexion."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:274
+msgid "aiRecognition.thinking.openai.high.description"
+msgstr "OpenAI reasoning_effort=high."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:271
+msgid "aiRecognition.thinking.openai.low.description"
+msgstr "OpenAI reasoning_effort=low."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:273
+msgid "aiRecognition.thinking.openai.max.description"
+msgstr "OpenAI reasoning_effort=max, affiché uniquement pour les modèles pris en charge."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:272
+msgid "aiRecognition.thinking.openai.medium.description"
+msgstr "OpenAI reasoning_effort=medium."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:270
+msgid "aiRecognition.thinking.openai.minimal.description"
+msgstr "OpenAI reasoning_effort=minimal."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:269
+msgid "aiRecognition.thinking.openai.none.description"
+msgstr "OpenAI reasoning_effort=none, affiché uniquement pour les modèles qui permettent de désactiver la réflexion."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:275
+msgid "aiRecognition.thinking.openai.xhigh.description"
+msgstr "OpenAI reasoning_effort=xhigh, affiché uniquement pour les modèles pris en charge."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:36
+msgid "settings.cloudBackupS3AddressingStylePath"
+msgstr "Style par chemin"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:35
+msgid "settings.pocketBaseAdmin"
+msgstr "Administration PocketBase"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:31
+msgid "settings.cloudBackupS3Prefix"
+msgstr "Préfixe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:112
+msgid "settings.cloudBackupError.operation.providerResolution"
+msgstr "Résolution du fournisseur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:24
+msgid "settings.sectionNav.publicApi"
+msgstr "API publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:436
+msgid "settings.publicApi"
+msgstr "API publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:454
+msgid "settings.publicApiTokens"
+msgstr "Liste des jetons de l'API publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:710
+msgid "settings.pushplusToken"
+msgstr "Jeton PushPlus"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:590
+msgid "settings.help.pushplus"
+msgstr "API de messages PushPlus"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:28
+msgid "settings.cloudBackupS3Region"
+msgstr "Région"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:658
+msgid "settings.dingtalkKeywordPlaceholder"
+msgstr "Renewlet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:22
+msgid "settings.cloudBackupProviderS3"
+msgstr "Stockage compatible S3"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:704
+msgid "settings.serverchanSendKeyPlaceholder"
+msgstr "SCTxxxxxxxxxxxxxxxx ou sctp123tabc"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:39
+msgid "settings.cloudBackupS3Secret"
+msgstr "Clé secrète"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:182
+msgid "settings.builtInIconSourceShort.selfhst"
+msgstr "selfh.st"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:181
+msgid "settings.builtInIconSource.selfhst"
+msgstr "Icônes selfh.st"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:703
+msgid "settings.serverchanSendKey"
+msgstr "SendKey"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:576
+msgid "settings.channel.serverchanReady"
+msgstr "SendKey renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:588
+msgid "settings.help.serverchan"
+msgstr "Documentation ServerChan"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:676
+msgid "settings.smtpPassword"
+msgstr "Mot de passe SMTP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:671
+msgid "settings.smtpHost"
+msgstr "Serveur SMTP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:675
+msgid "settings.smtpUser"
+msgstr "Nom d'utilisateur SMTP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:672
+msgid "settings.smtpPort"
+msgstr "Port SMTP"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:617
+msgid "settings.telegramBotCommandsHttpsRequired"
+msgstr "Les webhooks Telegram exigent une URL publique en HTTPS."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:616
+msgid "settings.telegramBotCommandsSaveFirst"
+msgstr "Les identifiants Telegram ont des modifications non enregistrées. Enregistrez d'abord les paramètres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:625
+msgid "settings.telegramBotCommandsDeleteFailed"
+msgstr "Échec de la suppression des commandes d'interrogation Telegram"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:622
+msgid "settings.telegramBotCommandsInstallFailed"
+msgstr "Échec de l'installation des commandes d'interrogation Telegram"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:624
+msgid "settings.telegramBotCommandsDeleted"
+msgstr "Commandes d'interrogation Telegram supprimées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:621
+msgid "settings.telegramBotCommandsInstalled"
+msgstr "Commandes d'interrogation Telegram installées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:594
+msgid "settings.telegramMessageFormat"
+msgstr "Style des messages Telegram"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:177
+msgid "settings.builtInIconSource.thesvg"
+msgstr "TheSVG"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:178
+msgid "settings.builtInIconSourceShort.thesvg"
+msgstr "TheSVG"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:444
+msgid "settings.publicApiTokensLoadFailed"
+msgstr "Échec du chargement des jetons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:448
+msgid "settings.publicApiCreateHelp"
+msgstr "Les jetons peuvent uniquement lire les listes d'abonnements, les détails, les résumés de statut et les prochaines échéances. Ils ne reçoivent ni session de connexion ni accès en écriture."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:446
+msgid "settings.publicApiCreateName"
+msgstr "Nom du jeton"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:580
+msgid "settings.channel.pushplusReady"
+msgstr "Jeton renseigné"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:469
+msgid "settings.publicApiTokenCopied"
+msgstr "Jeton copié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:335
+msgid "settings.calendarFeedCopied"
+msgstr "URL copiée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:426
+msgid "settings.publicStatusCopied"
+msgstr "URL copiée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:171
+msgid "settings.onlineIconSource.appStore.storefront.us"
+msgstr "US"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:37
+msgid "settings.cloudBackupS3AddressingStyleVirtual"
+msgstr "Hébergement virtuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:21
+msgid "settings.cloudBackupProviderWebdav"
+msgstr "WebDAV"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:132
+msgid "settings.cloudBackupRequestLimitPaused"
+msgstr "Une opération WebDAV a dépassé la limite de requêtes de Cloudflare Free, les sauvegardes planifiées sont donc en pause. Vérifiez l'URL et les redirections du serveur, puis réactivez les sauvegardes planifiées et enregistrez la configuration."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:23
+msgid "settings.cloudBackupWebdavUrl"
+msgstr "URL WebDAV"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:706
+msgid "settings.discordWebhookUrl"
+msgstr "URL du webhook"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:578
+msgid "settings.channel.discordReady"
+msgstr "URL du webhook renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:629
+msgid "settings.webhookUrlLabel"
+msgstr "URL du webhook"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:583
+msgid "settings.help.webhook"
+msgstr "Présentation des webhooks"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:268
+msgid "aiRecognition.thinking.openai.xhigh"
+msgstr "Très élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:294
+msgid "aiRecognition.thinking.anthropic.xhigh"
+msgstr "Très élevé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:450
+msgid "settings.publicApiPlainToken"
+msgstr "Jeton d'API à usage unique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:104
+msgid "settings.cloudBackupError.operation.put"
+msgstr "Envoi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:18
+msgid "settings.sectionNav.uploadedIcons"
+msgstr "Icônes téléversées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:193
+msgid "settings.uploadedIcons"
+msgstr "Icônes téléversées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:218
+msgid "settings.uploadedIconsDeleteFailed"
+msgstr "Échec de la suppression de l'icône téléversée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:99
+msgid "settings.cloudBackupError.operation.putObject"
+msgstr "Envoi de l'objet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:113
+msgid "settings.cloudBackupError.operation.upload"
+msgstr "Flux d'envoi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:18
+msgid "settings.cloudBackupLastBackupAt"
+msgstr "Dernière sauvegarde"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:10
+msgid "settings.cloudBackupStatusFailed"
+msgstr "Dernier échec"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:9
+msgid "settings.cloudBackupStatusSuccess"
+msgstr "Dernière réussite"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:510
+msgid "settings.lastUpdated"
+msgstr "Dernière mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:155
+msgid "settings.builtInIconIndexLastRefreshError"
+msgstr "Échec de la dernière mise à jour : {message}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:16
+msgid "settings.cloudBackupLastStatus"
+msgstr "Dernier statut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:560
+msgid "settings.currencyPolicy.defaultTitle"
+msgstr "La devise de référence ne peut pas être désactivée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:109
+msgid "settings.showExpiredHelp"
+msgstr "Désactivez cette option pour raccourcir les notifications."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:5
+msgid "settings.cloudBackup"
+msgstr "Synchronisation et sauvegarde cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:28
+msgid "settings.sectionNav.cloudBackup"
+msgstr "Synchronisation et sauvegarde cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:120
+msgid "settings.cloudBackupTestSucceeded"
+msgstr "La connexion de sauvegarde cloud est disponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:118
+msgid "settings.cloudBackupSaveFailed"
+msgstr "Échec de l'enregistrement de la configuration de sauvegarde cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:116
+msgid "settings.cloudBackupSaved"
+msgstr "Configuration de sauvegarde cloud enregistrée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:114
+msgid "settings.cloudBackupInvalid"
+msgstr "Configuration de sauvegarde cloud non valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:80
+msgid "settings.cloudBackupUpstreamTitle"
+msgstr "Détails de l'erreur du stockage cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:65
+msgid "settings.cloudBackupSnapshots"
+msgstr "Instantanés cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:67
+msgid "settings.cloudBackupSnapshotsLoadFailed"
+msgstr "Échec du chargement de la liste des instantanés cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:124
+msgid "settings.cloudBackupCreateFailed"
+msgstr "Échec de la création de l'instantané cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:130
+msgid "settings.cloudBackupDeleteFailed"
+msgstr "Échec de la suppression de l'instantané cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:123
+msgid "settings.cloudBackupCreated"
+msgstr "Instantané cloud créé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:129
+msgid "settings.cloudBackupDeleted"
+msgstr "Instantané cloud supprimé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:127
+msgid "settings.cloudBackupRestoreFailed"
+msgstr "Échec de la restauration de l'instantané cloud"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-display.ts:5
+msgid "settings.showLunarCalendarHelp"
+msgstr "Affiche les dates grégoriennes et lunaires chinoises uniquement dans les sélecteurs de date ; les dates de facturation, de rappel et de calendrier restent inchangées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:256
+msgid "aiRecognition.thinkingHelp"
+msgstr "Seuls les réglages de réflexion officiellement pris en charge par la plateforme et le modèle sélectionnés sont affichés. Les modèles non pris en charge conservent leur comportement par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:221
+msgid "settings.uploadedIconsDeleteBlockedByPaymentMethods"
+msgstr "Encore utilisée par {count, plural, =0 {0 moyens de paiement} one {# moyen de paiement} other {# moyens de paiement}}. Remplacez d'abord l'icône dans la gestion des moyens de paiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:220
+msgid "settings.uploadedIconsDeleteBlockedBySubscriptions"
+msgstr "Encore utilisé par {count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}. Remplacez d'abord le logo dans ces abonnements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:222
+msgid "settings.uploadedIconsDeleteBlockedByBoth"
+msgstr "Encore utilisés par {subscriptionCount, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}} et {paymentMethodCount, plural, =0 {0 moyens de paiement} one {# moyen de paiement} other {# moyens de paiement}}. Remplacez d'abord les références au logo et à l'icône de moyen de paiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:700
+msgid "settings.barkKeyHelp"
+msgstr "Device Key de l'application iOS Bark"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:627
+msgid "settings.notifyxHelp"
+msgstr "Clé API de la plateforme Notifyx"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:711
+msgid "settings.pushplusHelp"
+msgstr "Jeton de message ou jeton utilisateur PushPlus. Renewlet envoie des messages au format texte."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:604
+msgid "settings.telegramBotCommandsNever"
+msgstr "Jamais"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:460
+msgid "settings.publicApiTokenNeverUsed"
+msgstr "Jamais utilisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:19
+msgid "settings.cloudBackupNeverBackedUp"
+msgstr "Jamais sauvegardé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:637
+msgid "settings.dingtalkWebhookHelp"
+msgstr "Utilisez l'URL du bot personnalisé d'un groupe DingTalk. Renewlet envoie la structure de message exigée par DingTalk."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:549
+msgid "settings.partialSaveFailedDescription"
+msgstr "Ces modifications n'ont pas été enregistrées : {scope}. Vérifiez-les et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:585
+msgid "settings.help.wechat"
+msgstr "Documentation du bot WeCom"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:495
+msgid "settings.exchangeRateProviderHelp"
+msgstr "La source sélectionnée est essayée en premier. En cas d'échec, d'autres sources distantes sont essayées ; les petits écarts de devises sont comblés par des taux de repli."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:673
+msgid "settings.smtpSecure"
+msgstr "Utiliser TLS direct"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:54
+msgid "settings.passkeyHelp"
+msgstr "Connectez-vous avec votre navigateur, la biométrie de l'appareil ou une clé de sécurité. Les clés d'accès sont gérées séparément de votre authentificateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:46
+msgid "settings.mfaHelp"
+msgstr "Utilisez une application d'authentification pour générer des codes à 6 chiffres. Les codes de récupération ne s'affichent qu'une fois."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:239
+msgid "aiRecognition.modelPlaceholder"
+msgstr "p. ex. gpt-5.1, gemini-3-pro, claude-sonnet-4-5"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:639
+msgid "settings.dingtalkTitleTemplatePlaceholder"
+msgstr "p. ex. '{brand}' · '{title}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:641
+msgid "settings.dingtalkContentTemplatePlaceholder"
+msgstr "p. ex. '{title}'\n"
+"\n"
+"'{content}'\n"
+"\n"
+"'{timestamp}'"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:591
+msgid "settings.telegramChatPlaceholder"
+msgstr "p. ex. 123456789 (disponible via @userinfobot)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:67
+msgid "settings.passkeyNamePlaceholder"
+msgstr "Par exemple : MacBook Touch ID"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:447
+msgid "settings.publicApiCreateNamePlaceholder"
+msgstr "p. ex. Bot Telegram"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:6
+msgid "settings.cloudBackupHelp"
+msgstr "Enregistrez des instantanés cloud récupérables. La restauration ouvre l'aperçu d'importation et n'écrase jamais les données automatiquement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:41
+msgid "settings.cloudBackupSecretPlaceholder"
+msgstr "Masqué après l'enregistrement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:545
+msgid "settings.saveFailed"
+msgstr "Échec de l'enregistrement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:98
+msgid "settings.mfaRecoveryCodesTitle"
+msgstr "Enregistrer les codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:534
+msgid "settings.saveAll"
+msgstr "Enregistrer tous les paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:44
+msgid "settings.saveNewPassword"
+msgstr "Enregistrer le nouveau mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:537
+msgid "settings.saveChanges"
+msgstr "Enregistrer les modifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:59
+msgid "settings.cloudBackupSave"
+msgstr "Enregistrer la configuration"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:60
+msgid "settings.cloudBackupSaveAgain"
+msgstr "Enregistrer la configuration"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:58
+msgid "settings.cloudBackupRetention"
+msgstr "Conservation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:36
+msgid "settings.changePassword"
+msgstr "Modifier le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:38
+msgid "settings.passwordDialogTitle"
+msgstr "Modifier le mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:349
+msgid "settings.calendarFeedTabGlobal"
+msgstr "Tous les renouvellements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:355
+msgid "settings.calendarFeedGlobalLoadingBadge"
+msgstr "Tous les renouvellements · Chargement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:353
+msgid "settings.calendarFeedGlobalEnabledBadge"
+msgstr "Tous les renouvellements · Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:357
+msgid "settings.calendarFeedGlobalEnabledStaleBadge"
+msgstr "Tous les renouvellements · Activé (non mis à jour)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:354
+msgid "settings.calendarFeedGlobalDisabledBadge"
+msgstr "Tous les renouvellements · Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:358
+msgid "settings.calendarFeedGlobalDisabledStaleBadge"
+msgstr "Tous les renouvellements · Désactivé (non mis à jour)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:356
+msgid "settings.calendarFeedGlobalUnknownBadge"
+msgstr "Tous les renouvellements · Statut inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:542
+msgid "settings.allSettings"
+msgstr "Tous les paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:23
+msgid "settings.sectionNav.publicStatus"
+msgstr "Affichage public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:390
+msgid "settings.publicStatus"
+msgstr "Affichage public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:396
+msgid "settings.publicStatusUrl"
+msgstr "URL de l'affichage public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:431
+msgid "settings.publicStatusRevoked"
+msgstr "Affichage public révoqué"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:424
+msgid "settings.publicStatusGenerated"
+msgstr "Affichage public généré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:425
+msgid "settings.publicStatusRegenerated"
+msgstr "Affichage public régénéré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:429
+msgid "settings.publicStatusFailed"
+msgstr "Échec de l'action sur l'affichage public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:399
+msgid "settings.publicStatusShowPrices"
+msgstr "Afficher les montants publiquement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:423
+msgid "settings.publicStatusRevokeDescription"
+msgstr "Le lien public cessera de fonctionner immédiatement, et les visites suivantes renverront une erreur 404."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:433
+msgid "settings.publicStatusPricesEnabled"
+msgstr "La page publique affichera les prix et les devises."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:434
+msgid "settings.publicStatusPricesDisabled"
+msgstr "La page publique masquera les champs de montant."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:409
+msgid "settings.publicStatusCurrency"
+msgstr "Devise de référence de la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:652
+msgid "settings.dingtalkTemplateExampleKeyword"
+msgstr "Compatible mot-clé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:261
+msgid "aiRecognition.thinking.off"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:262
+msgid "aiRecognition.thinking.openai.none"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:453
+msgid "settings.publicApiDismissPlainToken"
+msgstr "Fermer le jeton d'API à usage unique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:95
+msgid "settings.mfaDisableDescription"
+msgstr "Les codes d'authentificateur ne seront plus exigés. Les clés d'accès ne seront pas supprimées. Ce navigateur reste connecté, tandis que les sessions des autres appareils sont invalidées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:78
+msgid "settings.mfaDisable"
+msgstr "Désactiver l'A2F"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:94
+msgid "settings.mfaDisableTitle"
+msgstr "Désactiver l'authentificateur ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:597
+msgid "settings.telegramMessageFormatPlainDescription"
+msgstr "Compatibilité maximale. Tous les clients Telegram affichent le message en texte brut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:113
+msgid "settings.iconSourcesSummary"
+msgstr "Intégrées {enabled}/{total} · En ligne {online}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:163
+msgid "settings.builtInIconSourcesBuiltInTitle"
+msgstr "Bibliothèques d'icônes SVG intégrées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:499
+msgid "settings.exchangeRateProvider.builtin"
+msgstr "Taux de repli intégrés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:43
+msgid "settings.confirmPasswordPlaceholder"
+msgstr "Saisissez-le à nouveau"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:459
+msgid "settings.publicApiTokenLastUsed"
+msgstr "Dernière utilisation {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:603
+msgid "settings.telegramBotCommandsLastUsedAt"
+msgstr "Dernière utilisation : {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:148
+msgid "settings.builtInIconIndexLatestVersion"
+msgstr "Dernière : {version}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:135
+msgid "settings.builtInIconIndexLatestVersionLabel"
+msgstr "Dernière version"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:17
+msgid "settings.cloudBackupLastError"
+msgstr "La dernière sauvegarde a échoué."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:137
+msgid "settings.builtInIconIndexRefreshedAt"
+msgstr "Dernière mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:136
+msgid "settings.builtInIconIndexCheckedAt"
+msgstr "Dernière vérification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:154
+msgid "settings.builtInIconIndexLastCheckError"
+msgstr "Échec de la vérification récente : {message}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:477
+msgid "settings.categoryManager"
+msgstr "Catégories"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:191
+msgid "settings.builtInIconSourceVariantsToggle"
+msgstr "Activer ou désactiver les variantes de {source}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:176
+msgid "settings.onlineIconSourceToggle"
+msgstr "Activer ou désactiver la source {source}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:189
+msgid "settings.builtInIconSourceToggle"
+msgstr "Activer ou désactiver la source {source}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:102
+msgid "settings.cloudBackupError.operation.listObjects"
+msgstr "Listage des objets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:582
+msgid "settings.help.telegram"
+msgstr "Créer un bot Telegram"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:449
+msgid "settings.publicApiCreate"
+msgstr "Créer un jeton"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:441
+msgid "settings.publicApiDialogDescription"
+msgstr "Créez, copiez et supprimez des jetons en lecture seule."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:458
+msgid "settings.publicApiTokenCreated"
+msgstr "Créé le {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:437
+msgid "settings.publicApiHelp"
+msgstr "Créez des jetons d'API en lecture seule pour un bot Telegram, la CLI, Raccourcis ou des plateformes d'automatisation, afin d'interroger le statut des abonnements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:106
+msgid "settings.cloudBackupError.operation.mkcol"
+msgstr "Création du répertoire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:108
+msgid "settings.cloudBackupError.operation.delete"
+msgstr "Suppression"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:462
+msgid "settings.publicApiDelete"
+msgstr "Supprimer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:212
+msgid "settings.uploadedIconsDeleteAsset"
+msgstr "Supprimer {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:74
+msgid "settings.deletePasskeyDescription"
+msgstr "Après la suppression de {name}, cette clé d'accès ne pourra plus servir à se connecter."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:463
+msgid "settings.publicApiDeleteNamed"
+msgstr "Supprimer le jeton d'API {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:464
+msgid "settings.publicApiDeleteTitle"
+msgstr "Supprimer le jeton d'API ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:609
+msgid "settings.telegramBotCommandsDeleteTitle"
+msgstr "Supprimer les commandes d'interrogation du bot Telegram ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:74
+msgid "settings.cloudBackupDeleteNamed"
+msgstr "Supprimer « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:78
+msgid "settings.cloudBackupDeleteTitle"
+msgstr "Supprimer « {name} » ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:213
+msgid "settings.uploadedIconsDeleteTitle"
+msgstr "Supprimer l'icône téléversée ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:77
+msgid "settings.cloudBackupDeleting"
+msgstr "Suppression…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:216
+msgid "settings.uploadedIconsDeleting"
+msgstr "Suppression…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:620
+msgid "settings.telegramBotCommandsDeleting"
+msgstr "Suppression…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:610
+msgid "settings.telegramBotCommandsDeleteDescription"
+msgstr "Après la suppression, les commandes du menu Telegram cessent de fonctionner. Vous pourrez les réinstaller plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:608
+msgid "settings.telegramBotCommandsDelete"
+msgstr "Supprimer les commandes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:103
+msgid "settings.cloudBackupError.operation.deleteObject"
+msgstr "Suppression de l'objet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:71
+msgid "settings.deletePasskey"
+msgstr "Supprimer la clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:72
+msgid "settings.deletePasskeyNamed"
+msgstr "Supprimer la clé d'accès {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:73
+msgid "settings.deletePasskeyTitle"
+msgstr "Supprimer la clé d'accès ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:76
+msgid "settings.passkeyDeleteFailed"
+msgstr "Impossible de supprimer la clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:68
+msgid "settings.cloudBackupRefresh"
+msgstr "Actualiser"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:198
+msgid "settings.uploadedIconsRefreshKind"
+msgstr "Actualiser"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:52
+msgid "settings.mfaRecoveryRemaining"
+msgstr "Codes de récupération restants : {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:661
+msgid "settings.dingtalkSecret"
+msgstr "Secret de signature (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:388
+msgid "settings.calendarFeedLoadingMore"
+msgstr "Chargement de la suite…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:31
+msgid "settings.emailLoading"
+msgstr "Chargement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:5
+msgid "settings.managerLoadFailed"
+msgstr "Échec du chargement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:371
+msgid "settings.calendarFeedLoadFailed"
+msgstr "Échec du chargement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:209
+msgid "settings.uploadedIconsLoadMore"
+msgstr "Charger la suite"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:387
+msgid "settings.calendarFeedLoadMore"
+msgstr "Charger la suite"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:285
+msgid "aiRecognition.thinking.gemini.dynamic"
+msgstr "Budget dynamique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:407
+msgid "settings.publicStatusBulkPreview"
+msgstr "{matched, plural, =0 {0 correspondances} one {# correspondance} other {# correspondances}} ; {changed, plural, =0 {0 seront modifiées} one {# sera modifiée} other {# seront modifiées}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:350
+msgid "settings.calendarFeedTabSubscriptions"
+msgstr "Abonnements individuels"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:365
+msgid "settings.calendarFeedSubscriptionsSummary"
+msgstr "Abonnements individuels · {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:368
+msgid "settings.calendarFeedSubscriptionsSummaryStale"
+msgstr "Abonnements individuels · {count} (non mis à jour)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:367
+msgid "settings.calendarFeedSubscriptionsSummaryFailed"
+msgstr "Abonnements individuels · Indisponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:369
+msgid "settings.calendarFeedSubscriptionsList"
+msgstr "Liste des liens de calendrier par abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:692
+msgid "settings.emailSubjectHint"
+msgstr "Une seule ligne de texte brut, {limit} caractères au maximum."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:512
+msgid "settings.subscriptionPriceReference"
+msgstr "Prix de référence par abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:515
+msgid "settings.subscriptionPriceReferenceCurrency"
+msgstr "Devise de référence par abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:677
+msgid "settings.smtpFrom"
+msgstr "Expéditeur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:717
+msgid "settings.testChannel.email"
+msgstr "Envoyer un e-mail de test"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:634
+msgid "settings.webhookPayload"
+msgstr "Charge utile (JSON facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:642
+msgid "settings.dingtalkTemplateHelp"
+msgstr "Variables : '{brand}', '{keyword}', '{title}', '{content}', '{timestamp}', '{itemCount}'. Cela personnalise uniquement le titre et le corps, pas le corps JSON ; Renewlet génère toujours la charge utile officielle de DingTalk."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:166
+msgid "settings.onlineIconSourcesHelp"
+msgstr "Utilisé uniquement pour la recherche manuelle de logos, pas pour l'attribution automatique."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:40
+msgid "settings.cloudBackupPathHelp"
+msgstr "Saisissez uniquement un préfixe de répertoire. N'incluez ni .. ni un nom de fichier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:707
+msgid "settings.discordWebhookHelp"
+msgstr "Seules les URL de webhook Discord officielles sont prises en charge. L'envoi désactive les mentions @everyone, ainsi que les mentions d'utilisateurs et de rôles."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:530
+msgid "settings.channelDisabledHelp"
+msgstr "Vous pouvez d'abord renseigner la configuration, puis l'activer et l'enregistrer avant de tester."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:32
+msgid "settings.cloudBackupS3PrefixHelp"
+msgstr "Vous pouvez laisser ce champ vide pour utiliser la racine du bucket ; un bucket dédié est recommandé. Saisissez uniquement un préfixe de répertoire ; n'incluez ni .. ni un nom de fichier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:254
+msgid "aiRecognition.apiKeyOptionalPlaceholder"
+msgstr "Facultatif, à renseigner selon votre service compatible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:352
+msgid "settings.calendarFeedGlobalScope"
+msgstr "Synchronise les futures dates de renouvellement et d'expiration des abonnements actifs."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:138
+msgid "settings.builtInIconIndexJobStatusLabel"
+msgstr "Tâche en arrière-plan"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:190
+msgid "settings.builtInIconSourceVariants"
+msgstr "Activer les variantes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:180
+msgid "settings.builtInIconSource.thesvg.variantsHelp"
+msgstr "Affiche les variantes d'origine, comme default, mono et wordmark."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:184
+msgid "settings.builtInIconSource.selfhst.variantsHelp"
+msgstr "Affiche les variantes de thème, comme clair et sombre."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:188
+msgid "settings.builtInIconSource.dashboardIcons.variantsHelp"
+msgstr "Affiche les variantes de thème, comme clair et sombre."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:83
+msgid "settings.mfaConfirmEnable"
+msgstr "Activer et générer les codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:488
+msgid "settings.currencyManagerDescription"
+msgstr "Activez ou désactivez les devises proposées. Le périmètre commun des sources de taux prend en charge 146 devises."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:702
+msgid "settings.barkSilentHelp"
+msgstr "Une fois l'option activée, les notifications push ne jouent aucun son."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:47
+msgid "settings.mfaEnable"
+msgstr "Activer l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:90
+msgid "settings.mfaEnableFailed"
+msgstr "Impossible d'activer l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:678
+msgid "settings.smtpReplyTo"
+msgstr "Adresse de réponse"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:133
+msgid "settings.builtInIconIndexIconCountLabel"
+msgstr "Nombre d'icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:17
+msgid "settings.sectionNav.iconSources"
+msgstr "Sources d'icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:110
+msgid "settings.builtInIconSources"
+msgstr "Sources d'icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:120
+msgid "settings.builtInIconIndexStatus"
+msgstr "Index des icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:161
+msgid "settings.builtInIconIndexRefreshFailed"
+msgstr "Échec de la mise à jour de l'index des icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:664
+msgid "settings.wechatHelp"
+msgstr "Obtenez-la après avoir ajouté un bot de groupe dans un groupe WeCom."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:378
+msgid "settings.calendarFeedOpenSystemFor"
+msgstr "Ouvrir « {name} » dans le calendrier du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:165
+msgid "settings.onlineIconSourcesTitle"
+msgstr "Icônes d'applications en ligne"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:405
+msgid "settings.publicStatusVisibilityManageHelp"
+msgstr "Sélectionnez des abonnements dans la liste pour les masquer ou les rétablir sur la page publique."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:513
+msgid "settings.subscriptionPriceReferenceHelp"
+msgstr "Affiche un petit prix de référence converti en {currency} sous les prix de la fiche et du détail de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:108
+msgid "settings.showExpired"
+msgstr "Inclure les abonnements expirés dans les notifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:646
+msgid "settings.dingtalkTemplateExampleApplyNamed"
+msgstr "Utiliser le modèle {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:563
+msgid "settings.channel.telegramTodo"
+msgstr "Renseignez le jeton du bot et le Chat ID"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:579
+msgid "settings.channel.discordTodo"
+msgstr "Renseignez l'URL du webhook Discord"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:565
+msgid "settings.channel.notifyxTodo"
+msgstr "Renseignez la clé API Notifyx"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:581
+msgid "settings.channel.pushplusTodo"
+msgstr "Renseignez le jeton PushPlus"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:577
+msgid "settings.channel.serverchanTodo"
+msgstr "Renseignez la SendKey ServerChan"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:573
+msgid "settings.channel.emailTodo"
+msgstr "Renseignez le SMTP et l'adresse e-mail du destinataire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:567
+msgid "settings.channel.webhookTodo"
+msgstr "Renseignez l'URL du webhook"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:571
+msgid "settings.channel.wechatTodo"
+msgstr "Renseignez l'URL du webhook du bot WeCom"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:662
+msgid "settings.dingtalkSecretHelp"
+msgstr "Lorsqu'il est renseigné, Renewlet génère timestamp/sign avant l'envoi et remplace les paramètres de requête de signature déjà présents."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:575
+msgid "settings.channel.barkTodo"
+msgstr "Renseignez l'URL du serveur et la Device Key"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:569
+msgid "settings.channel.dingtalkTodo"
+msgstr "Renseignez l'URL du webhook du bot DingTalk"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:64
+msgid "settings.cloudBackupCreating"
+msgstr "Sauvegarde…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:43
+msgid "settings.cloudBackupPolicy"
+msgstr "Politique de sauvegarde"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:328
+msgid "settings.calendarFeedCopy"
+msgstr "Copier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:452
+msgid "settings.publicApiCopyToken"
+msgstr "Copier le jeton"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:416
+msgid "settings.publicStatusCopy"
+msgstr "Copier l'URL"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:377
+msgid "settings.calendarFeedCopyFor"
+msgstr "Copier l'URL d'abonnement au calendrier pour « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:336
+msgid "settings.calendarFeedCopyFailed"
+msgstr "Échec de la copie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:427
+msgid "settings.publicStatusCopyFailed"
+msgstr "Échec de la copie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:470
+msgid "settings.publicApiCopyFailed"
+msgstr "Échec de la copie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:100
+msgid "settings.mfaCopyRecovery"
+msgstr "Copier les codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:15
+msgid "settings.sectionNav.appearance"
+msgstr "Apparence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:104
+msgid "settings.appearance"
+msgstr "Apparence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:669
+msgid "settings.wechatPhonesHelp"
+msgstr "Séparez plusieurs numéros par des virgules ou des retours à la ligne. S'applique uniquement aux messages texte."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:680
+msgid "settings.multipleRecipients"
+msgstr "Plusieurs destinataires"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:142
+msgid "settings.builtInIconIndexJobStatus.failed"
+msgstr "Échec"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:93
+msgid "settings.cloudBackupError.cleanup"
+msgstr "Nettoyage après échec"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:83
+msgid "settings.cloudBackupError.stage"
+msgstr "Étape de l'échec"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:14
+msgid "settings.cloudBackupProvider"
+msgstr "Stockage"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:613
+msgid "settings.telegramBotCommandsStatus.installing"
+msgstr "Installation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:619
+msgid "settings.telegramBotCommandsInstalling"
+msgstr "Installation…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:600
+msgid "settings.telegramBotCommandsHelp"
+msgstr "Installez des commandes pour consulter le statut, le prochain renouvellement, aujourd'hui, cette semaine, ce mois-ci et les résumés d'abonnements depuis le menu Telegram."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:606
+msgid "settings.telegramBotCommandsInstall"
+msgstr "Installer les commandes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:602
+msgid "settings.telegramBotCommandsInstalledAt"
+msgstr "Installées : {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:118
+msgid "settings.builtInIconSourcesDialogDone"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:202
+msgid "settings.uploadedIconsManageDone"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:389
+msgid "settings.calendarFeedManageDone"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:442
+msgid "settings.publicApiDialogDone"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:251
+msgid "aiRecognition.baseUrlHelp"
+msgstr "Laissez vide pour les plateformes officielles. Pour OpenAI Compatible, saisissez l'URL de base Chat OpenAI correspondante."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:44
+msgid "settings.cloudBackupSchedule"
+msgstr "Sauvegarde automatique planifiée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:687
+msgid "settings.emailLanguageScheduled"
+msgstr "Les e-mails planifiés utilisent {language}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:25
+msgid "settings.cloudBackupWebdavPassword"
+msgstr "Mot de passe"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:39
+msgid "settings.passwordDialogDescription"
+msgstr "Le mot de passe sera enregistré dans le compte d'authentification local. Il ne sera plus affiché après une modification réussie, conservez-le en lieu sûr."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:37
+msgid "settings.passwordHelp"
+msgstr "Le mot de passe sert à se connecter et à accéder à l'API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:15
+msgid "settings.cloudBackupCredential"
+msgstr "Secret"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:596
+msgid "settings.telegramMessageFormatHtml"
+msgstr "Texte enrichi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:95
+msgid "settings.cloudBackupError.capability.objectWrite"
+msgstr "Droit d'écriture des objets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:98
+msgid "settings.cloudBackupError.capability.objectDelete"
+msgstr "Droit de suppression des objets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:96
+msgid "settings.cloudBackupError.capability.objectRead"
+msgstr "Droit de lecture des objets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:33
+msgid "settings.cloudBackupS3AddressingStyle"
+msgstr "Style d'adressage"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:326
+msgid "settings.calendarFeedHelp"
+msgstr "Synchronise en continu les futures dates de renouvellement et d'expiration avec le calendrier de votre système."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:58
+msgid "settings.noPasskeys"
+msgstr "Aucune clé d'accès ajoutée pour le moment."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:49
+msgid "settings.mfaNoMethods"
+msgstr "Aucun authentificateur n'est configuré pour le moment."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:412
+msgid "settings.publicStatusSummary"
+msgstr "Affichés {visible} · Masqués {hidden}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:414
+msgid "settings.publicStatusVisibilityStale"
+msgstr "Visibles {visible} · Masqués {hidden} · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:413
+msgid "settings.publicStatusVisibilityUnknown"
+msgstr "Visibilité inconnue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:555
+msgid "settings.exchangeRateProviderSwitched"
+msgstr "{provider} est désormais essayé en premier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:11
+msgid "settings.cloudBackupCredentialSaved"
+msgstr "Secret enregistré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:123
+msgid "settings.builtInIconIndexBadge.upToDate"
+msgstr "À jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:552
+msgid "settings.defaultCurrencySwitched"
+msgstr "Passage à {currency}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:114
+msgid "settings.onlineIconSourceEnabled"
+msgstr "activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:359
+msgid "settings.calendarFeedStatusEnabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:392
+msgid "settings.publicStatusEnabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:362
+msgid "settings.calendarFeedStatusEnabledStale"
+msgstr "Activé · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:614
+msgid "settings.telegramBotCommandsStatus.installed"
+msgstr "Installées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:141
+msgid "settings.builtInIconIndexJobStatus.succeeded"
+msgstr "Terminé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:338
+msgid "settings.calendarFeedOpenSystemResult"
+msgstr "Tentative d'ouverture du calendrier du système ; s'il ne s'est pas ouvert, copiez l'URL et ajoutez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:153
+msgid "settings.builtInIconIndexUpToDate"
+msgstr "Déjà à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:403
+msgid "settings.publicStatusExpiredShown"
+msgstr "Abonnements expirés affichés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:404
+msgid "settings.publicStatusLifetimeShown"
+msgstr "Abonnements à vie affichés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:408
+msgid "settings.publicStatusBulkVisibilityDone"
+msgstr "{count, plural, =0 {0 abonnements mis à jour} one {# abonnement mis à jour} other {# abonnements mis à jour}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:126
+msgid "settings.cloudBackupRestoreReadyResult"
+msgstr "Aperçu d'importation ouvert ; vérifiez les éléments à créer, remplacer et ignorer avant d'appliquer la restauration."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:403
+msgid "settings.publicStatusExpiredHidden"
+msgstr "Abonnements expirés masqués"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:404
+msgid "settings.publicStatusLifetimeHidden"
+msgstr "Abonnements à vie masqués"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:518
+msgid "settings.ratesPreview"
+msgstr "Devises courantes en {currency}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:526
+msgid "settings.cronTip"
+msgstr "Cron doit toujours appeler le point de terminaison chaque minute, ou au moins toutes les 5 minutes. L'application décide d'envoyer ou non selon le fuseau horaire de chaque utilisateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:233
+msgid "aiRecognition.providerType"
+msgstr "Type de plateforme"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:547
+msgid "settings.appSettingsScope"
+msgstr "Paramètres de l'application"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:681
+msgid "settings.multipleRecipientsHelp"
+msgstr "Une fois l'option activée, séparez plusieurs adresses e-mail par des virgules ou des retours à la ligne."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:400
+msgid "settings.publicStatusShowPricesHelp"
+msgstr "Affiche les prix et les devises lorsque l'option est activée ; sinon, seul un statut minimal est exposé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:445
+msgid "settings.publicApiSummaryStale"
+msgstr "{count, plural, =0 {0 jetons} one {# jeton} other {# jetons}} · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:443
+msgid "settings.publicApiTokenCount"
+msgstr "Actuellement {count, plural, =0 {0 jetons} one {# jeton} other {# jetons}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:147
+msgid "settings.builtInIconIndexCurrentVersion"
+msgstr "Actuelle : {version}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:471
+msgid "settings.publicApiCopyFailedDescription"
+msgstr "La copie en un clic n'est pas disponible. Sélectionnez le jeton et copiez-le manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:428
+msgid "settings.publicStatusCopyFailedDescription"
+msgstr "La copie en un clic n'est pas disponible. Sélectionnez l'URL et copiez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:40
+msgid "settings.currentPassword"
+msgstr "Mot de passe actuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:313
+msgid "aiRecognition.baseUrlRequired"
+msgstr "Cette plateforme exige une URL de base."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:401
+msgid "settings.publicStatusHideExpiredHelp"
+msgstr "Il y a {count, plural, =0 {0 abonnements expirés} one {# abonnement expiré} other {# abonnements expirés}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:402
+msgid "settings.publicStatusHideLifetimeHelp"
+msgstr "Il y a {count, plural, =0 {0 abonnements à vie} one {# abonnement à vie} other {# abonnements à vie}}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:259
+msgid "aiRecognition.thinkingUnsupportedModel"
+msgstr "Le modèle actuel ne correspond à aucune capacité de réflexion officielle, le comportement par défaut du modèle est donc utilisé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:103
+msgid "settings.mfaRecoveryCopyFailedDescription"
+msgstr "Ce navigateur n'autorise pas la copie en un clic. Sélectionnez les codes de récupération manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-display.ts:6
+msgid "settings.showLunarCalendarUnsupported"
+msgstr "Ce navigateur ne prend pas en charge les dates lunaires chinoises. Mettez-le à jour avant d'activer cette option."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:529
+msgid "settings.channelEnabledHelp"
+msgstr "Ce canal est activé et enverra des notifications après l'enregistrement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:134
+msgid "settings.builtInIconIndexCurrentVersionLabel"
+msgstr "Version actuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:561
+msgid "settings.currencyPolicy.defaultDescription"
+msgstr "{currency} sert à convertir les montants dans toute l'application. Changez d'abord la devise de référence, puis désactivez-la."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:29
+msgid "settings.cloudBackupS3RegionHelp"
+msgstr "Obligatoire. Utilisez la région de signature indiquée dans la documentation de l'API S3 de votre fournisseur de stockage ; R2 et Tigris utilisent souvent auto."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:66
+msgid "settings.cloudBackupSnapshotsHelp"
+msgstr "Les téléchargements vérifient le manifeste et le SHA-256 avant la restauration. Vous confirmez toujours les modifications dans l'aperçu d'importation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:406
+msgid "settings.publicStatusQuickBulk"
+msgstr "Modification groupée rapide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:406
+msgid "settings.publicStatusQuickBulkTitle"
+msgstr "Modifier rapidement la visibilité publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:71
+msgid "settings.cloudBackupRestore"
+msgstr "Restaurer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:72
+msgid "settings.cloudBackupRestoreNamed"
+msgstr "Restaurer « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:76
+msgid "settings.cloudBackupRestoring"
+msgstr "Restauration…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:51
+msgid "settings.mfaMethodRecovery"
+msgstr "Codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:102
+msgid "settings.mfaRecoveryCopyFailed"
+msgstr "Impossible de copier les codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:101
+msgid "settings.mfaRecoveryCopied"
+msgstr "Codes de récupération copiés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:87
+msgid "settings.mfaRecoveryRegenerated"
+msgstr "Codes de récupération régénérés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:690
+msgid "settings.emailCopyHelp"
+msgstr "Tous les destinataires reçoivent le même texte. Laissez un champ vide pour utiliser sa valeur par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:107
+msgid "settings.languageHelp"
+msgstr "Prévisualisez la langue ici, puis enregistrez-la pour votre compte. Avec « Suivre cet appareil », l'interface utilise la langue de votre appareil et les e-mails de rappel sont en anglais."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:90
+msgid "settings.cloudBackupError.requiredCapability"
+msgstr "Autorisation requise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:81
+msgid "settings.mfaManualSecret"
+msgstr "Secret manuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:241
+msgid "aiRecognition.modelModeManual"
+msgstr "Saisie manuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:415
+msgid "settings.publicStatusOpen"
+msgstr "Ouvrir la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:327
+msgid "settings.calendarFeedOpenSystem"
+msgstr "Ouvrir le calendrier du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:12
+msgid "settings.sectionNavOpen"
+msgstr "Ouvrir le menu des paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:49
+msgid "settings.cloudBackupScheduleTime"
+msgstr "Heure planifiée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:80
+msgid "settings.mfaSetupDescription"
+msgstr "Scannez le code QR ou saisissez le secret manuellement, puis entrez le code à 6 chiffres de votre authentificateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:501
+msgid "settings.exchangeRateReportBasis"
+msgstr "Base de référence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:517
+msgid "settings.subscriptionPriceReferenceApplyLocalPreference"
+msgstr "Utiliser la préférence locale ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:139
+msgid "settings.builtInIconIndexJobStatus.queued"
+msgstr "En file d'attente"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:309
+msgid "aiRecognition.errorDetailsDescription"
+msgstr "Réponse brute renvoyée par l'API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:81
+msgid "settings.cloudBackupUpstreamDescription"
+msgstr "Réponse brute renvoyée par l'API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:683
+msgid "settings.recipientEmailHelp"
+msgstr "Adresse e-mail de destination des notifications. Par défaut, l'adresse e-mail de connexion actuelle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:111
+msgid "settings.builtInIconSourcesHelp"
+msgstr "Contrôlez les bibliothèques d'icônes SVG intégrées et la source d'icônes d'applications en ligne utilisée par la recherche manuelle de logos."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:525
+msgid "settings.tip"
+msgstr "Astuce"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:684
+msgid "settings.emailLanguage"
+msgstr "Langue des e-mails de rappel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:322
+msgid "settings.timezoneSearch"
+msgstr "Rechercher une ville, un fuseau horaire ou un décalage UTC…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:244
+msgid "aiRecognition.modelSelectSearchPlaceholder"
+msgstr "Rechercher des modèles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:505
+msgid "settings.currencySearch"
+msgstr "Rechercher une devise, un code ou un symbole…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:332
+msgid "settings.calendarFeedRevoke"
+msgstr "Révoquer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:380
+msgid "settings.calendarFeedRevokeFor"
+msgstr "Révoquer le lien d'abonnement au calendrier pour « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:383
+msgid "settings.calendarFeedRevokeItemTitle"
+msgstr "Révoquer le lien pour « {name} » ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:386
+msgid "settings.calendarFeedRevoking"
+msgstr "Révocation…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:422
+msgid "settings.publicStatusRevokeTitle"
+msgstr "Révoquer la page de statut public ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:421
+msgid "settings.publicStatusRevoke"
+msgstr "Révoquer la page publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:343
+msgid "settings.calendarFeedRevokeFailed"
+msgstr "Échec de la révocation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:85
+msgid "settings.cloudBackupError.operation"
+msgstr "Opération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:211
+msgid "settings.uploadedIconsKindIcon"
+msgstr "Moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:206
+msgid "settings.uploadedIconsIconTitle"
+msgstr "Icônes de moyen de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:485
+msgid "settings.paymentManager"
+msgstr "Moyens de paiement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:207
+msgid "settings.uploadedIconsIconDescription"
+msgstr "Icônes téléversées depuis la gestion des moyens de paiement. Les icônes choisies via Rechercher ne sont pas listées ici."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:705
+msgid "settings.serverchanHelp"
+msgstr "Prend en charge les SendKey de ServerChan Turbo et de ServerChan 3, avec le canal push officiel par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:635
+msgid "settings.webhookPayloadHelp"
+msgstr "Variables prises en charge : '{title}', '{content}', '{timestamp}'. Elles sont remplacées par le contenu envoyé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:682
+msgid "settings.recipientEmail"
+msgstr "Adresse e-mail du destinataire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:572
+msgid "settings.channel.emailReady"
+msgstr "Adresse e-mail du destinataire renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:541
+msgid "settings.unsavedLeaveConfirm"
+msgstr "Abandonner et quitter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:536
+msgid "settings.discardChanges"
+msgstr "Abandonner les modifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:507
+msgid "settings.dataSource"
+msgstr "Source de données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:20
+msgid "settings.sectionNav.dataConfig"
+msgstr "Config. des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:475
+msgid "settings.dataConfig"
+msgstr "Configuration des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:548
+msgid "settings.customConfigScope"
+msgstr "Configuration des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:655
+msgid "settings.dingtalkTemplateExampleCount"
+msgstr "Résumé par nombre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:666
+msgid "settings.textMessage"
+msgstr "Message texte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:204
+msgid "settings.uploadedIconsLogoDescription"
+msgstr "Logos ajoutés avec Téléverser lors de l'ajout ou de la modification d'abonnements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:128
+msgid "settings.cloudBackupRestoreFailedDescription"
+msgstr "Impossible de télécharger ou de vérifier l'instantané. Vérifiez l'intégrité des fichiers distants."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:119
+msgid "settings.cloudBackupSaveFailedDescription"
+msgstr "Impossible d'enregistrer la configuration de synchronisation et de sauvegarde cloud. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:556
+msgid "settings.exchangeRateProviderSaveFailed"
+msgstr "Impossible d'enregistrer la source de taux. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:557
+msgid "settings.exchangeRateProviderServerOutdated"
+msgstr "Impossible d'enregistrer la source de taux. Le serveur n'est peut-être pas à jour ou n'a pas redémarré ; redémarrez le serveur et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:553
+msgid "settings.defaultCurrencySaveFailed"
+msgstr "Impossible d'enregistrer la devise de référence. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:546
+msgid "settings.saveFailedDescription"
+msgstr "Impossible d'enregistrer les paramètres. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:468
+msgid "settings.publicApiCreateFailedDescription"
+msgstr "Impossible de créer un jeton d'API. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:474
+msgid "settings.publicApiDeleteFailedDescription"
+msgstr "Impossible de supprimer le jeton d'API. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:626
+msgid "settings.telegramBotCommandsDeleteFailedDescription"
+msgstr "Impossible de supprimer les commandes d'interrogation du bot Telegram. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:219
+msgid "settings.uploadedIconsDeleteFailedDescription"
+msgstr "Impossible de supprimer l'icône téléversée. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:131
+msgid "settings.cloudBackupDeleteFailedDescription"
+msgstr "Impossible de supprimer l'instantané distant. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:623
+msgid "settings.telegramBotCommandsInstallFailedDescription"
+msgstr "Impossible d'installer les commandes d'interrogation du bot Telegram. Vérifiez le jeton du bot, le Chat ID et l'URL publique HTTPS."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:307
+msgid "aiRecognition.testFailedDescription"
+msgstr "Impossible de terminer l'appel de test. Vérifiez le modèle, l'URL de base et la clé API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:88
+msgid "settings.mfaSetupFailed"
+msgstr "Impossible de démarrer la configuration de l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:339
+msgid "settings.calendarFeedOpenSystemFailed"
+msgstr "Impossible d'ouvrir le calendrier du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:432
+msgid "settings.publicStatusRevokeFailedDescription"
+msgstr "Impossible de révoquer l'affichage public. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:162
+msgid "settings.builtInIconIndexRefreshFailedDescription"
+msgstr "Impossible de mettre à jour {source}. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:435
+msgid "settings.publicStatusUpdateFailedDescription"
+msgstr "Impossible de mettre à jour les paramètres d'affichage public. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:481
+msgid "settings.categoryCheckFailed"
+msgstr "Impossible de vérifier si cette catégorie est utilisée, car les abonnements n'ont pas pu être chargés. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:430
+msgid "settings.publicStatusFailedDescription"
+msgstr "Impossible de générer le lien d'affichage public. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:125
+msgid "settings.cloudBackupCreateFailedDescription"
+msgstr "Impossible de générer ou de téléverser l'instantané cloud. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:248
+msgid "aiRecognition.modelListFailedDescription"
+msgstr "Impossible de charger la liste des modèles. Vérifiez l'URL de base et la clé API, ou saisissez l'identifiant du modèle manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:22
+msgid "settings.sectionNav.calendarFeed"
+msgstr "Flux de calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:325
+msgid "settings.calendarFeed"
+msgstr "Abonnements au calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:348
+msgid "settings.calendarFeedTabsLabel"
+msgstr "Vues de gestion des abonnements au calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:301
+msgid "aiRecognition.thinking.anthropic.budget.description"
+msgstr "budget_tokens fixe pour l'ancienne réflexion de Claude."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:420
+msgid "settings.publicStatusRegenerateDescription"
+msgstr "L'ancienne URL cessera de fonctionner immédiatement. Les personnes à qui vous l'avez partagée auront besoin du nouveau lien."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:97
+msgid "settings.mfaRegenerateDescription"
+msgstr "Les anciens codes de récupération inutilisés cesseront de fonctionner immédiatement. Les nouveaux codes ne s'affichent qu'une fois."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:331
+msgid "settings.calendarFeedRegenerateDescription"
+msgstr "L'ancien lien cessera de fonctionner immédiatement. Les calendriers qui l'utilisent doivent se réabonner avec le nouveau lien."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:25
+msgid "settings.sectionNav.timezone"
+msgstr "Fuseau horaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:319
+msgid "settings.timezone"
+msgstr "Fuseau horaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:320
+msgid "settings.timezoneSelect"
+msgstr "Sélectionner le fuseau horaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:50
+msgid "settings.cloudBackupScheduleWeekday"
+msgstr "Jour de la semaine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:51
+msgid "settings.cloudBackupWeekdayMonday"
+msgstr "Lundi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:53
+msgid "settings.cloudBackupWeekdayWednesday"
+msgstr "Mercredi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:52
+msgid "settings.cloudBackupWeekdayTuesday"
+msgstr "Mardi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:55
+msgid "settings.cloudBackupWeekdayFriday"
+msgstr "Vendredi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:56
+msgid "settings.cloudBackupWeekdaySaturday"
+msgstr "Samedi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:54
+msgid "settings.cloudBackupWeekdayThursday"
+msgstr "Jeudi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:57
+msgid "settings.cloudBackupWeekdaySunday"
+msgstr "Dimanche"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:16
+msgid "settings.sectionNav.display"
+msgstr "Affichage"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-display.ts:4
+msgid "settings.showLunarCalendar"
+msgstr "Afficher les dates lunaires chinoises"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:695
+msgid "settings.emailIntroHint"
+msgstr "Apparaît entre le résumé et le détail des rappels. Les sauts de ligne sont pris en charge. {limit} caractères au maximum."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:105
+msgid "settings.display"
+msgstr "Affichage"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:253
+msgid "aiRecognition.apiKeyHelp"
+msgstr "Les sauvegardes habituelles n'exportent pas la clé API. Elle n'est incluse que si vous choisissez explicitement une sauvegarde avec les secrets."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:69
+msgid "settings.cloudBackupSnapshotsEmpty"
+msgstr "Aucun instantané cloud pour le moment."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:408
+msgid "settings.publicStatusBulkPreviewUnavailable"
+msgstr "Les compteurs de l'aperçu sont temporairement indisponibles."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:121
+msgid "settings.builtInIconIndexUnavailable"
+msgstr "Impossible de lire le statut de l'index des icônes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:48
+msgid "settings.mfaAddAuthenticator"
+msgstr "Remplacer l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:119
+msgid "settings.builtInIconSourcesPendingHint"
+msgstr "Les modifications prennent effet lorsque vous enregistrez la page des paramètres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:685
+msgid "settings.changeEmailLanguage"
+msgstr "Changer de langue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:156
+msgid "settings.builtInIconIndexRefresh"
+msgstr "Mettre à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:125
+msgid "settings.builtInIconIndexBadge.refreshing"
+msgstr "Mise à jour en cours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:158
+msgid "settings.builtInIconIndexRefreshing"
+msgstr "Mise à jour…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:127
+msgid "settings.builtInIconIndexBadge.refreshFailed"
+msgstr "Échec de la mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:372
+msgid "settings.calendarFeedRefreshFailed"
+msgstr "Échec de la mise à jour. Le contenu actuel reste disponible."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:490
+msgid "settings.refreshRates"
+msgstr "Mettre à jour les taux"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:316
+msgid "settings.monthlyBudget"
+msgstr "Budget mensuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:439
+msgid "settings.publicApiPendingPlainToken"
+msgstr "Un jeton à usage unique attend d'être copié."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:152
+msgid "settings.builtInIconIndexUpdateAvailable"
+msgstr "Mise à jour disponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:122
+msgid "settings.builtInIconIndexBadge.updateAvailable"
+msgstr "Mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:535
+msgid "settings.unsavedChanges"
+msgstr "Modifications non enregistrées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:697
+msgid "settings.barkServer"
+msgstr "URL du serveur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:91
+msgid "settings.cloudBackupError.providerMessage"
+msgstr "Réponse du fournisseur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:88
+msgid "settings.cloudBackupError.providerCode"
+msgstr "Code d'erreur du fournisseur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:84
+msgid "settings.cloudBackupError.provider"
+msgstr "Type de service"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:12
+msgid "settings.cloudBackupCredentialMissing"
+msgstr "Secret manquant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:540
+msgid "settings.unsavedLeaveDescription"
+msgstr "Les modifications non enregistrées seront abandonnées. Confirmez pour continuer vers la page cible."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:115
+msgid "settings.onlineIconSourceDisabled"
+msgstr "désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:360
+msgid "settings.calendarFeedStatusDisabled"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:393
+msgid "settings.publicStatusDisabled"
+msgstr "Non activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:363
+msgid "settings.calendarFeedStatusDisabledStale"
+msgstr "Désactivé · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:223
+msgid "settings.uploadedIconsUnnamedAsset"
+msgstr "Élément sans nom"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:612
+msgid "settings.telegramBotCommandsStatus.notInstalled"
+msgstr "Non installées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:323
+msgid "settings.timezoneEmpty"
+msgstr "Aucun fuseau horaire trouvé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:506
+msgid "settings.currencyEmpty"
+msgstr "Aucune devise trouvée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:6
+msgid "settings.managerRefreshFailed"
+msgstr "Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:9
+msgid "settings.notUpdated"
+msgstr "Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:145
+msgid "settings.builtInIconIndexTimestampUnrefreshed"
+msgstr "Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:395
+msgid "settings.publicStatusNotUpdated"
+msgstr "Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:128
+msgid "settings.builtInIconIndexBadge.unchecked"
+msgstr "Jamais vérifié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:144
+msgid "settings.builtInIconIndexTimestampUnchecked"
+msgstr "Non vérifié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:150
+msgid "settings.builtInIconIndexVersionUnchecked"
+msgstr "Non vérifié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:225
+msgid "settings.uploadedIconsUnknownSize"
+msgstr "Taille inconnue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:226
+msgid "settings.uploadedIconsUnknownTime"
+msgstr "Heure inconnue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:461
+msgid "settings.publicApiTokenUnknownTime"
+msgstr "Heure inconnue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:151
+msgid "settings.builtInIconIndexVersionUnknown"
+msgstr "Version inconnue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:224
+msgid "settings.uploadedIconsUnknownMime"
+msgstr "Type inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:511
+msgid "settings.notFetched"
+msgstr "Non récupéré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:32
+msgid "settings.emailMissing"
+msgstr "Adresse e-mail indisponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:8
+msgid "settings.cloudBackupStatusIdle"
+msgstr "Non exécuté"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:605
+msgid "settings.telegramBotCommandsMissing"
+msgstr "Non configuré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:611
+msgid "settings.telegramBotCommandsStatus.notConfigured"
+msgstr "Non configuré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:111
+msgid "settings.cloudBackupError.operation.local"
+msgstr "Traitement local"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:92
+msgid "settings.cloudBackupError.clientMessage"
+msgstr "Erreur de traitement local"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:688
+msgid "settings.emailLanguageTest"
+msgstr "Ce test utilise {language}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:257
+msgid "aiRecognition.thinkingRunHelp"
+msgstr "Cette reconnaissance peut remplacer temporairement la valeur par défaut des paramètres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:636
+msgid "settings.dingtalkWebhookUrl"
+msgstr "URL du webhook du bot"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:663
+msgid "settings.wechatUrl"
+msgstr "URL du webhook du bot"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:570
+msgid "settings.channel.wechatReady"
+msgstr "URL du webhook du bot renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:592
+msgid "settings.telegramBotTokenLabel"
+msgstr "Jeton du bot"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:709
+msgid "settings.discordBotAvatarUrl"
+msgstr "URL de l'avatar du bot (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:708
+msgid "settings.discordBotUsername"
+msgstr "Nom d'utilisateur du bot (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:457
+msgid "settings.publicApiTokenScopes"
+msgstr "Portées : {scopes}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:130
+msgid "settings.builtInIconIndexOpenStatus"
+msgstr "Voir le statut de l'index d'icônes de {source} : {status}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:201
+msgid "settings.uploadedIconsManageDescription"
+msgstr "Consultez, parcourez et supprimez les logos d'abonnement et les icônes de moyen de paiement téléversés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:311
+msgid "aiRecognition.errorDetailsOpenLast"
+msgstr "Voir la dernière réponse"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:70
+msgid "settings.cloudBackupSnapshotsViewAll"
+msgstr "Tout afficher ({count})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:644
+msgid "settings.dingtalkTemplateExamplesOpen"
+msgstr "Voir des exemples de modèles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:310
+msgid "aiRecognition.errorDetailsOpen"
+msgstr "Voir la réponse d'erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:82
+msgid "settings.cloudBackupUpstreamOpen"
+msgstr "Voir les détails de l'erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:647
+msgid "settings.dingtalkTemplateExampleTitle"
+msgstr "Titre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:598
+msgid "settings.telegramMessageFormatHtmlDescription"
+msgstr "Rend les titres et les chiffres clés plus faciles à parcourir."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:638
+msgid "settings.dingtalkTitleTemplate"
+msgstr "Modèle de titre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:131
+msgid "settings.builtInIconIndexCheck"
+msgstr "Vérifier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:132
+msgid "settings.builtInIconIndexCheckProvider"
+msgstr "Vérifier la dernière version de {source}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:124
+msgid "settings.builtInIconIndexBadge.checking"
+msgstr "Vérification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:157
+msgid "settings.builtInIconIndexChecking"
+msgstr "Vérification…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:126
+msgid "settings.builtInIconIndexBadge.failed"
+msgstr "Échec de la vérification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:100
+msgid "settings.cloudBackupError.operation.headObject"
+msgstr "Vérification de l'objet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:238
+msgid "aiRecognition.model"
+msgstr "Modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:247
+msgid "aiRecognition.modelListTruncated"
+msgstr "La liste des modèles est longue, seuls les 300 premiers résultats sont affichés. Poursuivez la recherche ou saisissez un modèle manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:240
+msgid "aiRecognition.modelMode"
+msgstr "Mode de saisie du modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:260
+msgid "aiRecognition.thinking.modelDefault"
+msgstr "Défaut du modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:643
+msgid "settings.dingtalkTemplateExamples"
+msgstr "Exemples de modèles"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:75
+msgid "settings.cloudBackupDeletingNamed"
+msgstr "Suppression de « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:455
+msgid "settings.publicApiTokensLoading"
+msgstr "Chargement des jetons d'API…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:364
+msgid "settings.calendarFeedGlobalLoading"
+msgstr "Chargement du lien de tous les renouvellements…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:366
+msgid "settings.calendarFeedSubscriptionsSummaryLoading"
+msgstr "Chargement du résumé des abonnements individuels…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:370
+msgid "settings.calendarFeedSubscriptionsLoading"
+msgstr "Chargement des liens d'abonnements individuels…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:73
+msgid "settings.cloudBackupRestoringNamed"
+msgstr "Restauration de « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:480
+msgid "settings.categoryChecking"
+msgstr "Vérification de l'utilisation de cette catégorie. Veuillez patienter…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:245
+msgid "aiRecognition.modelListLoading"
+msgstr "Chargement de la liste des modèles…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:648
+msgid "settings.dingtalkTemplateExampleContent"
+msgstr "Corps"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:640
+msgid "settings.dingtalkContentTemplate"
+msgstr "Modèle de corps"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:48
+msgid "settings.cloudBackupFrequencyWeekly"
+msgstr "Hebdomadaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:47
+msgid "settings.cloudBackupFrequencyDaily"
+msgstr "Quotidienne"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:410
+msgid "settings.publicStatusCurrencyHelp"
+msgstr "Convertit les totaux en {currency} ; chaque élément conserve sa devise de facturation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:21
+msgid "settings.sectionNav.exchange"
+msgstr "Taux de change"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:489
+msgid "settings.exchange"
+msgstr "Taux de change et devise de référence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:491
+msgid "settings.ratesWarning"
+msgstr "Les taux ont été mis à jour. {currencies} est temporairement complété à partir de {sources}."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:494
+msgid "settings.exchangeRateProvider"
+msgstr "Source des taux"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:554
+msgid "settings.exchangeRateProviderSaved"
+msgstr "Source des taux enregistrée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:246
+msgid "aiRecognition.modelSelectEmpty"
+msgstr "Aucun modèle sélectionnable. Vérifiez l'URL de base et la clé API, ou passez à la saisie manuelle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:714
+msgid "settings.testChannel.webhook"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:712
+msgid "settings.testChannel.telegram"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:713
+msgid "settings.testChannel.notifyx"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:715
+msgid "settings.testChannel.dingtalk"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:716
+msgid "settings.testChannel.wechat"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:718
+msgid "settings.testChannel.bark"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:719
+msgid "settings.testChannel.serverchan"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:720
+msgid "settings.testChannel.discord"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:721
+msgid "settings.testChannel.pushplus"
+msgstr "Tester la notification {channel}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:62
+msgid "settings.cloudBackupTesting"
+msgstr "Test…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:303
+msgid "aiRecognition.testing"
+msgstr "Test…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:722
+msgid "settings.testing"
+msgstr "Test…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:61
+msgid "settings.cloudBackupTest"
+msgstr "Tester la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:302
+msgid "aiRecognition.testConnection"
+msgstr "Tester la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:667
+msgid "settings.wechatModeTag"
+msgstr "Préfixer les messages avec un marqueur Renewlet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:665
+msgid "settings.messageType"
+msgstr "Type de message"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:61
+msgid "settings.passkeysManageDescription"
+msgstr "Ajoutez, consultez et supprimez les clés d'accès utilisées pour se connecter."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:65
+msgid "settings.passkeyCreatedAt"
+msgstr "Ajoutée le {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:62
+msgid "settings.addPasskey"
+msgstr "Ajouter une clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:69
+msgid "settings.passkeyAddFailed"
+msgstr "Impossible d'ajouter la clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:618
+msgid "settings.telegramBotCommandsDemoDisabled"
+msgstr "Les commandes Telegram externes ne peuvent pas être installées en mode démo."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:723
+msgid "settings.accountSecurityDemoDisabled"
+msgstr "Le mode démo est en lecture seule. Les paramètres d'authentificateur et de clé d'accès ne peuvent pas être modifiés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:13
+msgid "settings.cloudBackupStatusActions"
+msgstr "Statut et actions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:8
+msgid "settings.statusUnknown"
+msgstr "Statut inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:197
+msgid "settings.uploadedIconsStatusUnknown"
+msgstr "Statut inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:361
+msgid "settings.calendarFeedStatusUnknown"
+msgstr "Statut inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:394
+msgid "settings.publicStatusUnknown"
+msgstr "Statut inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:483
+msgid "settings.statusManager"
+msgstr "Statuts"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:381
+msgid "settings.calendarFeedGenerateGlobalAction"
+msgstr "Générer un lien d'abonnement au calendrier pour tous les renouvellements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:417
+msgid "settings.publicStatusGenerate"
+msgstr "Générer le lien public"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:398
+msgid "settings.publicStatusDisabledHelp"
+msgstr "Les pages générées affichent les abonnements non masqués. Les montants restent masqués par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:329
+msgid "settings.calendarFeedGenerate"
+msgstr "Générer le lien"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:341
+msgid "settings.calendarFeedCreateFailed"
+msgstr "Échec de la génération du lien"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:164
+msgid "settings.builtInIconSourcesBuiltInHelp"
+msgstr "Utilisé pour la recherche de logos, la recherche d'icônes de moyen de paiement et les logos candidats à l'importation automatique."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:64
+msgid "settings.addPasskeyPasswordHelp"
+msgstr "Confirme l'identité de l'administrateur actuel ; il n'est jamais enregistré ni affiché de nouveau."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:24
+msgid "settings.cloudBackupWebdavUsername"
+msgstr "Nom d'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:30
+msgid "settings.username"
+msgstr "Nom d'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:33
+msgid "settings.usernameHelp"
+msgstr "Le nom d'utilisateur est votre adresse e-mail de connexion et ne peut pas être modifié."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:250
+msgid "aiRecognition.baseUrlPlaceholder"
+msgstr "Laissez vide pour utiliser l'API officielle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:42
+msgid "settings.cloudBackupSecretPlaceholderSaved"
+msgstr "Laissez vide pour conserver le secret enregistré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:13
+msgid "settings.sectionNavCompactTrigger"
+msgstr "Sommaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:86
+msgid "settings.cloudBackupError.target"
+msgstr "Cible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:94
+msgid "settings.cloudBackupError.attempt"
+msgstr "Tentative cible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:397
+msgid "settings.publicStatusOneTimeHelp"
+msgstr "Toute personne disposant du lien peut l'ouvrir. Régénérez-le pour invalider l'ancien lien."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:214
+msgid "settings.uploadedIconsDeleteDescription"
+msgstr "Supprimer « {name} » ? Impossible de le restaurer via Renewlet après la suppression."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:215
+msgid "settings.uploadedIconsDeleteFallback"
+msgstr "Supprimer cette icône téléversée ? Impossible de la restaurer via Renewlet après la suppression."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:539
+msgid "settings.unsavedLeaveTitle"
+msgstr "Quitter les paramètres ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:391
+msgid "settings.publicStatusHelp"
+msgstr "Accès par lien privé. Les abonnements peuvent être masqués un par un."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:375
+msgid "settings.calendarFeedPrivateUrlHint"
+msgstr "Lien privé. Ne le partagez pas."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:63
+msgid "settings.cloudBackupCreateNow"
+msgstr "Sauvegarder maintenant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:531
+msgid "settings.testPhone"
+msgstr "Numéro de test d'API tierce"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:346
+msgid "settings.calendarFeedManage"
+msgstr "Gérer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:440
+msgid "settings.publicApiDialogTitle"
+msgstr "Gérer les jetons de l'API publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:438
+msgid "settings.publicApiManage"
+msgstr "Gérer les jetons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:199
+msgid "settings.uploadedIconsManage"
+msgstr "Gérer les icônes téléversées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:200
+msgid "settings.uploadedIconsManageTitle"
+msgstr "Gérer les icônes téléversées"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:194
+msgid "settings.uploadedIconsHelp"
+msgstr "Gérez les icônes que vous avez téléversées pour les logos d'abonnement et les moyens de paiement. Les icônes choisies via Rechercher ne sont pas listées ici."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:347
+msgid "settings.calendarFeedManageDescription"
+msgstr "Gérez les liens de synchronisation continue pour tous les renouvellements et les abonnements individuels."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:405
+msgid "settings.publicStatusManageVisibility"
+msgstr "Gérer la visibilité publique"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:29
+msgid "settings.account"
+msgstr "Compte administrateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:4
+msgid "settings.subtitle"
+msgstr "Gérez votre compte, l'affichage et les paramètres de notification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:34
+msgid "settings.manageUsers"
+msgstr "Gérer les utilisateurs"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:486
+msgid "settings.paymentManagerDescription"
+msgstr "Gérez les options de moyen de paiement, avec des icônes téléversées ou recherchées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:478
+msgid "settings.categoryManagerDescription"
+msgstr "Gérez les options et les couleurs des catégories d'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:59
+msgid "settings.passkeysManage"
+msgstr "Gérer les clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:60
+msgid "settings.passkeysManageTitle"
+msgstr "Gérer les clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:3
+msgid "settings.title"
+msgstr "Paramètres système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:595
+msgid "settings.telegramMessageFormatPlain"
+msgstr "Texte brut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:601
+msgid "settings.telegramBotCommandsChat"
+msgstr "Chat ID associé : {chatId}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:492
+msgid "settings.defaultCurrency"
+msgstr "Devise de référence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:551
+msgid "settings.defaultCurrencySaved"
+msgstr "Devise de référence enregistrée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:411
+msgid "settings.publicStatusCurrencyInherit"
+msgstr "Hériter de la devise de référence (actuellement {currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:508
+msgid "settings.cachePolicy"
+msgstr "Politique de cache"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:593
+msgid "settings.telegramChatIdLabel"
+msgstr "Chat ID"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:659
+msgid "settings.dingtalkKeyword"
+msgstr "Mot-clé personnalisé (facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:476
+msgid "settings.dataConfigDescription"
+msgstr "Personnalisez les catégories, les statuts, les moyens de paiement et les devises des abonnements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:632
+msgid "settings.webhookHeaders"
+msgstr "En-têtes personnalisés (JSON facultatif)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:689
+msgid "settings.emailCopy"
+msgstr "Personnaliser le texte de l'e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:42
+msgid "settings.newPasswordPlaceholder"
+msgstr "8 caractères au minimum"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:479
+msgid "settings.categoryKeepOne"
+msgstr "Conservez au moins 1 catégorie pour que les nouveaux abonnements et les filtres aient toujours une catégorie sélectionnable."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:175
+msgid "settings.onlineIconSource.appStore.storefronts.required"
+msgstr "Conservez au moins une région ; utilisez le commutateur ci-dessus pour désactiver les résultats de l'App Store."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:192
+msgid "settings.builtInIconSourcesRequired"
+msgstr "Conservez au moins une source activée pour que la recherche de logos et d'icônes puisse renvoyer des candidats intégrés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:558
+msgid "settings.currencyPolicy.noneTitle"
+msgstr "Activez au moins une devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:500
+msgid "settings.exchangeRatePartialDataSource"
+msgstr "Complété par : {sources}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:203
+msgid "settings.uploadedIconsLogoTitle"
+msgstr "Logos d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:195
+msgid "settings.uploadedIconsSummaryCompact"
+msgstr "Logos d'abonnement {logoCount} · Moyens de paiement {iconCount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:196
+msgid "settings.uploadedIconsSummaryStale"
+msgstr "Logos d'abonnement {logoCount} · Moyens de paiement {iconCount} · Non mis à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:484
+msgid "settings.statusManagerDescription"
+msgstr "Les statuts d'abonnement influencent les statistiques et ne permettent que le tri."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:524
+msgid "settings.notificationReminderDaysHelp"
+msgstr "Les abonnements réglés sur la valeur par défaut des paramètres utilisent ce nombre de jours avant le renouvellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:699
+msgid "settings.barkKey"
+msgstr "Device Key"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:574
+msgid "settings.channel.barkReady"
+msgstr "Device Key renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:10
+msgid "settings.sectionNavLabel"
+msgstr "Sections des paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:543
+msgid "settings.saved"
+msgstr "Paramètres enregistrés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:318
+msgid "settings.monthlyBudgetHelp"
+msgstr "Définissez un budget mensuel d'abonnements pour l'analyse du budget sur la page des statistiques."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:11
+msgid "settings.sectionNavTitle"
+msgstr "Menu des paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:79
+msgid "settings.mfaSetupTitle"
+msgstr "Configurer l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:538
+msgid "settings.unsavedLeavePrompt"
+msgstr "Vous avez des modifications de paramètres non enregistrées. Quitter cette page ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:482
+msgid "settings.categoryUsed"
+msgstr "Cette catégorie est utilisée par {count, plural, =0 {0 abonnements} one {# abonnement} other {# abonnements}}. Passez ces abonnements dans une autre catégorie avant de la supprimer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:79
+msgid "settings.cloudBackupDeleteDescription"
+msgstr "Cela supprime le ZIP distant et le manifeste. Impossible de les restaurer via Renewlet après la suppression."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:106
+msgid "settings.language"
+msgstr "Langue"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:373
+msgid "settings.calendarFeedSubscriptionsEmpty"
+msgstr "Générez un lien depuis « Ajouter au calendrier » sur un abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:693
+msgid "settings.emailSubjectInvalid"
+msgstr "Utilisez une seule ligne de {limit} caractères au maximum, sans caractères de contrôle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:312
+msgid "aiRecognition.modelRequired"
+msgstr "Renseignez d'abord le modèle d'IA."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:314
+msgid "aiRecognition.apiKeyRequired"
+msgstr "Renseignez d'abord la clé API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:615
+msgid "settings.telegramBotCommandsConfigMissing"
+msgstr "Renseignez et enregistrez d'abord le jeton du bot et le Chat ID."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:532
+msgid "settings.testPhonePlaceholder"
+msgstr "Envoyez un message de test et vérifiez, p. ex. 86xxxxxx"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:340
+msgid "settings.calendarFeedOpenSystemFailedDescription"
+msgstr "Copiez l'URL et ajoutez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:696
+msgid "settings.emailIntroInvalid"
+msgstr "Raccourcissez l'introduction à {limit} caractères ou moins."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:337
+msgid "settings.calendarFeedCopyFailedDescription"
+msgstr "Sélectionnez l'URL et copiez-la manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:115
+msgid "settings.cloudBackupInvalidDescription"
+msgstr "Vérifiez l'URL HTTPS, le bucket, le chemin et le nombre d'instantanés conservés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:122
+msgid "settings.cloudBackupTestFailedDescription"
+msgstr "Vérifiez l'URL, le chemin, le bucket et les droits du secret."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:93
+msgid "settings.mfaActionFailedDescription"
+msgstr "Vérifiez votre mot de passe actuel et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:91
+msgid "settings.mfaEnableFailedDescription"
+msgstr "Vérifiez votre mot de passe actuel et le code de l'authentificateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:89
+msgid "settings.cloudBackupError.requestId"
+msgstr "ID de requête"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:630
+msgid "settings.webhookMethod"
+msgstr "Méthode de requête"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:344
+msgid "settings.calendarFeedOperationFailedDescription"
+msgstr "Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:451
+msgid "settings.publicApiPlainTokenHelp"
+msgstr "Copiez-le et conservez-le maintenant. Après la fermeture, Renewlet n'affichera que le préfixe et ne pourra plus montrer le jeton en clair."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:559
+msgid "settings.currencyPolicy.noneDescription"
+msgstr "Conservez au moins 1 devise activée, sinon les rapports et le choix de devise des nouveaux abonnements seront indisponibles."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:107
+msgid "settings.cloudBackupError.operation.get"
+msgstr "Lecture"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:129
+msgid "settings.builtInIconIndexBadge.loading"
+msgstr "Chargement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:101
+msgid "settings.cloudBackupError.operation.getObject"
+msgstr "Lecture de l'objet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:105
+msgid "settings.cloudBackupError.operation.propfind"
+msgstr "Lecture des propriétés du répertoire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:89
+msgid "settings.mfaSetupFailedDescription"
+msgstr "Échec de l'initialisation de la sécurité du compte. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:14
+msgid "settings.sectionNav.account"
+msgstr "Compte"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:487
+msgid "settings.currencyManager"
+msgstr "Devises"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:516
+msgid "settings.subscriptionPriceReferenceCurrencyDefault"
+msgstr "Suivre la devise de référence ({currency})"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:45
+msgid "settings.mfaTitle"
+msgstr "Authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:50
+msgid "settings.mfaMethodTotp"
+msgstr "Authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:86
+msgid "settings.mfaDisabled"
+msgstr "Authentificateur désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:85
+msgid "settings.mfaEnabled"
+msgstr "Authentificateur activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:92
+msgid "settings.mfaActionFailed"
+msgstr "Échec de l'action sur l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:84
+msgid "settings.mfaSetupMissing"
+msgstr "La configuration de l'authentificateur a expiré. Recommencez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:82
+msgid "settings.mfaSetupCode"
+msgstr "Code de l'authentificateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:41
+msgid "settings.currentPasswordPlaceholder"
+msgstr "Saisissez le mot de passe actuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:63
+msgid "settings.addPasskeyDescription"
+msgstr "Saisissez votre mot de passe actuel, puis suivez votre navigateur pour créer une clé d'accès avec cet appareil ou une clé de sécurité."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:140
+msgid "settings.builtInIconIndexJobStatus.running"
+msgstr "En cours"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:456
+msgid "settings.publicApiTokensEmpty"
+msgstr "Aucun jeton d'API pour le moment. Après en avoir créé un, appelez l'API publique en lecture seule avec Authorization Bearer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:208
+msgid "settings.uploadedIconsIconEmpty"
+msgstr "Aucune icône de moyen de paiement téléversée pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:205
+msgid "settings.uploadedIconsLogoEmpty"
+msgstr "Aucun logo d'abonnement téléversé pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:99
+msgid "settings.mfaRecoveryCodesDescription"
+msgstr "Ces codes de récupération ne s'affichent qu'une fois. Chaque code ne peut être utilisé qu'une seule fois."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:679
+msgid "settings.smtpHelp"
+msgstr "Ces paramètres SMTP s'appliquent à votre compte. Avec Docker, laissez les champs vides pour utiliser le serveur de messagerie du déploiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:26
+msgid "settings.cloudBackupWebdavPath"
+msgstr "Chemin distant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:121
+msgid "settings.cloudBackupTestFailed"
+msgstr "Échec du test de connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:20
+msgid "settings.cloudBackupConnection"
+msgstr "Connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:174
+msgid "settings.onlineIconSource.appStore.storefront.cn.help"
+msgstr "Utile pour les applications de la région Chine, comme WeChat, Bilibili et iQIYI."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:324
+msgid "settings.timezoneHelp"
+msgstr "Choisissez un fuseau horaire IANA. L'heure des notifications et les fenêtres de dates, comme aujourd'hui ou les prochains jours, l'utiliseront."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:117
+msgid "settings.builtInIconSourcesDialogDescription"
+msgstr "Choisissez les sources pour la recherche de logos et d'icônes de moyen de paiement ; les icônes d'applications en ligne servent uniquement à la recherche manuelle de logos."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:686
+msgid "settings.emailLanguageAuto"
+msgstr "Avec « Suivre cet appareil », les e-mails sont en anglais."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:645
+msgid "settings.dingtalkTemplateExamplesDescription"
+msgstr "Choisissez un exemple, puis continuez à le modifier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:170
+msgid "settings.onlineIconSource.appStore.storefronts.help"
+msgstr "Choisissez les régions de l'App Store que la recherche manuelle de logos peut interroger ; en sélectionner deux ajoute une requête Apple supplémentaire."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:321
+msgid "settings.timezonePlaceholder"
+msgstr "Sélectionner le fuseau horaire"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:242
+msgid "aiRecognition.modelModeSelect"
+msgstr "Sélectionner un modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:243
+msgid "aiRecognition.modelSelectPlaceholder"
+msgstr "Sélectionner un modèle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:522
+msgid "settings.notificationTimeHelp"
+msgstr "Choisissez l'heure locale des notifications quotidiennes. Le serveur la combine avec le fuseau horaire ci-dessus."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:407
+msgid "settings.publicStatusQuickBulkDescription"
+msgstr "Choisissez des catégories à masquer ou à rétablir en lot. Gérez les abonnements individuellement dans la liste des abonnements."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:504
+msgid "settings.currencyPlaceholder"
+msgstr "Sélectionner une devise"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:179
+msgid "settings.builtInIconSource.thesvg.help"
+msgstr "Bibliothèque générale d'icônes de marques et de technologies, affichée en premier par défaut."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:26
+msgid "settings.sectionNav.notifications"
+msgstr "Notifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:527
+msgid "settings.notificationChannels"
+msgstr "Moyens de notification (sélection multiple)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:521
+msgid "settings.notificationTime"
+msgstr "Heure de notification (locale)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:520
+msgid "settings.notifications"
+msgstr "Notifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:53
+msgid "settings.passkeys"
+msgstr "Clés d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:57
+msgid "settings.passkeysSummary"
+msgstr "Clés d'accès · {summary}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:66
+msgid "settings.passkeyName"
+msgstr "Nom de la clé d'accès"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:75
+msgid "settings.passkeyDeleted"
+msgstr "Clé d'accès supprimée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:68
+msgid "settings.passkeyAdded"
+msgstr "Clé d'accès ajoutée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:70
+msgid "settings.passkeyMissing"
+msgstr "La clé d'accès sélectionnée n'est plus disponible. Choisissez-la de nouveau."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:168
+msgid "settings.onlineIconSource.appStore.help"
+msgstr "Interroge l'API Apple Search via le serveur Renewlet et renvoie les URL d'icônes d'applications ; la région US est interrogée par défaut, et les images ne sont ni téléchargées ni réhébergées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:691
+msgid "settings.emailSubject"
+msgstr "Objet de l'e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:694
+msgid "settings.emailIntro"
+msgstr "Introduction de l'e-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:112
+msgid "settings.builtInIconSourcesConfigure"
+msgstr "Configurer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:117
+msgid "settings.cloudBackupSavedWithCredential"
+msgstr "Configuration et secret enregistrés. Les champs de secret ont été vidés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:116
+msgid "settings.builtInIconSourcesDialogTitle"
+msgstr "Configurer les sources d'icônes"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:232
+msgid "aiRecognition.settingsDescription"
+msgstr "Configurez le modèle tiers utilisé pour reconnaître les images, notes ou tableaux d'abonnements. Le contenu à reconnaître et les noms d'étiquettes existants sont envoyés à la plateforme d'IA que vous configurez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:607
+msgid "settings.telegramBotCommandsReinstall"
+msgstr "Réinstaller"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:330
+msgid "settings.calendarFeedRegenerate"
+msgstr "Régénérer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:418
+msgid "settings.publicStatusRegenerate"
+msgstr "Régénérer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:379
+msgid "settings.calendarFeedRegenerateFor"
+msgstr "Régénérer le lien d'abonnement au calendrier pour « {name} »"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:382
+msgid "settings.calendarFeedRegenerateItemTitle"
+msgstr "Régénérer le lien pour « {name} » ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:385
+msgid "settings.calendarFeedRegenerating"
+msgstr "Régénération…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:419
+msgid "settings.publicStatusRegenerateTitle"
+msgstr "Régénérer l'URL de l'affichage public ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:342
+msgid "settings.calendarFeedRotateFailed"
+msgstr "Échec de la régénération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:77
+msgid "settings.mfaRegenerateRecovery"
+msgstr "Régénérer les codes de récupération"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:96
+msgid "settings.mfaRegenerateTitle"
+msgstr "Régénérer les codes de récupération ?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:7
+msgid "settings.managerRetry"
+msgstr "Réessayer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:351
+msgid "settings.calendarFeedRetry"
+msgstr "Réessayer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:660
+msgid "settings.dingtalkKeywordHelp"
+msgstr "Les contrôles de mot-clé DingTalk exigent que le mot-clé apparaisse dans le corps du message. Si vous saisissez un mot quelconque comme Test1, il apparaîtra aussi dans les notifications. Utilisez des mots-clés naturels comme Renewlet, rappel d'abonnement ou renouvellement ; utilisez la signature pour des contrôles de sécurité discrets."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:568
+msgid "settings.channel.dingtalkReady"
+msgstr "URL du webhook du bot DingTalk renseignée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:584
+msgid "settings.help.dingtalk"
+msgstr "Paramètres de sécurité du bot DingTalk"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:384
+msgid "settings.calendarFeedRevokeItemDescription"
+msgstr "Le lien cessera de fonctionner immédiatement et le calendrier arrêtera la synchronisation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:345
+msgid "settings.calendarFeedRevoked"
+msgstr "Lien révoqué"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:333
+msgid "settings.calendarFeedGenerated"
+msgstr "Lien généré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:334
+msgid "settings.calendarFeedRegenerated"
+msgstr "Lien régénéré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:401
+msgid "settings.publicStatusHideExpired"
+msgstr "Masquer les abonnements expirés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:402
+msgid "settings.publicStatusHideLifetime"
+msgstr "Masquer les abonnements à vie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:701
+msgid "settings.barkSilent"
+msgstr "Notification silencieuse"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:187
+msgid "settings.builtInIconSource.dashboardIcons.help"
+msgstr "Bibliothèque d'icônes de services pour des tableaux de bord comme Homarr, Homepage et Dashy."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:183
+msgid "settings.builtInIconSource.selfhst.help"
+msgstr "Bibliothèque d'icônes centrée sur les services auto-hébergés et les tableaux de bord."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:533
+msgid "settings.testPhoneHelp"
+msgstr "Champ réservé aux canaux qui peuvent exiger un numéro de téléphone ou un identifiant de destinataire. Il n'affecte pas les canaux actuellement pris en charge."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:19
+msgid "settings.sectionNav.budget"
+msgstr "Budget"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:550
+msgid "settings.budgetInvalid"
+msgstr "Le budget doit être un nombre valide compris entre 0 et 1 000 000 000."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:315
+msgid "settings.budget"
+msgstr "Budget"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:519
+msgid "settings.ratesInfo"
+msgstr "L'aperçu montre 1 unité de chaque devise d'abonnement convertie dans votre devise de référence, pour estimer plus facilement les prix en devise étrangère. Les taux se mettent à jour automatiquement toutes les 24 heures, ou manuellement avec le bouton ci-dessus ; si la source sélectionnée échoue ou présente de petits écarts, d'autres sources sont essayées pour les combler."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:46
+msgid "settings.cloudBackupFrequency"
+msgstr "Fréquence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:493
+msgid "settings.defaultCurrencyHelp"
+msgstr "Les montants du tableau de bord et des statistiques sont convertis dans cette devise. Chaque abonnement conserve sa devise d'origine."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:34
+msgid "settings.cloudBackupS3AddressingStyleHelp"
+msgstr "Le SDK résout le point de terminaison automatiquement par défaut ; choisissez Style par chemin lorsqu'un point de terminaison personnalisé ne peut pas utiliser l'adressage en hébergement virtuel."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:698
+msgid "settings.barkServerHelp"
+msgstr "Le service officiel est `https://api.day.app` par défaut. Saisissez l'URL de votre propre serveur Bark s'il est auto-hébergé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings-cloud-backup.ts:45
+msgid "settings.cloudBackupScheduleHelp"
+msgstr "Désactivé par défaut. Une fois activé, le serveur crée des instantanés selon le planning et supprime les plus anciens selon la conservation."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:172
+msgid "settings.onlineIconSource.appStore.storefront.us.help"
+msgstr "Région par défaut, utile pour les applications internationales comme Netflix, Spotify et ChatGPT."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:255
+msgid "aiRecognition.defaultThinking"
+msgstr "Réglage de réflexion par défaut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:523
+msgid "settings.notificationReminderDays"
+msgstr "Délai de rappel par défaut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:649
+msgid "settings.dingtalkTemplateExampleDefault"
+msgstr "Équivalent par défaut"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/settings.ts:514
+msgid "settings.subscriptionPriceReferenceDisabledHelp"
+msgstr "Masqué par défaut. Activez-le pour suivre la devise de référence ou en choisir une autre."

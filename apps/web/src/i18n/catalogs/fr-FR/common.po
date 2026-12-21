@@ -1,0 +1,704 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:46
+msgid "common.options"
+msgstr "{count, plural, =0 {0 options} one {# option} other {# options}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:45
+msgid "common.items"
+msgstr "{count, plural, =0 {0 éléments} one {# élément} other {# éléments}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:47
+msgid "common.optionDisabled"
+msgstr "{label} (désactivé)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:72
+msgid "system.runtime.cloudflare"
+msgstr "Cloudflare"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:86
+msgid "system.cloudflareDeployGuide"
+msgstr "Guide de déploiement Cloudflare"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:71
+msgid "system.runtime.docker"
+msgstr "Docker"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:101
+msgid "locale.enUS"
+msgstr "English"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:142
+msgid "locale.frFR"
+msgstr "Français"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:118
+msgid "theme.hexColor"
+msgstr "Couleur hexadécimale"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:61
+msgid "system.badgeVersion"
+msgstr "v{version}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:141
+msgid "locale.ruRU"
+msgstr "Русский"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:24
+msgid "common.uploading"
+msgstr "Téléversement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:25
+msgid "common.uploadFailed"
+msgstr "Échec du téléversement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:107
+msgid "time.noon"
+msgstr "Midi"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:100
+msgid "locale.zhCN"
+msgstr "中文"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:115
+msgid "theme.variant"
+msgstr "Style du thème"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:121
+msgid "theme.lightness"
+msgstr "Luminosité (L)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:29
+msgid "common.today"
+msgstr "Aujourd'hui"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:51
+msgid "nav.dashboard"
+msgstr "Tableau de bord"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:138
+msgid "theme.lavender.description"
+msgstr "Tons violets élégants et romantiques"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:16
+msgid "common.save"
+msgstr "Enregistrer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:18
+msgid "common.saving"
+msgstr "Enregistrement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:108
+msgid "time.evening"
+msgstr "Soir"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:13
+msgid "common.close"
+msgstr "Fermer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:37
+msgid "common.dismissNotification"
+msgstr "Masquer la notification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:35
+msgid "common.builtIn"
+msgstr "Intégré"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:7
+msgid "exchangeRates.updated"
+msgstr "Derniers taux de change récupérés"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:68
+msgid "system.latestVersion"
+msgstr "Dernière version"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:105
+msgid "time.minute"
+msgstr "Minute"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:56
+msgid "header.toggleTheme"
+msgstr "Changer le thème"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:19
+msgid "common.creating"
+msgstr "Création…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:14
+msgid "common.delete"
+msgstr "Supprimer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:6
+msgid "exchangeRates.refreshing"
+msgstr "Actualisation…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:11
+msgid "appError.reload"
+msgstr "Recharger la page"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:17
+msgid "common.loading"
+msgstr "Chargement…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:84
+msgid "system.releaseLink"
+msgstr "Page de la version"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:80
+msgid "system.updateAvailableTitle"
+msgstr "Nouvelle version disponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:10
+msgid "appError.description"
+msgstr "Une erreur inattendue s'est produite dans l'interface. Vous pouvez recharger la page ; les données enregistrées ne seront pas affectées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:12
+msgid "common.cancel"
+msgstr "Annuler"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:81
+msgid "system.updateAvailableDescription"
+msgstr "Vous pouvez passer à la v{version}. La mise à jour remplace le binaire d'exécution Docker."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:82
+msgid "system.deployUpdateAvailableDescription"
+msgstr "Vous pouvez passer à la v{version}. Effectuez la mise à jour via le processus de déploiement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:62
+msgid "system.badgeUpdate"
+msgstr "Mettre à jour vers la v{version}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:32
+msgid "common.enable"
+msgstr "Activer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:50
+msgid "common.backToTop"
+msgstr "Haut de page"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:43
+msgid "rawErrorResponse.copyFailed"
+msgstr "Échec de la copie"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:41
+msgid "rawErrorResponse.copy"
+msgstr "Copier les détails de l'erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:30
+msgid "common.enabled"
+msgstr "Activé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:42
+msgid "rawErrorResponse.copied"
+msgstr "Copié"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:83
+msgid "system.noUpdateTitle"
+msgstr "Déjà à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:58
+msgid "header.logoutSuccessTitle"
+msgstr "Déconnexion effectuée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:76
+msgid "system.checkDeferredDescription"
+msgstr "La version installée s'affiche pour le moment. Réessayez la vérification plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:67
+msgid "system.currentVersion"
+msgstr "Version actuelle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:77
+msgid "system.unsupportedTitle"
+msgstr "La mise à jour intégrée n'est pas prise en charge ici"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:40
+msgid "rawErrorResponse.responseUnavailable"
+msgstr "Cette erreur ne contient pas de corps de réponse."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:122
+msgid "theme.quickPick"
+msgstr "Sélection rapide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:60
+msgid "system.openUpdateDialog"
+msgstr "Ouvrir la mise à jour du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:39
+msgid "rawErrorResponse.description"
+msgstr "Réponse brute renvoyée par l'API."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:85
+msgid "system.commitLink"
+msgstr "Commit"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:103
+msgid "reminder.days"
+msgstr "{days, plural, =0 {0 jours avant} one {# jour avant} other {# jours avant}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:22
+msgid "common.searchPlaceholder"
+msgstr "Rechercher…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:27
+msgid "common.none"
+msgstr "Aucun"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:53
+msgid "nav.calendar"
+msgstr "Calendrier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:135
+msgid "theme.sunset.name"
+msgstr "Coucher de soleil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:106
+msgid "time.morning"
+msgstr "Matin"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:104
+msgid "time.hour"
+msgstr "Heure"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:111
+msgid "theme.mode"
+msgstr "Mode d'apparence"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:109
+msgid "time.night"
+msgstr "Nuit"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:26
+msgid "common.noData"
+msgstr "Aucune donnée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:75
+msgid "system.checkDeferredTitle"
+msgstr "Impossible de vérifier les mises à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:90
+msgid "system.updating"
+msgstr "Mise à jour…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:92
+msgid "system.updateFailedTitle"
+msgstr "Échec de la mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:93
+msgid "system.updateFailedDescription"
+msgstr "La mise à jour a échoué. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:91
+msgid "system.updateComplete"
+msgstr "Mise à jour terminée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:31
+msgid "common.disabled"
+msgstr "Désactivé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:28
+msgid "common.unknown"
+msgstr "Inconnu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:70
+msgid "system.buildType"
+msgstr "Type de compilation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:87
+msgid "system.viewChangelog"
+msgstr "Voir le journal des modifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:44
+msgid "rawErrorResponse.open"
+msgstr "Voir la réponse d'erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:74
+msgid "system.warningTitle"
+msgstr "Avertissement de vérification"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:124
+msgid "theme.color.orange"
+msgstr "Orange"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:20
+msgid "common.searching"
+msgstr "Recherche…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:64
+msgid "system.checking"
+msgstr "Vérification de la version…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:97
+msgid "system.restarting"
+msgstr "Redémarrage…"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:8
+msgid "exchangeRates.failedWithFallback"
+msgstr "Impossible de récupérer les taux de change. Des taux de repli sont utilisés. {error}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:134
+msgid "theme.ocean.description"
+msgstr "Bleu océan calme et élégant"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:23
+msgid "common.noMatches"
+msgstr "Aucun résultat"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:112
+msgid "theme.light"
+msgstr "Clair"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:133
+msgid "theme.ocean.name"
+msgstr "Océan"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:113
+msgid "theme.dark"
+msgstr "Sombre"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:132
+msgid "theme.emerald.description"
+msgstr "Tons émeraude frais et naturels"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:136
+msgid "theme.sunset.description"
+msgstr "Couleur chaude et vive de coucher de soleil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:73
+msgid "system.runtime.source"
+msgstr "Déploiement depuis les sources ou manuel"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:65
+msgid "system.checkFailedTitle"
+msgstr "Échec de la vérification de version"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:139
+msgid "theme.rose.name"
+msgstr "Rose"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:33
+msgid "common.disable"
+msgstr "Désactiver"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:89
+msgid "system.updateNow"
+msgstr "Mettre à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:96
+msgid "system.restartNow"
+msgstr "Redémarrer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:130
+msgid "theme.color.pink"
+msgstr "Rose"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:140
+msgid "theme.rose.description"
+msgstr "Rose délicat et raffiné"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:63
+msgid "system.updateTitle"
+msgstr "Mise à jour du système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:123
+msgid "theme.color.red"
+msgstr "Rouge"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:129
+msgid "theme.color.purple"
+msgstr "Violet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:54
+msgid "nav.statistics"
+msgstr "Statistiques"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:126
+msgid "theme.color.green"
+msgstr "Vert"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:15
+msgid "common.edit"
+msgstr "Modifier"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:131
+msgid "theme.emerald.name"
+msgstr "Émeraude"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:116
+msgid "theme.custom"
+msgstr "Personnalisé"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:119
+msgid "theme.hue"
+msgstr "Teinte (H)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:128
+msgid "theme.color.blue"
+msgstr "Bleu"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:137
+msgid "theme.lavender.name"
+msgstr "Lavande"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:52
+msgid "nav.subscriptions"
+msgstr "Abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:5
+msgid "app.tagline"
+msgstr "Gestionnaire d'abonnements"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:55
+msgid "nav.settings"
+msgstr "Paramètres"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:79
+msgid "system.unsupportedDescription"
+msgstr "Mettez à jour avec la méthode de déploiement d'origine."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:66
+msgid "system.checkFailedDescription"
+msgstr "Veuillez réessayer plus tard, ou ouvrez les versions GitHub manuellement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:21
+msgid "common.selectPlaceholder"
+msgstr "Sélectionner"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:95
+msgid "system.restartRequired"
+msgstr "Redémarrez le service pour appliquer la mise à jour"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:102
+msgid "locale.auto"
+msgstr "Suivre cet appareil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:114
+msgid "theme.system"
+msgstr "Système"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:69
+msgid "system.runtime"
+msgstr "Runtime"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:48
+msgid "common.backToLogin"
+msgstr "Retour à la connexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:49
+msgid "common.backHome"
+msgstr "Retour à l'accueil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:99
+msgid "notFound.home"
+msgstr "Retour à l'accueil"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:59
+msgid "header.logoutFailedTitle"
+msgstr "Échec de la déconnexion"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:57
+msgid "header.logout"
+msgstr "Se déconnecter"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:117
+msgid "theme.customDescription"
+msgstr "Choisissez la couleur qui vous plaît"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:36
+msgid "common.notifications"
+msgstr "Notifications"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:110
+msgid "time.notificationAria"
+msgstr "Heure de notification, actuellement {time}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:34
+msgid "common.configure"
+msgstr "Configurer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:88
+msgid "system.recheck"
+msgstr "Vérifier à nouveau"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:94
+msgid "system.retry"
+msgstr "Réessayer"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:38
+msgid "rawErrorResponse.title"
+msgstr "Détails de la réponse d'erreur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:127
+msgid "theme.color.cyan"
+msgstr "Cyan"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:78
+msgid "system.updateUnavailableTitle"
+msgstr "Mise à jour intégrée indisponible"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:9
+msgid "appError.title"
+msgstr "Cette page ne peut pas s'afficher pour le moment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:98
+msgid "notFound.title"
+msgstr "Page introuvable"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:120
+msgid "theme.saturation"
+msgstr "Saturation (S)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:125
+msgid "theme.color.yellow"
+msgstr "Jaune"

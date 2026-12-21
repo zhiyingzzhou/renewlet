@@ -49,6 +49,11 @@ msgid "locale.enUS"
 msgstr "English"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/common.ts:142
+msgid "locale.frFR"
+msgstr "Français"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/common.ts:118
 msgid "theme.hexColor"
 msgstr "Hex 颜色"

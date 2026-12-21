@@ -26,7 +26,12 @@ func TestRequestLocalePrefersExplicitHeader(t *testing.T) {
 		t.Fatalf("expected unsupported explicit header to fall back to en-US, got %s", got)
 	}
 
-	for _, invalid := range []string{"fr-FR", "zh-Hant", "zh-CN, en-US", "zh-$$$"} {
+	req.Header.Set("X-Renewlet-Locale", "fr-FR")
+	if got := requestLocale(req); got != localeFrFR {
+		t.Fatalf("expected fr-FR, got %s", got)
+	}
+
+	for _, invalid := range []string{"de-DE", "zh-Hant", "zh-CN, en-US", "zh-$$$"} {
 		req.Header.Set("X-Renewlet-Locale", invalid)
 		if got := requestLocale(req); got != localeEnUS {
 			t.Fatalf("expected invalid explicit header %q to fall back to default locale, got %s", invalid, got)
@@ -65,7 +70,11 @@ func TestAccountContentLocaleUsesExplicitPreferenceOrEnglishFallback(t *testing.
 	if got := accountContentLocale(settings); got != localeZhCN {
 		t.Fatalf("expected explicit zh-CN account preference, got %s", got)
 	}
-	settings.LocalePreference = "fr-FR"
+	settings.LocalePreference = string(preferenceFrFR)
+	if got := accountContentLocale(settings); got != localeFrFR {
+		t.Fatalf("expected explicit fr-FR account preference, got %s", got)
+	}
+	settings.LocalePreference = "de-DE"
 	if got := accountContentLocale(settings); got != localeEnUS {
 		t.Fatalf("expected invalid account preference to fall back to en-US, got %s", got)
 	}

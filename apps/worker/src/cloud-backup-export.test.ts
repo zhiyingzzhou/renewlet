@@ -136,6 +136,7 @@ describe("Cloudflare cloud backup export ZIP", () => {
     ["zh-CN", "zh-CN"],
     ["en-US", "en-US"],
     ["ru-RU", "ru-RU"],
+    ["fr-FR", "fr-FR"],
   ] as const)("maps %s to the v1 locale field", async (localePreference, expectedLocale) => {
     dbMocks.getSettings.mockResolvedValue({ ...createDefaultAppSettings(), localePreference });
 

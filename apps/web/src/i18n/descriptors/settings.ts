@@ -143,7 +143,7 @@ export const messages = [
   msg({ id: "settings.builtInIconIndexJobStatusValue", message: "{status} · 尝试 {attempts} 次 · {time}" }),
   msg({ id: "settings.builtInIconIndexTimestampUnchecked", message: "未检查" }),
   msg({ id: "settings.builtInIconIndexTimestampUnrefreshed", message: "未更新" }),
-  msg({ id: "settings.builtInIconIndexProviderIconCount", message: "{count} 个图标" }),
+  msg({ id: "settings.builtInIconIndexProviderIconCount", message: "{count, number} 个图标" }),
   msg({ id: "settings.builtInIconIndexCurrentVersion", message: "当前：{version}" }),
   msg({ id: "settings.builtInIconIndexLatestVersion", message: "最新：{version}" }),
   msg({ id: "settings.builtInIconIndexVersionWithTime", message: "{time} · {version}" }),

@@ -36,7 +36,7 @@ describe("subscription-export", () => {
     expect(csv).toContain('"SaaS;Work"');
   });
 
-  it.each(["zh-CN", "en-US", "ru-RU"] as const)("exports absent, zero and precise balances separately in %s CSV", async (locale) => {
+  it.each(["zh-CN", "en-US", "ru-RU", "fr-FR"] as const)("exports absent, zero and precise balances separately in %s CSV", async (locale) => {
     await loadLocaleCatalog(locale);
     const csv = buildSubscriptionsCsv([
       makeSubscription(),

@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:27
+msgid "legal.terms.scope.title"
+msgstr "1. Champ d'utilisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:8
+msgid "legal.privacy.data.title"
+msgstr "1. Données que nous traitons"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:12
+msgid "legal.privacy.usage.title"
+msgstr "2. Utilisation des données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:30
+msgid "legal.terms.account.title"
+msgstr "2. Comptes et données"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:33
+msgid "legal.terms.thirdParty.title"
+msgstr "3. Services tiers"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:15
+msgid "legal.privacy.thirdParty.title"
+msgstr "3. Requêtes vers des tiers"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:21
+msgid "legal.privacy.control.title"
+msgstr "4. Votre contrôle"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:36
+msgid "legal.terms.disclaimer.title"
+msgstr "4. Clause de non-responsabilité"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:19
+msgid "legal.privacy.thirdParty.ai"
+msgstr "Reconnaissance par IA : lorsque vous utilisez activement la reconnaissance par IA pour ajouter des abonnements, le texte collé, les images téléversées et les noms d'étiquettes existants sont envoyés à la plateforme d'IA tierce configurée dans les Paramètres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:7
+msgid "legal.privacy.intro"
+msgstr "Renewlet n'injecte pas de HTML d'en-tête personnalisé par défaut. L'opérateur d'une instance peut activer un fragment de confiance capable d'exécuter du code de même origine. Lorsque vous utilisez une instance déployée, ce fragment et tout le traitement de données qu'il effectue relèvent de la responsabilité de l'opérateur, qui peut être vous-même."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:26
+msgid "legal.terms.intro"
+msgstr "Renewlet (renewlet) est un outil open source de gestion d'abonnements. Cette page présente les règles de base à connaître lorsque vous utilisez ce projet ou une instance déployée."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:10
+msgid "legal.privacy.data.business"
+msgstr "Données applicatives : abonnements, configuration des catégories, moyens de paiement et devises, paramètres utilisateur et données SQLite associées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:28
+msgid "legal.terms.scope.lawful"
+msgstr "Vous pouvez utiliser ce projet, y compris en auto-hébergement, tant que votre usage est licite et conforme."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:22
+msgid "legal.privacy.control.settings"
+msgstr "Vous pouvez modifier les canaux de notification ou les désactiver à tout moment depuis les Paramètres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:29
+msgid "legal.terms.scope.accuracy"
+msgstr "Vous êtes responsable de l'exactitude des abonnements, des prix, des taux de change et des autres données que vous saisissez. Le projet fournit uniquement des fonctions de gestion et d'affichage."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:25
+msgid "legal.terms.subtitle"
+msgstr "Dernière mise à jour : 2026-01-12"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:6
+msgid "legal.privacy.subtitle"
+msgstr "Dernière mise à jour : 2026-08-24"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:38
+msgid "legal.terms.disclaimer.loss"
+msgstr "Vous êtes responsable de toute perte causée par l'utilisation de ce projet ou d'une instance déployée."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:17
+msgid "legal.privacy.thirdParty.icons"
+msgstr "Recherche d'icônes : lorsque vous recherchez manuellement un logo, le nom du service peut être envoyé via le backend Renewlet à l'API de recherche Apple pour les régions de l'App Store que vous sélectionnez, les États-Unis étant interrogés par défaut. Des icônes du CDN Apple et des candidats favicon ou logo externes peuvent aussi être chargés dans le navigateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:32
+msgid "legal.terms.account.operator"
+msgstr "Si vous utilisez une instance exploitée par quelqu'un d'autre, sachez que l'opérateur peut disposer d'un accès d'administration au serveur et à la base de données."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:23
+msgid "legal.privacy.control.selfHost"
+msgstr "Si vous auto-hébergez le déploiement, vous pouvez gérer, sauvegarder ou supprimer les données via l'interface d'administration PocketBase et `/pb_data`."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:24
+msgid "legal.terms.title"
+msgstr "Conditions d'utilisation"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:37
+msgid "legal.terms.disclaimer.asIs"
+msgstr "Le projet est fourni en l'état, sans garantie d'aucune sorte, notamment d'exactitude, d'actualité ou d'adéquation à un usage particulier."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:31
+msgid "legal.terms.account.localAuth"
+msgstr "Le projet utilise par défaut une authentification locale. Les données sont stockées dans SQLite et dans le répertoire local de téléversement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:16
+msgid "legal.privacy.thirdParty.rates"
+msgstr "Taux de change : Frankfurter, Exchange API ou les flux JSON FloatRates peuvent fournir les taux. Si une source distante échoue ou présente de petits écarts de devises, d'autres sources sont essayées avant les taux de repli intégrés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:13
+msgid "legal.privacy.usage.core"
+msgstr "Pour fournir les fonctions principales : gestion des abonnements, statistiques, vues calendrier et paramètres personnalisés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:14
+msgid "legal.privacy.usage.notifications"
+msgstr "Pour les notifications facultatives : lorsque des canaux sont activés, le contenu des notifications est envoyé aux canaux tiers que vous configurez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:35
+msgid "legal.terms.thirdParty.responsibility"
+msgstr "La disponibilité, les limites de débit et l'exactitude des données des services tiers relèvent de ces services."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:9
+msgid "legal.privacy.data.account"
+msgstr "Données de compte : gérées par l'authentification PocketBase, comme l'adresse e-mail et les cookies de session HttpOnly du navigateur."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:11
+msgid "legal.privacy.data.files"
+msgstr "Fichiers de ressources : images de logo ou d'icône téléversées, et fichiers similaires stockés localement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:18
+msgid "legal.privacy.thirdParty.notifications"
+msgstr "Notifications : Telegram, WeCom, Webhook, e-mail SMTP, Bark, ServerChan et les canaux similaires reçoivent le contenu de notification que vous configurez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:34
+msgid "legal.terms.thirdParty.features"
+msgstr "Certaines fonctions interrogent des services tiers, comme les API de taux de change, les canaux de notification et les sites de recherche d'icônes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:20
+msgid "legal.privacy.thirdParty.customScript"
+msgstr "HTML d'en-tête fourni par l'opérateur : des scripts d'analyse d'audience, d'enregistrement de session ou d'autres scripts tiers peuvent collecter et transmettre des données de page et d'interaction. L'opérateur de l'instance est responsable de l'information, de la politique de confidentialité et de tout signal de consentement exigé par la loi. Renewlet n'inclut aucune logique spécifique à Clarity ni de plateforme de gestion du consentement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/legal.ts:5
+msgid "legal.privacy.title"
+msgstr "Politique de confidentialité"

@@ -151,6 +151,10 @@ test("settings save, language switch, and floating layer layout stability", asyn
   await expect(page.getByRole("heading", { name: "Системные настройки" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "ru-RU");
   await page.getByRole("combobox", { name: "Язык" }).click();
+  await page.getByRole("option", { name: "Français" }).click();
+  await expect(page.getByRole("heading", { name: "Paramètres système" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
+  await page.getByRole("combobox", { name: "Langue" }).click();
   await page.getByRole("option", { name: "中文" }).click();
   await expect(page.getByRole("heading", { name: "系统配置" })).toBeVisible();
 

@@ -19,7 +19,9 @@ describe("settings locale preference migration", () => {
     const rows = [
       ["legacy-zh", JSON.stringify({ locale: "zh-CN", monthlyBudget: "2333" })],
       ["legacy-en", JSON.stringify({ locale: "en-US" })],
+      // 0040 的转换规则不随运行时语言扩展。历史无效偏好应继续回退到当时合法的 locale 或 auto。
       ["legacy-invalid", JSON.stringify({ locale: "fr-FR" })],
+      ["unsupported-preference", JSON.stringify({ locale: "en-US", localePreference: "fr-FR" })],
       ["legacy-missing", JSON.stringify({ monthlyBudget: "2333" })],
       ["new-preference", JSON.stringify({ locale: "en-US", localePreference: "zh-CN" })],
     ] as const;
@@ -33,6 +35,7 @@ describe("settings locale preference migration", () => {
       ["legacy-zh", "zh-CN"],
       ["legacy-en", "en-US"],
       ["legacy-invalid", "auto"],
+      ["unsupported-preference", "en-US"],
       ["legacy-missing", "auto"],
       ["new-preference", "zh-CN"],
     ]);
@@ -92,6 +95,36 @@ describe("settings locale preference migration", () => {
     expect(() => insert.run("invalid", JSON.stringify({ localePreference: "fr-FR" }))).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
     expect(() => database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'russian'")
       .run(JSON.stringify({ localePreference: "ru-RU", locale: "ru-RU" }))).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+    expect(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'existing'").get()).toEqual({ settings_json: existingSettings });
+    database.close();
+  });
+
+  it("widens the guard to fr-FR without touching existing settings", () => {
+    const database = openInitialDatabase(["existing", "french", "invalid"]);
+    database.exec(readFileSync(migrationUrl, "utf8"));
+    database.exec(readFileSync(new URL("../migrations/0043_settings_locale_preference_ru_ru.sql", import.meta.url), "utf8"));
+    database.exec(readFileSync(new URL("../migrations/0044_exclusive_settings_locale_guard.sql", import.meta.url), "utf8"));
+    const insert = database.prepare("INSERT INTO settings (user_id, settings_json, created_at, updated_at) VALUES (?, ?, '', '')");
+    const existingSettings = JSON.stringify({ localePreference: "ru-RU", monthlyBudget: "42" });
+    insert.run("existing", existingSettings);
+    expect(() => insert.run("french", JSON.stringify({ localePreference: "fr-FR" }))).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+
+    database.exec(readFileSync(new URL("../migrations/0049_exclusive_settings_locale_fr_fr.sql", import.meta.url), "utf8"));
+
+    const frenchSettings = JSON.stringify({ localePreference: "fr-FR" });
+    insert.run("french", frenchSettings);
+    const update = database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'french'");
+    for (const invalid of [
+      '{"localePreference":"de-DE"}',
+      '{"localePreference":"fr-FR","locale":"fr-FR"}',
+      '{"localePreference":"fr-FR","localePreference":"auto"}',
+      '{"localePreference":null}',
+      "{}",
+    ]) {
+      expect(() => insert.run("invalid", invalid)).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+      expect(() => update.run(invalid)).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+    }
+    expect(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'french'").get()).toEqual({ settings_json: frenchSettings });
     expect(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'existing'").get()).toEqual({ settings_json: existingSettings });
     database.close();
   });

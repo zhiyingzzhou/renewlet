@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/pocketbase/dbx"
 	"github.com/pocketbase/pocketbase/core"
@@ -20,7 +21,8 @@ const (
 // 白名单是持久化契约，新增语言必须追加新的 guard 迁移，不能原地改写已安装 trigger 的期望定义。
 const (
 	settingsLocalePreferenceGuardV1AllowList = `'auto', 'zh-CN', 'en-US'`
-	settingsLocalePreferenceGuardAllowList   = `'auto', 'zh-CN', 'en-US', 'ru-RU'`
+	settingsLocalePreferenceGuardV2AllowList = `'auto', 'zh-CN', 'en-US', 'ru-RU'`
+	settingsLocalePreferenceGuardAllowList   = `'auto', 'zh-CN', 'en-US', 'ru-RU', 'fr-FR'`
 )
 
 func settingsLocalePreferenceGuardCondition(allowList string) string {
@@ -49,6 +51,7 @@ func settingsLocalePreferenceGuardStatements(allowList string) map[string]string
 
 var (
 	settingsLocalePreferenceGuardV1SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV1AllowList)
+	settingsLocalePreferenceGuardV2SQL = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardV2AllowList)
 	settingsLocalePreferenceGuardSQL   = settingsLocalePreferenceGuardStatements(settingsLocalePreferenceGuardAllowList)
 )
 
@@ -157,10 +160,11 @@ func migrateSettingsLocalePreferenceRecord(app core.App, row settingsLocalePrefe
 		return fmt.Errorf("snapshot settings record %s: %w", row.ID, err)
 	}
 
+	// v1 转换与 D1 0040 固定在当时的语言集合。新语言只扩展后续 guard，不能把旧库里的无效值变成用户偏好。
 	preference := string(autoLocalePreference)
-	if current, ok := migrationStringField(fields, "localePreference"); ok && isSupportedLocalePreference(current) {
+	if current, ok := migrationStringField(fields, "localePreference"); ok && (current == string(autoLocalePreference) || isV1SettingsLocale(current)) {
 		preference = current
-	} else if legacyLocale, ok := migrationStringField(fields, "locale"); ok && isSupportedAppLocale(legacyLocale) {
+	} else if legacyLocale, ok := migrationStringField(fields, "locale"); ok && isV1SettingsLocale(legacyLocale) {
 		preference = legacyLocale
 	}
 	encodedPreference, _ := json.Marshal(preference)
@@ -196,6 +200,10 @@ func migrateSettingsLocalePreferenceRecord(app core.App, row settingsLocalePrefe
 	return nil
 }
 
+func isV1SettingsLocale(locale string) bool {
+	return locale == string(localeZhCN) || locale == string(localeEnUS)
+}
+
 func settingsWithoutLocaleFields(fields map[string]json.RawMessage) ([]byte, error) {
 	copyFields := make(map[string]json.RawMessage, len(fields))
 	for key, value := range fields {
@@ -223,19 +231,26 @@ func verifySettingsLocalePreferenceInvariant(app core.App) error {
 	})
 }
 
-func installSettingsLocalePreferenceGuard(app core.App) error {
+func installSettingsLocalePreferenceGuardFrom(app core.App, statements map[string]string) error {
 	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
-		if _, err := app.DB().NewQuery(settingsLocalePreferenceGuardSQL[name]).Execute(); err != nil {
+		if _, err := app.DB().NewQuery(statements[name]).Execute(); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// 这里只复核历史 v1 账本：旧库尚为 v1，重启的新库已为 v2；随后 guard_v2 必须收敛并严格复核当前定义。
-// 不能在此只认 v2 而阻断旧库升级，也不能把两代定义的过渡复核用于最终运行时校验。
+func installSettingsLocalePreferenceGuardV1(app core.App) error {
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardV1SQL)
+}
+
+// 俄语版本在 v1 事务中直接安装 v2，升级中断时可能只有 v1 标记。v3 的两条 trigger 和标记始终同事务提交。
 func verifySettingsLocalePreferenceGuardV1(app core.App) error {
-	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV1SQL, settingsLocalePreferenceGuardSQL)
+	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV1SQL, settingsLocalePreferenceGuardV2SQL)
+}
+
+func verifySettingsLocalePreferenceGuardV2(app core.App) error {
+	return verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV2SQL)
 }
 
 func verifySettingsLocalePreferenceGuard(app core.App) error {
@@ -243,38 +258,61 @@ func verifySettingsLocalePreferenceGuard(app core.App) error {
 }
 
 func verifySettingsLocalePreferenceGuardDefinitions(app core.App, accepted ...map[string]string) error {
-	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
-		var row struct {
-			SQL string `db:"sql"`
-		}
-		err := app.DB().NewQuery(`SELECT sql FROM sqlite_master WHERE type = 'trigger' AND name = {:name} LIMIT 1`).
-			Bind(dbx.Params{"name": name}).
-			One(&row)
-		if err != nil {
-			return err
-		}
-		matched := false
-		for _, statements := range accepted {
-			if normalizeSQLiteSchemaSQL(row.SQL) == normalizeSQLiteSchemaSQL(statements[name]) {
-				matched = true
-				break
-			}
-		}
-		if !matched {
-			return fmt.Errorf("trigger %s definition mismatch", name)
+	var guards []struct {
+		Name string `db:"name"`
+		SQL  string `db:"sql"`
+	}
+	if err := app.DB().NewQuery(`SELECT name, sql FROM sqlite_master WHERE type = 'trigger'
+		AND name IN ({:insertGuard}, {:updateGuard})`).
+		Bind(dbx.Params{"insertGuard": settingsLocalePreferenceInsertGuardName, "updateGuard": settingsLocalePreferenceUpdateGuardName}).
+		All(&guards); err != nil {
+		return err
+	}
+	if len(guards) != 2 {
+		return errors.New("missing settings locale insert or update trigger")
+	}
+	// 两条 trigger 在同一事务替换，跨代组合不能当作一次正常升级的中间状态。
+	for _, statements := range accepted {
+		if normalizeLocaleGuardSQL(guards[0].SQL) == normalizeLocaleGuardSQL(statements[guards[0].Name]) &&
+			normalizeLocaleGuardSQL(guards[1].SQL) == normalizeLocaleGuardSQL(statements[guards[1].Name]) {
+			return nil
 		}
 	}
-	return nil
+	return errors.New("settings locale trigger definitions do not match a single supported version")
 }
 
-// guard_v2 只替换白名单，不改写 settings；DROP、CREATE 与完成标记由调用方放在同一事务，失败必须恢复旧 guard。
-func replaceSettingsLocalePreferenceGuard(app core.App) error {
+func normalizeLocaleGuardSQL(statement string) string {
+	// 只忽略模板中 SQL 关键字的大小写和排版。单引号内的 JSON 路径和语言值区分大小写，空格也会改变匹配结果。
+	parts := strings.Split(statement, "'")
+	for i := 0; i < len(parts); i += 2 {
+		parts[i] = normalizeSQLiteSchemaSQL(parts[i])
+	}
+	return strings.Join(parts, "'")
+}
+
+func dropSettingsLocalePreferenceGuards(app core.App) error {
 	for _, name := range []string{settingsLocalePreferenceInsertGuardName, settingsLocalePreferenceUpdateGuardName} {
 		if _, err := app.DB().NewQuery(`DROP TRIGGER IF EXISTS ` + name).Execute(); err != nil {
 			return err
 		}
 	}
-	return installSettingsLocalePreferenceGuard(app)
+	return nil
+}
+
+// guard_v2 只把白名单扩到 ru-RU，不改写 settings；已发布的 v2 定义必须保持不变。
+func replaceSettingsLocalePreferenceGuardV2(app core.App) error {
+	if err := dropSettingsLocalePreferenceGuards(app); err != nil {
+		return err
+	}
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardV2SQL)
+}
+
+// guard_v3 只把白名单扩到 fr-FR，不改写 settings；DROP、CREATE 与完成标记由调用方放在同一事务。
+func replaceSettingsLocalePreferenceGuardV3(app core.App) error {
+	if err := dropSettingsLocalePreferenceGuards(app); err != nil {
+		return err
+	}
+	return installSettingsLocalePreferenceGuardFrom(app, settingsLocalePreferenceGuardSQL)
 }
 
 func migrationStringField(fields map[string]json.RawMessage, key string) (string, bool) {

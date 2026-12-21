@@ -1,0 +1,509 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-05-25 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr-FR\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:99
+msgid "error.code.AI_RECOGNITION_EMPTY"
+msgstr "L'IA n'a reconnu aucun abonnement pouvant être importé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:100
+msgid "error.code.AI_RECOGNITION_FAILED"
+msgstr "La reconnaissance par IA a échoué. Vérifiez la saisie et la configuration du modèle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:101
+msgid "error.code.AI_RECOGNITION_SCHEMA_MISMATCH"
+msgstr "La réponse de l'IA n'a pas pu être convertie en brouillons d'abonnements. Essayez un modèle plus capable ou ajoutez des détails plus clairs."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:102
+msgid "error.code.AI_RECOGNITION_TEST_FAILED"
+msgstr "Le test de connexion à l'IA a échoué. Vérifiez la configuration du modèle."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:39
+msgid "error.code.LOGO_URL_USERINFO_INVALID"
+msgstr "L'URL du logo ne peut pas contenir de nom d'utilisateur ni de mot de passe."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:37
+msgid "error.code.LOGO_URL_TOO_LONG"
+msgstr "L'URL du logo ne peut pas dépasser 2 048 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:38
+msgid "error.code.LOGO_URL_SCHEME_INVALID"
+msgstr "L'URL du logo doit utiliser http:// ou https://."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:36
+msgid "error.code.LOGO_URL_INVALID"
+msgstr "L'URL du logo n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:20
+msgid "error.code.TURNSTILE_TEST_FAILED"
+msgstr "Le test de configuration Turnstile a échoué. Vérifiez la clé de site et la clé secrète."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:64
+msgid "error.code.ASSET_FILE_TOO_MANY"
+msgstr "Une seule image peut être téléversée à la fois."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:31
+msgid "error.code.NEXT_BILLING_DATE_DATE_FORMAT"
+msgstr "La prochaine date de facturation doit être au format YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:32
+msgid "error.code.NEXT_BILLING_DATE_DATE_INVALID"
+msgstr "La prochaine date de facturation n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:17
+msgid "error.turnstileFailed"
+msgstr "La vérification humaine a échoué. Vérifiez à nouveau avant de vous connecter."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:66
+msgid "error.code.ASSET_FILE_TYPE_INVALID"
+msgstr "Seules les images PNG, JPG, WebP, SVG ou ICO sont acceptées."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:84
+msgid "error.code.IMPORT_CONFLICT_MODE_INVALID"
+msgstr "Mode de conflit non valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:33
+msgid "error.code.NEXT_BILLING_DATE_BEFORE_START_DATE"
+msgstr "La date de renouvellement ne peut pas être antérieure à la date de début."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:44
+msgid "error.code.TAG_TOO_LONG"
+msgstr "Une étiquette ne peut pas dépasser 40 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:92
+msgid "error.code.IMPORT_SOURCE_ID_DUPLICATE"
+msgstr "Le même fichier d'importation contient des identifiants source en double."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:65
+msgid "error.code.ASSET_FILE_SIZE_INVALID"
+msgstr "La taille de l'image doit être comprise entre 1 octet et 2 Mo."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:63
+msgid "error.code.ASSET_KIND_INVALID"
+msgstr "L'usage de l'image n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:98
+msgid "error.code.AI_IMAGE_TYPE_INVALID"
+msgstr "Type d'image non valide. Seuls PNG, JPG et WebP sont acceptés."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:41
+msgid "error.code.WEBSITE_URL_SCHEME_INVALID"
+msgstr "L'URL du site doit utiliser http:// ou https://."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:40
+msgid "error.code.WEBSITE_URL_INVALID"
+msgstr "L'URL du site n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:77
+msgid "error.code.USER_PASSWORD_INVALID"
+msgstr "La longueur du mot de passe n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:82
+msgid "error.code.IMPORT_PREVIEW_FAILED"
+msgstr "Les données d'importation contiennent des erreurs. Corrigez d'abord les erreurs de l'aperçu."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:90
+msgid "error.code.IMPORT_CONFIDENCE_INVALID"
+msgstr "Les informations de correspondance de l'importation ne sont pas valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:89
+msgid "error.code.IMPORT_SOURCE_ID_INVALID"
+msgstr "L'identifiant source de l'importation n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:88
+msgid "error.code.IMPORT_KEY_REQUIRED"
+msgstr "Les informations de correspondance de la source d'importation sont manquantes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:85
+msgid "error.code.IMPORT_SOURCE_INVALID"
+msgstr "Source d'importation non valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:86
+msgid "error.code.IMPORT_TOO_MANY_SUBSCRIPTIONS"
+msgstr "Trop d'abonnements à importer."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:14
+msgid "error.tooManyAttempts"
+msgstr "Trop de tentatives. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:29
+msgid "error.code.START_DATE_DATE_FORMAT"
+msgstr "La date de début doit être au format YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:30
+msgid "error.code.START_DATE_DATE_INVALID"
+msgstr "La date de début n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:97
+msgid "error.code.AI_THINKING_PROVIDER_MISMATCH"
+msgstr "Le contrôle de la réflexion ne correspond pas à la plateforme ou au protocole sélectionné."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:47
+msgid "error.code.COST_SHARING_MEMBER_JOINED_DATE_OUT_OF_RANGE"
+msgstr "Les dates d'arrivée des membres doivent rester dans la période de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:45
+msgid "error.code.REMINDER_DAYS_OUT_OF_RANGE"
+msgstr "Le délai de rappel doit être « Ne pas rappeler », « Valeur par défaut des paramètres », ou compris entre 0 et 3 650."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:5
+msgid "error.generic"
+msgstr "Une erreur s'est produite. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:67
+msgid "error.code.ASSET_FILE_READ_FAILED"
+msgstr "Impossible de lire le fichier téléversé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:11
+msgid "error.invalidResponse"
+msgstr "Réponse du serveur non valide"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:43
+msgid "error.code.TAGS_TOO_MANY"
+msgstr "Les étiquettes acceptent au plus 100 éléments."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:42
+msgid "error.code.TAGS_MUST_BE_STRING_ARRAY"
+msgstr "Les étiquettes doivent être un tableau de chaînes."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:8
+msgid "error.exchangeRatesContract"
+msgstr "Le format de la réponse des taux de change n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:75
+msgid "error.code.USER_NAME_TOO_LONG"
+msgstr "Le nom d'utilisateur ne peut pas dépasser 80 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:15
+msgid "error.loginUnavailable"
+msgstr "Le service de connexion est temporairement indisponible. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:103
+msgid "error.code.SUBSCRIPTION_COLLECTION_LIMIT_EXCEEDED"
+msgstr "Le résultat dépasse la limite de traitement. Affinez la recherche ou les filtres."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:6
+msgid "error.network"
+msgstr "Échec de la requête réseau"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:28
+msgid "error.code.CUSTOM_CYCLE_UNIT_INVALID"
+msgstr "L'unité du cycle personnalisé n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:27
+msgid "error.code.CUSTOM_DAYS_NEGATIVE"
+msgstr "La quantité du cycle personnalisé ne peut pas être négative."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:26
+msgid "error.code.CUSTOM_DAYS_REQUIRED"
+msgstr "La quantité du cycle personnalisé doit être supérieure à 0."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:53
+msgid "error.code.CUSTOM_CONFIG_GROUP_TOO_LARGE"
+msgstr "Un groupe de configuration personnalisée accepte au plus 200 éléments."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:52
+msgid "error.code.CUSTOM_CONFIG_GROUP_NOT_ARRAY"
+msgstr "Un groupe de configuration personnalisée doit être un tableau."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:51
+msgid "error.code.CUSTOM_CONFIG_JSON_INVALID"
+msgstr "Les données de configuration personnalisée ne sont pas valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:54
+msgid "error.code.CUSTOM_CONFIG_ITEM_INVALID"
+msgstr "L'élément de configuration personnalisée n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:24
+msgid "error.code.SUBSCRIPTION_PRICE_NEGATIVE"
+msgstr "Le prix de l'abonnement ne peut pas être négatif."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:25
+msgid "error.code.SUBSCRIPTION_PRICE_TOO_HIGH"
+msgstr "Le prix de l'abonnement ne peut pas dépasser 1 000 000 000."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:22
+msgid "error.code.SUBSCRIPTION_NAME_TOO_LONG"
+msgstr "Le nom de l'abonnement ne peut pas dépasser 120 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:91
+msgid "error.code.IMPORT_SOURCE_MISMATCH"
+msgstr "La source d'importation des abonnements ne correspond pas aux données."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:87
+msgid "error.code.IMPORT_SETTINGS_INVALID"
+msgstr "Données d'importation des paramètres non valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:50
+msgid "error.code.SETTINGS_JSON_INVALID"
+msgstr "Les données des paramètres ne sont pas valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:34
+msgid "error.code.TRIAL_END_DATE_DATE_FORMAT"
+msgstr "La date de fin d'essai doit être au format YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:35
+msgid "error.code.TRIAL_END_DATE_DATE_INVALID"
+msgstr "La date de fin d'essai n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:46
+msgid "error.code.COST_SHARING_COLLECTION_ANCHOR_REQUIRED"
+msgstr "Indiquez les dates d'arrivée des membres, ou renseignez d'abord la date de début de l'abonnement."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:95
+msgid "error.code.AI_API_KEY_REQUIRED"
+msgstr "Renseignez d'abord la clé API de l'IA."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:94
+msgid "error.code.AI_BASE_URL_REQUIRED"
+msgstr "Renseignez d'abord l'URL de base de l'IA."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:93
+msgid "error.code.AI_MODEL_REQUIRED"
+msgstr "Renseignez d'abord le modèle d'IA."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:16
+msgid "error.turnstileRequired"
+msgstr "Terminez d'abord la vérification humaine"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:96
+msgid "error.code.AI_RECOGNITION_INPUT_REQUIRED"
+msgstr "Collez d'abord du texte ou téléversez des images."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:18
+msgid "error.code.TURNSTILE_CONFIG_INCOMPLETE"
+msgstr "Saisissez à la fois la clé de site et la clé secrète."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:19
+msgid "error.code.TURNSTILE_REQUIRED"
+msgstr "Terminez la vérification humaine."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:48
+msgid "error.code.SUBSCRIPTION_RENEW_COST_SHARING_INVALID"
+msgstr "Vérifiez les dates d'arrivée des membres. Chaque date doit être comprise entre le nouveau début et la nouvelle échéance. Actualisez le détail du renouvellement si les membres ont changé."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:78
+msgid "error.code.INVALID_JSON"
+msgstr "Le corps de la requête n'est pas un JSON valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:79
+msgid "error.code.EMPTY_BODY"
+msgstr "Le corps de la requête ne peut pas être vide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:80
+msgid "error.code.BODY_TOO_LARGE"
+msgstr "Le corps de la requête est trop volumineux."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:10
+msgid "error.invalidParams"
+msgstr "Paramètres de requête non valides"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:81
+msgid "error.code.INVALID_PAYLOAD"
+msgstr "Paramètres de requête non valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:9
+msgid "error.aborted"
+msgstr "Requête annulée"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:7
+msgid "error.timeout"
+msgstr "La requête a expiré. Veuillez réessayer plus tard."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:62
+msgid "error.code.BUILT_IN_ICON_SOURCE_REQUIRED"
+msgstr "Activez au moins une source d'icônes intégrée."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:74
+msgid "error.code.USER_NAME_REQUIRED"
+msgstr "Saisissez un nom d'utilisateur"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:21
+msgid "error.code.SUBSCRIPTION_NAME_REQUIRED"
+msgstr "Saisissez un nom d'abonnement"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:23
+msgid "error.code.CURRENCY_CODE_INVALID"
+msgstr "Le code de devise doit comporter 3 lettres majuscules."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:83
+msgid "error.code.IMPORT_SKIP_INDEX_INVALID"
+msgstr "Index de l'élément ignoré non valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:12
+msgid "error.moreErrors"
+msgstr "{count, plural, =0 {0 erreurs de plus} one {# erreur de plus} other {# erreurs de plus}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:72
+msgid "error.code.NOTIFICATION_UTC_TIME_INVALID"
+msgstr "L'heure UTC de la notification n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:73
+msgid "error.code.NOTIFICATION_ATTEMPTS_NEGATIVE"
+msgstr "Le nombre de tentatives de notification ne peut pas être négatif."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:71
+msgid "error.code.NOTIFICATION_TIMEZONE_INVALID"
+msgstr "Le fuseau horaire de la notification n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:68
+msgid "error.code.NOTIFICATION_LOCAL_DATE_DATE_FORMAT"
+msgstr "La date locale de la notification doit être au format YYYY-MM-DD."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:69
+msgid "error.code.NOTIFICATION_LOCAL_DATE_DATE_INVALID"
+msgstr "La date locale de la notification n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:70
+msgid "error.code.NOTIFICATION_LOCAL_TIME_INVALID"
+msgstr "L'heure locale de la notification n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:13
+msgid "error.loginGeneric"
+msgstr "L'adresse e-mail ou le mot de passe est incorrect. Vérifiez et réessayez."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:76
+msgid "error.code.USER_EMAIL_INVALID"
+msgstr "Le format de l'adresse e-mail n'est pas valide."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:56
+msgid "error.code.CONFIG_ITEM_LABELS_INVALID"
+msgstr "Les libellés de l'élément de configuration ne sont pas valides."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:61
+msgid "error.code.CONFIG_ITEM_ENABLED_NOT_BOOLEAN"
+msgstr "L'état d'activation de l'élément de configuration doit être un booléen."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:60
+msgid "error.code.CONFIG_ITEM_ICON_NOT_STRING"
+msgstr "L'icône de l'élément de configuration doit être une chaîne."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:58
+msgid "error.code.CONFIG_ITEM_FIELDS_TOO_LONG"
+msgstr "Les champs de l'élément de configuration ne peuvent pas dépasser 128 caractères."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:55
+msgid "error.code.CONFIG_ITEM_LABELS_REQUIRED"
+msgstr "Les éléments de configuration doivent avoir un nom chinois et un nom anglais."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:57
+msgid "error.code.CONFIG_ITEM_REQUIRED_FIELDS"
+msgstr "La valeur, le nom chinois et le nom anglais de l'élément de configuration sont obligatoires."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:59
+msgid "error.code.CONFIG_ITEM_COLOR_NOT_STRING"
+msgstr "La couleur de l'élément de configuration doit être une chaîne."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/error.ts:49
+msgid "error.code.COST_SHARING_COLLECTION_REMINDER_ONE_TIME_BUYOUT_INVALID"
+msgstr "Les achats ponctuels à vie ne prennent pas en charge les rappels de collecte."
