@@ -66,14 +66,10 @@ function contentSecurityPolicy(customHeadHTML: CustomHeadHTML | undefined): stri
 
 const coreChunkGroups = [
   {
+    // React、Router 和 Query 已由入口同步加载，合并压缩可减少完整路由的传输量，按需模块仍由 Rolldown 拆分。
     name: "react-core",
-    test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+    test: /node_modules[\\/](react|react-dom|react-router|scheduler|@tanstack[\\/](query-core|react-query))[\\/]/,
     priority: 30,
-  },
-  {
-    name: "query-core",
-    test: /node_modules[\\/]@tanstack[\\/](query-core|react-query)[\\/]/,
-    priority: 10,
   },
 ];
 
