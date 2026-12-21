@@ -19,7 +19,9 @@ describe("settings locale preference migration", () => {
     const rows = [
       ["legacy-zh", JSON.stringify({ locale: "zh-CN", monthlyBudget: "2333" })],
       ["legacy-en", JSON.stringify({ locale: "en-US" })],
+      // 0040 的转换规则不随运行时语言扩展。历史无效偏好应继续回退到当时合法的 locale 或 auto。
       ["legacy-invalid", JSON.stringify({ locale: "fr-FR" })],
+      ["unsupported-preference", JSON.stringify({ locale: "en-US", localePreference: "fr-FR" })],
       ["legacy-missing", JSON.stringify({ monthlyBudget: "2333" })],
       ["new-preference", JSON.stringify({ locale: "en-US", localePreference: "zh-CN" })],
     ] as const;
@@ -33,6 +35,7 @@ describe("settings locale preference migration", () => {
       ["legacy-zh", "zh-CN"],
       ["legacy-en", "en-US"],
       ["legacy-invalid", "auto"],
+      ["unsupported-preference", "en-US"],
       ["legacy-missing", "auto"],
       ["new-preference", "zh-CN"],
     ]);
@@ -108,8 +111,20 @@ describe("settings locale preference migration", () => {
 
     database.exec(readFileSync(new URL("../migrations/0049_exclusive_settings_locale_fr_fr.sql", import.meta.url), "utf8"));
 
-    expect(() => insert.run("french", JSON.stringify({ localePreference: "fr-FR" }))).not.toThrow();
-    expect(() => insert.run("invalid", JSON.stringify({ localePreference: "de-DE" }))).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+    const frenchSettings = JSON.stringify({ localePreference: "fr-FR" });
+    insert.run("french", frenchSettings);
+    const update = database.prepare("UPDATE settings SET settings_json = ? WHERE user_id = 'french'");
+    for (const invalid of [
+      '{"localePreference":"de-DE"}',
+      '{"localePreference":"fr-FR","locale":"fr-FR"}',
+      '{"localePreference":"fr-FR","localePreference":"auto"}',
+      '{"localePreference":null}',
+      "{}",
+    ]) {
+      expect(() => insert.run("invalid", invalid)).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+      expect(() => update.run(invalid)).toThrow(/SETTINGS_LOCALE_CONTRACT_INVALID/);
+    }
+    expect(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'french'").get()).toEqual({ settings_json: frenchSettings });
     expect(database.prepare("SELECT settings_json FROM settings WHERE user_id = 'existing'").get()).toEqual({ settings_json: existingSettings });
     database.close();
   });

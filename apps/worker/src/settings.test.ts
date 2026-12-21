@@ -400,6 +400,20 @@ describe("Cloudflare settings initialization", () => {
     expect(JSON.parse(state.rows.get(USER_ID) ?? "{}")).toMatchObject({ localePreference: "zh-CN" });
   });
 
+  it("round-trips French and auto independently of the request locale", async () => {
+    const { env, state } = createEnv();
+    for (const [localePreference, writeLocale, readLocale] of [
+      ["fr-FR", "en-US", "zh-CN"],
+      ["auto", "fr-FR", "fr-FR"],
+    ] as const) {
+      const updated = await updateSettings(settingsRequest("PUT", writeLocale, { localePreference }), env);
+      await expect(readSuccessData(updated)).resolves.toMatchObject({ settings: { localePreference } });
+      const read = await readSettings(settingsRequest("GET", readLocale), env);
+      await expect(readSuccessData(read)).resolves.toMatchObject({ settings: { localePreference } });
+      expect(JSON.parse(state.rows.get(USER_ID) ?? "{}")).toMatchObject({ localePreference });
+    }
+  });
+
   it("does not create settings for invalid or legacy locale fields", async () => {
     const { env, state } = createEnv();
 

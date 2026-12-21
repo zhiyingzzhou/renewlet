@@ -36,7 +36,7 @@ type exclusiveSchemaDataMigration struct {
 	VerifyGuard  func(core.App) error
 }
 
-func runSchemaDataMigrations(app core.App) error {
+func runSettingsLocalePreferenceMigrations(app core.App) error {
 	migrations := []schemaDataMigration{
 		{
 			Name: settingsLocalePreferenceMigrationName,
@@ -44,7 +44,7 @@ func runSchemaDataMigrations(app core.App) error {
 			Exclusive: &exclusiveSchemaDataMigration{
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
-				InstallGuard: installSettingsLocalePreferenceGuard,
+				InstallGuard: installSettingsLocalePreferenceGuardV1,
 				VerifyGuard:  verifySettingsLocalePreferenceGuardV1,
 			},
 		},
@@ -54,7 +54,7 @@ func runSchemaDataMigrations(app core.App) error {
 			Exclusive: &exclusiveSchemaDataMigration{
 				Preflight:    preflightSettingsLocalePreferenceMigration,
 				Verify:       verifySettingsLocalePreferenceInvariant,
-				InstallGuard: replaceSettingsLocalePreferenceGuard,
+				InstallGuard: replaceSettingsLocalePreferenceGuardV2,
 				VerifyGuard:  verifySettingsLocalePreferenceGuardV2,
 			},
 		},
@@ -68,6 +68,37 @@ func runSchemaDataMigrations(app core.App) error {
 				VerifyGuard:  verifySettingsLocalePreferenceGuard,
 			},
 		},
+	}
+
+	// 语言迁移共用同一份 settings 不变量，后续版本只替换同名 trigger。启动时只复核最后完成的一代，再逐个执行待迁移项。
+	// 先确认账本连续，避免 v3 已完成却因 v2 标记丢失而重装旧 guard。
+	applied := 0
+	for i, migration := range migrations {
+		pending, err := schemaDataMigrationPendingWithoutWrites(app, migration.Name)
+		if err != nil {
+			return err
+		}
+		if pending {
+			continue
+		}
+		if i != applied {
+			return fmt.Errorf("schema data migration %s is missing prerequisite %s", migration.Name, migrations[applied].Name)
+		}
+		applied++
+	}
+	for _, migration := range migrations[max(0, applied-1):] {
+		if err := runExclusiveSchemaDataMigration(app, migration); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func runSchemaDataMigrations(app core.App) error {
+	if err := runSettingsLocalePreferenceMigrations(app); err != nil {
+		return err
+	}
+	migrations := []schemaDataMigration{
 		{Name: "legacy_cloud_backup_configs_v1", Run: migrateLegacyCloudBackupConfigs},
 		{Name: "backfill_autodates_v1", Run: func(app core.App) error { return backfillAutodates(app, schemaAutodateCollections...) }},
 		{Name: "money_strings_v1", Run: migrateMoneyStrings},

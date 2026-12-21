@@ -17,8 +17,8 @@ func settingsLocalePreferenceMigrationForTest() schemaDataMigration {
 		Exclusive: &exclusiveSchemaDataMigration{
 			Preflight:    preflightSettingsLocalePreferenceMigration,
 			Verify:       verifySettingsLocalePreferenceInvariant,
-			InstallGuard: installSettingsLocalePreferenceGuard,
-			VerifyGuard:  verifySettingsLocalePreferenceGuard,
+			InstallGuard: installSettingsLocalePreferenceGuardV1,
+			VerifyGuard:  verifySettingsLocalePreferenceGuardV1,
 		},
 	}
 }
@@ -41,7 +41,10 @@ func TestSettingsLocalePreferenceMigrationReplacesLegacyField(t *testing.T) {
 		{name: "legacy Chinese", settings: map[string]interface{}{"locale": "zh-CN", "monthlyBudget": "2333"}, want: "zh-CN"},
 		{name: "legacy English", settings: map[string]interface{}{"locale": "en-US"}, want: "en-US"},
 		{name: "invalid legacy", settings: map[string]interface{}{"locale": "de-DE"}, want: "auto"},
-		{name: "legacy French", settings: map[string]interface{}{"locale": "fr-FR"}, want: "fr-FR"},
+		{name: "legacy French", settings: map[string]interface{}{"locale": "fr-FR"}, want: "auto"},
+		{name: "legacy Russian", settings: map[string]interface{}{"locale": "ru-RU"}, want: "auto"},
+		{name: "future preference", settings: map[string]interface{}{"localePreference": "fr-FR", "locale": "zh-CN"}, want: "zh-CN"},
+		{name: "explicit auto", settings: map[string]interface{}{"localePreference": "auto", "locale": "en-US"}, want: "auto"},
 		{name: "missing legacy", settings: map[string]interface{}{"monthlyBudget": "2333"}, want: "auto"},
 		{name: "existing new preference wins", settings: map[string]interface{}{"locale": "en-US", "localePreference": "zh-CN"}, want: "zh-CN"},
 	}
@@ -60,6 +63,9 @@ func TestSettingsLocalePreferenceMigrationReplacesLegacyField(t *testing.T) {
 
 	if err := runExclusiveSchemaDataMigration(app, settingsLocalePreferenceMigrationForTest()); err != nil {
 		t.Fatal(err)
+	}
+	if err := verifySettingsLocalePreferenceGuardDefinitions(app, settingsLocalePreferenceGuardV1SQL); err != nil {
+		t.Fatalf("v1 trigger definitions: %v", err)
 	}
 
 	for _, tt := range tests {
